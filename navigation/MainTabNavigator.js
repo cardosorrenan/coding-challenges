@@ -98,7 +98,7 @@ const NavigatorPrincipal = createStackNavigator(
     tabNavigator
   },
   {
-    initialRouteName: "CrudAlunos"
+    initialRouteName: "BoasVindas"
   }
 );
 

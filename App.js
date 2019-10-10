@@ -40,6 +40,10 @@ async function loadResourcesAsync() {
       // We include SpaceMono because we use it in HomeScreen.js. Feel free to
       // remove this if you are not using it in your app
       'space-mono': require('./assets/fonts/SpaceMono-Regular.ttf'),
+      'open-sans': require('./assets/fonts/OpenSans-Regular.ttf'),
+      'libre-baskerville': require('./assets/fonts/LibreBaskerville-Regular.ttf'),
+      'pacifico': require('./assets/fonts/Pacifico-Regular.ttf'),
+      'noto-sans': require('./assets/fonts/NotoSansSC-Regular.otf'),
     }),
   ]);
 }

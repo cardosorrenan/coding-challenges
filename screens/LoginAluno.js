@@ -3,16 +3,18 @@ import React, { Component } from "react";
 import {
   Keyboard,
   Text,
+  Image,
   View,
   TextInput,
   TouchableWithoutFeedback,
   Alert,
   KeyboardAvoidingView,
+  KeyboardAwareScrollView,
   StyleSheet
 } from "react-native";
 
 import { Button } from "react-native-elements";
-
+import logo from "../assets/images/logoApp.jpg";
 import window from "../constants/Layout";
 import { branco, verdeNeon, cinzaEscuro, verdeEscuro } from "../assets/colors/colors";
 
@@ -20,18 +22,25 @@ export default class LoginScreen extends Component {
   static navigationOptions = {
     title: "Login Aluno",
     headerStyle: {
-      backgroundColor: cinzaEscuro,
+      backgroundColor: '#86C232',
+      
     },
-    headerTintColor: branco,
+    headerTintColor: '#fff',
+    headerTitleStyle: {
+      fontFamily: 'noto-sans',
+      color: 'white',
+      fontSize: 18,
+
+    },
   };
 
   render() {
     return (
-      <KeyboardAvoidingView style={styles.containerView} behavior="padding">
+      <KeyboardAvoidingView style={styles.container} behavior="padding">
         <TouchableWithoutFeedback onPress={Keyboard.dismiss}>
-          <View style={styles.loginScreenContainer}>
+        
             <View style={styles.loginFormView}>
-              <Text style={styles.logoText}>BIT TREINOS</Text>
+              <Image source={logo} style={styles.logo} />
               <TextInput
                 placeholder="Usuário"
                 placeholderColor={cinzaEscuro}
@@ -50,7 +59,7 @@ export default class LoginScreen extends Component {
               />
 
             </View>
-          </View>
+
         </TouchableWithoutFeedback>
       </KeyboardAvoidingView>
     );
@@ -58,48 +67,54 @@ export default class LoginScreen extends Component {
 }
 
 const styles = StyleSheet.create({
-  containerView: {
-    flex: 1
-  },
-  loginScreenContainer: {
+  container: {
     flex: 1,
-    backgroundColor: cinzaEscuro,
+    justifyContent: "center",
+    alignItems: "center",
+    backgroundColor: '#454545',
+    width: '100%',
   },
-  logoText: {
-    fontSize: 40,
-    fontWeight: "800",
-    marginTop: 150,
+
+  logo: { 
+    width: 200,
+    height: 200,
+    borderRadius: 100,
+    marginTop: 20,
     marginBottom: 30,
-    textAlign: "center",
-    color: verdeNeon
   },
+
   loginFormView: {
-    flex: 1
+    flex: 1,
+    alignItems: 'center',
   },
+
   loginFormTextInput: {
-    height: 43,
+    height: 40,
+    width: 250,
     fontSize: 14,
     borderRadius: 5,
-    borderWidth: 1,
-    borderColor: "#eaeaea",
-    backgroundColor: "#fafafa",
-    paddingLeft: 10,
-    marginLeft: 15,
-    marginRight: 15,
-    marginTop: 5,
-    marginBottom: 5
+    backgroundColor: "#fff",
+    paddingLeft: 15,
+    fontFamily: 'open-sans',
+    marginTop: 20,
+    elevation: 10,
+    shadowOffset: {  width: 0,  height: 10,  },
+    shadowColor: 'rgba(0, 0, 0, 0.25)',
+    shadowOpacity: 1.0,
   },
+
   loginButton: {
-    backgroundColor: verdeEscuro,
     borderRadius: 5,
-    height: 45,
-    marginTop: 10,
-    marginLeft: 15,
-    marginRight: 15,
+    backgroundColor: '#61892F',
+    justifyContent: "center",
+    alignItems: "center",
+    width: 135,
+    height: 40,
+    elevation: 10,
+    shadowOffset: {  width: 0,  height: 10,  },
+    shadowColor: 'rgba(0, 0, 0, 0.25)',
+    shadowOpacity: 1.0,
+    marginTop: 50,
   },
-  fbLoginButton: {
-    height: 45,
-    marginTop: 10,
-    backgroundColor: "transparent"
-  }
+
 });
