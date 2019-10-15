@@ -57,63 +57,66 @@ const mockAlunos = [
     plano: "semestral",
     avatar_url:
       "https://s3.amazonaws.com/uifaces/faces/twitter/adhamdannaway/128.jpg"
+  },
+  {
+    nome: "Italo Alves",
+    key: "a",
+    plano: "semestral",
+    avatar_url:
+      "https://s3.amazonaws.com/uifaces/faces/twitter/adhamdannaway/128.jpg"
+  },
+  {
+    nome: "Roney Sousa",
+    key: "b",
+    plano: "trimestral",
+    avatar_url:
+      "https://s3.amazonaws.com/uifaces/faces/twitter/adhamdannaway/128.jpg"
+  },
+  {
+    nome: "Chico Deca",
+    key: "c",
+    plano: "anual",
+    avatar_url:
+      "https://s3.amazonaws.com/uifaces/faces/twitter/adhamdannaway/128.jpg"
+  },
+  {
+    nome: "Zé Padeiro",
+    key: "d",
+    plano: "mensal",
+    avatar_url:
+      "https://s3.amazonaws.com/uifaces/faces/twitter/adhamdannaway/128.jpg"
+  },
+  {
+    nome: "Zé Neguin",
+    key: "e",
+    plano: "semestral",
+    avatar_url:
+      "https://s3.amazonaws.com/uifaces/faces/twitter/adhamdannaway/128.jpg"
   }
-  // {
-  //   nome: "Italo Alves",
-  //   key: "a",
-  //   plano: "semestral",
-  //   avatar_url:
-  //     "https://s3.amazonaws.com/uifaces/faces/twitter/adhamdannaway/128.jpg"
-  // },
-  // {
-  //   nome: "Roney Sousa",
-  //   key: "b",
-  //   plano: "trimestral",
-  //   avatar_url:
-  //     "https://s3.amazonaws.com/uifaces/faces/twitter/adhamdannaway/128.jpg"
-  // },
-  // {
-  //   nome: "Chico Deca",
-  //   key: "c",
-  //   plano: "anual",
-  //   avatar_url:
-  //     "https://s3.amazonaws.com/uifaces/faces/twitter/adhamdannaway/128.jpg"
-  // },
-  // {
-  //   nome: "Zé Padeiro",
-  //   key: "d",
-  //   plano: "mensal",
-  //   avatar_url:
-  //     "https://s3.amazonaws.com/uifaces/faces/twitter/adhamdannaway/128.jpg"
-  // },
-  // {
-  //   nome: "Zé Neguin",
-  //   key: "e",
-  //   plano: "semestral",
-  //   avatar_url:
-  //     "https://s3.amazonaws.com/uifaces/faces/twitter/adhamdannaway/128.jpg"
-  // }
 ];
 
 const avatar_url =
   "https://s3.amazonaws.com/uifaces/faces/twitter/adhamdannaway/128.jpg";
 
-// class ModalContent extends Component {
+/*
+class ModalContent extends Component {
 
-//   state={
-//     isVisible: false
-//   }
+  state={
+    isVisible: false
+  }
 
-//   render() {
-//     let isVisible,
-//         userNome,
-//         userAvatar,
-//         userPlano = this.props;
-//     return (
+  render() {
+    let isVisible,
+      userNome,
+      userAvatar,
+      userPlano = this.props;
+    return (
 
-//     );
-//   }
-// }
+    );
+  }
+}
+*/
+
 export default class CustomFlatListAlunos extends Component {
   constructor(props) {
     super(props);
@@ -133,6 +136,7 @@ export default class CustomFlatListAlunos extends Component {
   render() {
     const items = this.state.data.map(item => {
       return (
+      <View style = {{marginTop: 0, paddingTop: 0, alignItems: 'center'}}>
         <TouchableOpacity
           key={item.key}
           style={styles.itemList}
@@ -149,19 +153,21 @@ export default class CustomFlatListAlunos extends Component {
             <Text style={styles.userPlano}>{item.plano}</Text>
           </View>
         </TouchableOpacity>
+      </View>
       );
     });
 
     return (
       <SafeAreaView>
-        <View>
-          <ScrollView style={{ width: window.window.width, height: "80%" }}>
+        <View >
+          
+          <ScrollView>
+            <TouchableOpacity style={styles.addAlunoButton}>
+              <Ionicons name="md-add-circle-outline" size={45} color='#61892F' />
+            </TouchableOpacity>
             {items}
           </ScrollView>
-          <TouchableOpacity style={styles.addAlunoButton}>
-            {/* <Ionicons name="md-add-circle" size={42} color="white" /> */}
-            <Text style={styles.addAlunoButtonText}>Adicionar Aluno</Text>
-          </TouchableOpacity>
+          
           <Modal
             // animationType="slide"
             // transparent={false}
@@ -170,14 +176,14 @@ export default class CustomFlatListAlunos extends Component {
             children={
               <View>
                 <View style={styles.modal}>
-                  <View style={{ width: "100%", flexDirection: "row" }}>
+                  <View style={{ width: "100%", flexDirection: "row", alignItems: "center"}}>
                     <Image
-                      style={styles.userAvatar}
+                      style={styles.userAvatarModal}
                       source={{ uri: this.state.aluno.avatar_url }}
                     />
                     <View style={styles.dadosContainer}>
-                      <Text style={styles.userNome}>{this.state.aluno.nome}</Text>
-                      <Text style={styles.userPlano}>{this.state.aluno.plano}</Text>
+                      <Text style={styles.userNomeModal}>{this.state.aluno.nome}</Text>
+                      <Text style={styles.userPlanoModal}>{this.state.aluno.plano}</Text>
                     </View>
                   </View>
 
@@ -188,29 +194,30 @@ export default class CustomFlatListAlunos extends Component {
                         <Ionicons name="md-lock" size={24} color="white" />
                         <Text style={styles.textoBotaoModal}>Alterar Dados</Text>
                       </TouchableOpacity>
+
+                      <View style={styles.separator}/>
+
                       <TouchableOpacity style={styles.botaoModal}>
                         <Ionicons name="md-lock" size={24} color="white" />
-                        <Text style={styles.textoBotaoModal}>Alterar Treinos</Text>
+                        <Text style={styles.textoBotaoModal}>Alterar Treino</Text>
                       </TouchableOpacity>
-                    </View>
 
-                    <View style={{flexDirection: 'row'}} >
+                      <View style={styles.separator}/>
+
                       <TouchableOpacity style={styles.botaoModal}>
                         <Ionicons name="md-trash" size={24} color="red" />
                         <Text style={styles.textoBotaoModal}>Excluir</Text>
                       </TouchableOpacity>
-                      <TouchableOpacity
-                        style={styles.botaoModal}
-                        onPress={() => {
-                          this.setState({
-                            modalVisible: false
-                          });
-                        }}
-                      >
+
+                      <View style={styles.separator}>
+                      </View>
+                      
+                      <TouchableOpacity style={styles.botaoModal} onPress={() => { this.setState({ modalVisible: false }); }}>
                         <Ionicons name="md-close" size={24} color="red" />
                         <Text style={styles.textoBotaoModal}>Cancelar</Text>
                       </TouchableOpacity>
                     </View>
+
                   </View>
                 </View>
               </View>
@@ -224,79 +231,115 @@ export default class CustomFlatListAlunos extends Component {
 
 const styles = StyleSheet.create({
   itemList: {
-    backgroundColor: verdeEscuro,
-    width: window.window.width,
-    borderRadius: 5,
-    height: window.window.height / 10,
+    width: "90%",
+    height: 100,
     flexDirection: "row",
-    // justifyContent: 'center',
     alignItems: "center",
-    marginTop: 2,
-    marginBottom: 2
+    borderBottomWidth: 0.2,
+    borderBottomColor: '#99B378',
   },
+
   userAvatar: {
+    borderWidth: 2,
+    borderColor: '#61892F',
     height: window.window.height / 10 - 5,
     width: window.window.height / 10 - 5,
     borderRadius: (window.window.height / 10 - 5) / 2,
-    marginLeft: 5
+    marginHorizontal: 25
   },
+
   dadosContainer: {
     flexDirection: "column",
-    marginLeft: 15
   },
+
   userNome: {
-    color: branco,
+    color: "#61892F",
     fontWeight: "bold",
-    fontSize: 25
+    fontSize: 16,
+    fontFamily: 'maven-pro',
+    marginBottom: 5
   },
+
   userPlano: {
-    color: branco
+    fontFamily: 'maven-pro',
+    color: "#61892F",
+    fontSize: 13
   },
+
   addAlunoButton: {
-    backgroundColor: verdeNormal,
     justifyContent: "space-around",
     flexDirection: "row",
-    alignItems: "center"
+    alignItems: "center",
+    width: "100%",
+    height: 60,
+    position: 'relative',
+    top: 10,
   },
+
   addAlunoButtonText: {
     color: branco,
     fontWeight: "bold",
     fontSize: 25
   },
-  modal: {
-    // height: 150,
-    backgroundColor: cinzaEscuro,
-    alignSelf: "center",
-    // margin: 5,
 
-    // justifyContent: 'flex-end',
-    // margin: 0,
+  modal: {
+    backgroundColor: "#86C232",
+    alignSelf: "center",
     width: window.window.width - 20,
-    height: window.window.width - 20,
+    height: 280,
     padding: 22,
-    // justifyContent: "center",
     alignItems: "center",
     borderRadius: 4,
-    borderColor: "rgba(0, 0, 0, 0.1)"
-    // flexDirection: "row"
+    borderColor: "rgba(0, 0, 0, 0.1)",
   },
+
+  userAvatarModal: {
+    borderWidth: 3,
+    borderColor: '#FFF',
+    height: window.window.height / 5.5 - 5,
+    width: window.window.height / 5.5 - 5,
+    borderRadius: 100,
+    marginHorizontal: 25
+  },
+
+  userNomeModal: {
+    color: "#FFF",
+    fontWeight: "bold",
+    fontSize: 21,
+    fontFamily: 'maven-pro',
+    marginBottom: 5
+  },
+
+  userPlanoModal: {
+    fontFamily: 'maven-pro',
+    color: "#FFF",
+    fontSize: 16
+  },
+
   botaoModal: {
-    backgroundColor: verdeNeon,
     width: 70,
-    height: 70,
+    height: 100,
     marginLeft: 2,
     marginRight: 2,
-    // alignSelf: "flex-end",
+    paddingTop: 20,
     marginBottom: 5,
     alignItems: "center",
-    justifyContent: "center",
-    borderRadius: 5
+    justifyContent: "flex-start",
   },
+
+  separator: {
+    height: 100,
+    borderWidth: 1,
+    borderColor: 'rgba(255,255,255,0.5)',
+  },
+
   textoBotaoModal: {
-    color: cinzaEscuro,
+    marginTop: 10,
+    fontFamily: 'maven-pro',
+    color: "#FFF",
     textAlign: "center",
-    // marginLeft: 5
   },
+  
   botoesModalContainer: {
     flexDirection: "row",
     justifyContent: "space-between",

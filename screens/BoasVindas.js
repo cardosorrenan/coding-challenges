@@ -9,12 +9,9 @@ import {
   TouchableOpacity
 } from "react-native";
 
-import window from "../constants/Layout";
-import { branco, verdeNeon, cinzaEscuro } from "../assets/colors/colors";
 import logo from "../assets/images/logoApp.jpg";
-
+import haltere from "../assets/images/haltere.png";
 import {Notifications} from 'expo'
-
 import * as Permissions from 'expo-permissions'
 
 // create a component
@@ -53,25 +50,28 @@ class BoasVindas extends Component {
   render() {
     return (
       <SafeAreaView style={styles.container}>
-        <View style={styles.container}>
           <Image source={logo} style={styles.logo} />
-          <Text style={styles.tituloApp}>Bit Treinos</Text>
-          <Text style={styles.nomePersonal}>Ítalo Barbosa Treinamentos</Text>
           <View style={styles.btnContainer}>
             <TouchableOpacity
-              style={styles.btnAluno}
+              style={styles.button}
               onPress={() => this.props.navigation.navigate("LoginAluno")}
             >
-              <Text>Sou Aluno</Text>
+              <Text style={styles.nameButton}>Aluno</Text>
             </TouchableOpacity>
             <TouchableOpacity
-              style={styles.btnPersonal}
+              style={styles.button}
               onPress={() => this.props.navigation.navigate("LoginPersonal")}
             >
-              <Text>Sou Personal</Text>
+              <Text style={styles.nameButton}>Personal</Text>
             </TouchableOpacity>
           </View>
-        </View>
+          <View style={styles.bitWorkoutLogo}>
+              <Image source={haltere} style={styles.haltere} />
+              <View style={styles.nameRow}>
+                <Text style={styles.bit}>BIT</Text>
+                <Text style={styles.workout}>Workout</Text>
+              </View>
+            </View>
       </SafeAreaView>
     );
   }
@@ -81,39 +81,83 @@ class BoasVindas extends Component {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
+    paddingTop: 110,
+    marginTop: 0,
+    justifyContent: "flex-start",
+    alignItems: "center",
+    backgroundColor: '#454545',
+  },
+
+  logo: { 
+    width: 200,
+    height: 200,
+    borderRadius: 100,
+  },
+
+  button: {
+    borderRadius: 5,
+    backgroundColor: '#61892F',
     justifyContent: "center",
     alignItems: "center",
-    backgroundColor: cinzaEscuro
+    width: 135,
+    height: 40,
+    marginRight: 17,
+    elevation: 10,
+    shadowOffset: {  width: 0,  height: 10,  },
+    shadowColor: 'rgba(0, 0, 0, 0.25)',
+    shadowOpacity: 1.0,
   },
-  tituloApp: {
-    color: verdeNeon,
-    fontSize: 40,
-    marginTop: 30,
-    fontWeight: "bold"
+
+  nameButton: {
+    fontFamily: 'open-sans',
+    fontSize: 16,
+    lineHeight: 22,
+    color: '#FFFFFF',
   },
-  nomePersonal: { color: branco },
-  logo: { borderRadius: 15 },
-  btnAluno: {
-    borderRadius: 10,
-    backgroundColor: verdeNeon,
-    width: window.window.width / 2 - 20,
-    justifyContent: "center",
-    alignItems: "center",
-    height: 30,
-    marginTop: 15,
-    marginRight: 5
+
+  btnContainer: { 
+    marginTop: 35,
+    flexDirection: "row",
+    width: 287, // 135 (button) + 17 (padding) + 135 (button)
   },
-  btnPersonal: {
-    borderRadius: 10,
-    backgroundColor: branco,
-    width: window.window.width / 2 - 20,
-    justifyContent: "center",
-    alignItems: "center",
-    height: 30,
-    marginTop: 15,
-    marginLeft: 5
+
+  bitWorkoutLogo: {
+    flex: 1,
+    flexDirection: 'column',
+    alignItems: 'center',
+    marginTop: 100,
   },
-  btnContainer: { flexDirection: "row" }
+
+  haltere: {
+    width: 69,
+    height: 41
+  },
+
+  nameRow: {
+    flex: 1,
+    flexDirection: 'row',
+    marginTop: 10,
+  },
+
+  bit: {
+    fontFamily: 'libre-baskerville',
+    fontSize: 28,
+    lineHeight: 35,
+    textAlign: 'center',
+    color: '#fff',
+    textShadowRadius: 1,
+    textShadowOffset: {  width: 2.5,  height: 2.5,  },
+    textShadowColor: 'rgba(0, 0, 0, 0.25)',
+  },
+
+  workout: {
+    fontFamily: 'pacifico',
+    fontSize: 21,
+    lineHeight: 37,
+    textAlign: 'center',
+    color: '#000',
+  },
+
 });
 
 //make this component available to the app
