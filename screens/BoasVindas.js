@@ -9,13 +9,9 @@ import {
   TouchableOpacity
 } from "react-native";
 
-import window from "../constants/Layout";
-import { branco, verdeNeon, cinzaEscuro } from "../assets/colors/colors";
 import logo from "../assets/images/logoApp.jpg";
 import haltere from "../assets/images/haltere.png";
-
 import {Notifications} from 'expo'
-
 import * as Permissions from 'expo-permissions'
 
 // create a component

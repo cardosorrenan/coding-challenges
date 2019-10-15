@@ -44,6 +44,7 @@ async function loadResourcesAsync() {
       'libre-baskerville': require('./assets/fonts/LibreBaskerville-Regular.ttf'),
       'pacifico': require('./assets/fonts/Pacifico-Regular.ttf'),
       'noto-sans': require('./assets/fonts/NotoSansSC-Regular.otf'),
+      'maven-pro': require('./assets/fonts/MavenPro-Regular.ttf'),
     }),
   ]);
 }

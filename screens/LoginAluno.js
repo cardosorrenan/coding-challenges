@@ -1,65 +1,54 @@
 import React, { Component } from "react";
-
 import {
   Keyboard,
-  Text,
   Image,
   View,
   TextInput,
   TouchableWithoutFeedback,
-  Alert,
   KeyboardAvoidingView,
-  KeyboardAwareScrollView,
-  StyleSheet
+  StyleSheet,
 } from "react-native";
-
 import { Button } from "react-native-elements";
 import logo from "../assets/images/logoApp.jpg";
-import window from "../constants/Layout";
-import { branco, verdeNeon, cinzaEscuro, verdeEscuro } from "../assets/colors/colors";
 
 export default class LoginScreen extends Component {
   static navigationOptions = {
     title: "Login Aluno",
     headerStyle: {
       backgroundColor: '#86C232',
-      
     },
-    headerTintColor: '#fff',
+    headerTintColor: '#000',
     headerTitleStyle: {
+      fontWeight: "200",
       fontFamily: 'noto-sans',
-      color: 'white',
+      color: "#000",
       fontSize: 18,
-
     },
   };
 
   render() {
     return (
       <KeyboardAvoidingView style={styles.container} behavior="padding">
-        <TouchableWithoutFeedback onPress={Keyboard.dismiss}>
-        
+        <TouchableWithoutFeedback onPress={Keyboard.dismiss}>  
             <View style={styles.loginFormView}>
               <Image source={logo} style={styles.logo} />
               <TextInput
                 placeholder="Usuário"
-                placeholderColor={cinzaEscuro}
+                placeholderColor={"#d2d2d2"}
                 style={styles.loginFormTextInput}
               />
               <TextInput
                 placeholder="Senha"
-                placeholderColor={cinzaEscuro}
+                placeholderColor={"#d2d2d2"}
                 style={styles.loginFormTextInput}
                 secureTextEntry={true}
               />
               <Button
                 buttonStyle={styles.loginButton}
-                onPress={() => {}}
+                onPress={() => this.props.navigation.navigate("AlunoOptions")}
                 title="Login"
               />
-
             </View>
-
         </TouchableWithoutFeedback>
       </KeyboardAvoidingView>
     );
@@ -116,5 +105,4 @@ const styles = StyleSheet.create({
     shadowOpacity: 1.0,
     marginTop: 50,
   },
-
 });

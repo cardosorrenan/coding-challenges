@@ -15,6 +15,7 @@ import LoginAluno from "../screens/LoginAluno";
 import LoginPersonal from "../screens/LoginPersonal";
 import CrudAlunos from "../screens/CrudAlunos";
 import PersonalOptions from "../screens/PersonalOptions";
+import AlunoOptions from "../screens/AlunoOptions";
 
 const config = Platform.select({
   web: { headerMode: "screen" },
@@ -95,12 +96,14 @@ const NavigatorPrincipal = createStackNavigator(
     LoginPersonal: LoginPersonal,
     CrudAlunos: CrudAlunos,
     PersonalOptions: PersonalOptions,
+    AlunoOptions: AlunoOptions,
     tabNavigator
   },
   {
-    initialRouteName: "BoasVindas"
+    initialRouteName: "PersonalOptions"
   }
 );
+
 
 tabNavigator.path = "";
 
