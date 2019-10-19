@@ -21,6 +21,7 @@ import ChatPrivado from '../screens/ChatPrivado';
 import MostrarExercicios from '../screens/MostrarExercicios';
 import CadastrarExercicios from '../screens/CadastrarExercicios';
 import CadastroDeTreino from '../screens/CadastroDeTreino';
+import AlunoOptions from "../screens/AlunoOptions";
 
 const config = Platform.select({
   web: { headerMode: "screen" },
@@ -94,7 +95,7 @@ const tabNavigator = createBottomTabNavigator({
   SettingsStack
 });
 
-const NavigatorPrincipal = createStackNavigator(
+const NavigatorPrincipal = createDrawerNavigator(
   {
     ChatPrivado: ChatPrivado,
     ChatLogin: ChatLogin,
@@ -107,12 +108,14 @@ const NavigatorPrincipal = createStackNavigator(
     MostrarExercicios: MostrarExercicios,
     CadastrarExercicios: CadastrarExercicios,
     CadastroDeTreino: CadastroDeTreino,
+    AlunoOptions: AlunoOptions,
     tabNavigator
   },
   {
     initialRouteName: "CadastroDeTreino"
-  }
+  },
 );
+
 
 tabNavigator.path = "";
 
