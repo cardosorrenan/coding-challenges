@@ -1,56 +1,62 @@
 import React, { Component } from "react";
-
 import {
   Keyboard,
   Text,
+  Image,
   View,
   TextInput,
   TouchableWithoutFeedback,
-  Alert,
   KeyboardAvoidingView,
   StyleSheet
 } from "react-native";
-
 import { Button } from "react-native-elements";
-
-import window from "../constants/Layout";
-import { branco, verdeNeon, cinzaEscuro, verdeEscuro } from "../assets/colors/colors";
+import logo from "../assets/images/logoApp.jpg";
 
 export default class LoginScreen extends Component {
   static navigationOptions = {
     title: "Login Personal",
     headerStyle: {
-      backgroundColor: cinzaEscuro,
+      backgroundColor: '#86C232',
     },
-    headerTintColor: branco,
+    headerTintColor: '#000',
+    headerTitleStyle: {
+      fontWeight: "200",
+      fontFamily: 'noto-sans',
+      color: '#000',
+      fontSize: 18,
+    },
   };
+
+  constructor() {
+    super()
+    this.state = {
+       personal: 'Maromba'
+    }
+  }
 
   render() {
     return (
-      <KeyboardAvoidingView style={styles.containerView} behavior="padding">
+      <KeyboardAvoidingView style={styles.container} behavior="padding">
         <TouchableWithoutFeedback onPress={Keyboard.dismiss}>
-          <View style={styles.loginScreenContainer}>
-            <View style={styles.loginFormView}>
-              <Text style={styles.logoText}>BIT TREINOS</Text>
-              <Text style={styles.nameText} >Bem-vindo, Ítalo!</Text>
-              <TextInput
-                placeholder="Usuário"
-                placeholderColor={cinzaEscuro}
-                style={styles.loginFormTextInput}
-              />
-              <TextInput
-                placeholder="Senha"
-                placeholderColor={cinzaEscuro}
-                style={styles.loginFormTextInput}
-                secureTextEntry={true}
-              />
-              <Button
-                buttonStyle={styles.loginButton}
-                onPress={() => {}}
-                title="Login"
-              />
-
-            </View>
+          <View style={styles.loginFormView}>
+            <Image source={logo} style={styles.logo} />
+            <Text style={styles.hello} >Olá, {this.state.personal}</Text>
+            <TextInput
+              placeholder="Usuário"
+              placeholderColor={"#d2d2d2"}
+              style={styles.loginFormTextInput}
+            />
+            <TextInput
+              placeholder="Senha"
+              placeholderColor={"#d2d2d2"}
+              style={styles.loginFormTextInput}
+              secureTextEntry={true}
+            />
+            <Button
+              buttonStyle={styles.loginButton}
+              onPress={() => this.props.navigation.navigate("PersonalOptions")}
+              title="Login"
+            />
           </View>
         </TouchableWithoutFeedback>
       </KeyboardAvoidingView>
@@ -59,53 +65,62 @@ export default class LoginScreen extends Component {
 }
 
 const styles = StyleSheet.create({
-  containerView: {
-    flex: 1
-  },
-  loginScreenContainer: {
+  container: {
     flex: 1,
-    backgroundColor: cinzaEscuro,
+    justifyContent: "center",
+    alignItems: "center",
+    backgroundColor: '#454545',
+    width: '100%',
   },
-  logoText: {
-    fontSize: 40,
-    fontWeight: "800",
-    marginTop: 150,
-    marginBottom: 15,
-    textAlign: "center",
-    color: verdeNeon
+
+  logo: { 
+    width: 200,
+    height: 200,
+    borderRadius: 100,
+    marginTop: 20,
+    marginBottom: 30,
   },
+
   loginFormView: {
-    flex: 1
+    flex: 1,
+    alignItems: 'center',
   },
+
+  hello: {
+    fontFamily: 'noto-sans',
+    fontSize: 14,
+    lineHeight: 20,
+    textAlign: 'center',
+    color: 'white'
+  },
+
   loginFormTextInput: {
-    height: 43,
+    height: 40,
+    width: 250,
     fontSize: 14,
     borderRadius: 5,
-    borderWidth: 1,
-    borderColor: "#eaeaea",
-    backgroundColor: "#fafafa",
-    paddingLeft: 10,
-    marginLeft: 15,
-    marginRight: 15,
-    marginTop: 5,
-    marginBottom: 5
+    backgroundColor: "#fff",
+    paddingLeft: 15,
+    fontFamily: 'open-sans',
+    marginTop: 20,
+    elevation: 10,
+    shadowOffset: {  width: 0,  height: 10,  },
+    shadowColor: 'rgba(0, 0, 0, 0.25)',
+    shadowOpacity: 1.0,
   },
+
   loginButton: {
-    backgroundColor: verdeEscuro,
     borderRadius: 5,
-    height: 45,
-    marginTop: 10,
-    marginLeft: 15,
-    marginRight: 15,
+    backgroundColor: '#61892F',
+    justifyContent: "center",
+    alignItems: "center",
+    width: 135,
+    height: 40,
+    elevation: 10,
+    shadowOffset: {  width: 0,  height: 10,  },
+    shadowColor: 'rgba(0, 0, 0, 0.25)',
+    shadowOpacity: 1.0,
+    marginTop: 50,
   },
-  fbLoginButton: {
-    height: 45,
-    marginTop: 10,
-    backgroundColor: "transparent"
-  },
-  nameText: {
-      color: branco,
-      alignSelf: 'center',
-      marginBottom: 10
-  }
+
 });

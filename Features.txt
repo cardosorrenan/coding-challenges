@@ -3,15 +3,14 @@ app de personal trainer Bit Treinos
 
 -Aluno
     -tela de login de aluno
-    -tela home com o treino do dia
-    -tela treinos da semana
+    -tela com tabela de treinos
     -tela acompanhamento de resultados
     -tela com videos de todos os exercicios
     -tela de descrição do exercicio
     -tela de cronometro
 
 -Personal
-    -tela de login de personal
+ 
     -tela de crud de alunos
     -tela de cadastro de alunos
     -tela de crud de treinos para alunos
@@ -26,5 +25,6 @@ app de personal trainer Bit Treinos
     - Tela Login 
     - tela de login de personal
     - tela menu principal do personal
+    - tela de login de personal
 
     

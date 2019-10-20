@@ -15,7 +15,14 @@ import LoginAluno from "../screens/LoginAluno";
 import LoginPersonal from "../screens/LoginPersonal";
 import CrudAlunos from "../screens/CrudAlunos";
 import PersonalOptions from "../screens/PersonalOptions";
+import ChatLogin from '../screens/ChatLogin';
+import Chat from '../screens/Chat';
+import ChatPrivado from '../screens/ChatPrivado';
+import MostrarExercicios from '../screens/MostrarExercicios';
+import CadastrarExercicios from '../screens/CadastrarExercicios';
+import CadastroDeTreino from '../screens/CadastroDeTreino';
 import AlunoOptions from "../screens/AlunoOptions";
+import AlunoExercicios from "../screens/AlunoExercicios";
 
 const config = Platform.select({
   web: { headerMode: "screen" },
@@ -89,20 +96,28 @@ const tabNavigator = createBottomTabNavigator({
   SettingsStack
 });
 
-const NavigatorPrincipal = createStackNavigator(
+const NavigatorPrincipal = createDrawerNavigator(
   {
+    ChatPrivado: ChatPrivado,
+    ChatLogin: ChatLogin,
+    Chat: Chat,
     BoasVindas: BoasVindas,
     LoginAluno: LoginAluno,
     LoginPersonal: LoginPersonal,
     CrudAlunos: CrudAlunos,
     PersonalOptions: PersonalOptions,
+    MostrarExercicios: MostrarExercicios,
+    CadastrarExercicios: CadastrarExercicios,
+    CadastroDeTreino: CadastroDeTreino,
     AlunoOptions: AlunoOptions,
+    AlunoExercicios: AlunoExercicios,
     tabNavigator
   },
   {
     initialRouteName: "AlunoOptions"
-  }
+  },
 );
+
 
 tabNavigator.path = "";
 
