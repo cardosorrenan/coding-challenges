@@ -15,6 +15,7 @@ import LoginAluno from "../screens/LoginAluno";
 import LoginPersonal from "../screens/LoginPersonal";
 import CrudAlunos from "../screens/CrudAlunos";
 import CrudTreino from "../screens/CrudTreino";
+import AddTreino from "../screens/AddTreino";
 import PersonalOptions from "../screens/PersonalOptions";
 import ChatLogin from '../screens/ChatLogin';
 import Chat from '../screens/Chat';
@@ -23,6 +24,7 @@ import MostrarExercicios from '../screens/MostrarExercicios';
 import CadastrarExercicios from '../screens/CadastrarExercicios';
 import CadastroDeTreino from '../screens/CadastroDeTreino';
 import AlunoOptions from "../screens/AlunoOptions";
+import AlteraTreinoEspecifico from "../screens/AlteraTreinoEspecifico";
 
 const config = Platform.select({
   web: { headerMode: "screen" },
@@ -111,6 +113,8 @@ const NavigatorPrincipal = createStackNavigator(
     CadastrarExercicios: CadastrarExercicios,
     CadastroDeTreino: CadastroDeTreino,
     AlunoOptions: AlunoOptions,
+    AddTreino: AddTreino,
+    AlteraTreinoEspecifico: AlteraTreinoEspecifico,
     tabNavigator
   },
   {

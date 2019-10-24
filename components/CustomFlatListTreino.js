@@ -40,11 +40,16 @@ class CustomFlatListTreinos extends Component {
     };
   }
 
+  addTreino=()=>{
+    this.props.navigation.navigate('AddTreino')
+  }
+
+
   render() {
     const items = this.state.data.map(item => {
       return (
         <View style = {styles.flatList}>
-          <TouchableOpacity key={item.key} style={styles.itemList} onPress={() => { this.setState({ modalVisible: !this.state.modalVisible, treino: item });}}>        
+          <TouchableOpacity key={item.key} style={styles.itemList} onPress={() => this.props.navigation.navigate('AlteraTreinoEspecifico', { treinoKey: item.key, treinoNome: item.nomeTreino })}>        
               <Text style={styles.tipoTreino}>{item.nomeTreino}</Text>
           </TouchableOpacity>
         </View>
@@ -56,7 +61,7 @@ class CustomFlatListTreinos extends Component {
         <View>
 
           <ScrollView>
-            <TouchableOpacity style={styles.addTreinoButton}>
+            <TouchableOpacity style={styles.addTreinoButton} onPress={this.addTreino}>
               <Ionicons name="md-add-circle-outline" size={45} color='#61892F' />
             </TouchableOpacity>
             {items}
@@ -80,6 +85,7 @@ const styles = StyleSheet.create({
   },
 
   addTreinoButton: {
+    marginTop: 25,
     marginBottom: 25,
     justifyContent: 'center',
     alignItems: 'center',

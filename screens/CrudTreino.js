@@ -10,7 +10,8 @@ class CrudTreino extends Component {
   constructor(props) {
     super(props);
     this.state = {
-      alunoNome: this.props.navigation.state.params.alunoNome
+      //alunoNome: this.props.navigation.state.params.alunoNome
+      //alunoKey: this.props.navigation.state.params.alunoKey
     };
   }
 
@@ -31,7 +32,7 @@ class CrudTreino extends Component {
   render() {
     return (
       <View style={styles.container}>
-          <Text style={{marginTop: 10}}>{this.state.alunoNome} Teste</Text>
+          <Text style={{marginTop: 14}}>{this.state.alunoNome}</Text>
           <CustomFlatListTreino/>
       </View>
     );
