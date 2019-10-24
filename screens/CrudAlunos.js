@@ -1,9 +1,7 @@
 //import liraries
 import React, { Component } from 'react';
 import { View, Text, StyleSheet } from 'react-native';
-
 import CustomFlatListAlunos from '../components/CustomFlatListAlunos';
-import {cinzaEscuro, verdeEscuro, branco} from "../assets/colors/colors";
 
 // create a component
 class CrudAlunos extends Component {

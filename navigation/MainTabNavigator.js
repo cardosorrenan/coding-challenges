@@ -14,6 +14,7 @@ import BoasVindas from "../screens/BoasVindas";
 import LoginAluno from "../screens/LoginAluno";
 import LoginPersonal from "../screens/LoginPersonal";
 import CrudAlunos from "../screens/CrudAlunos";
+import CrudTreino from "../screens/CrudTreino";
 import PersonalOptions from "../screens/PersonalOptions";
 import ChatLogin from '../screens/ChatLogin';
 import Chat from '../screens/Chat';
@@ -95,7 +96,7 @@ const tabNavigator = createBottomTabNavigator({
   SettingsStack
 });
 
-const NavigatorPrincipal = createDrawerNavigator(
+const NavigatorPrincipal = createStackNavigator(
   {
     ChatPrivado: ChatPrivado,
     ChatLogin: ChatLogin,
@@ -104,6 +105,7 @@ const NavigatorPrincipal = createDrawerNavigator(
     LoginAluno: LoginAluno,
     LoginPersonal: LoginPersonal,
     CrudAlunos: CrudAlunos,
+    CrudTreino: CrudTreino,
     PersonalOptions: PersonalOptions,
     MostrarExercicios: MostrarExercicios,
     CadastrarExercicios: CadastrarExercicios,
@@ -112,7 +114,7 @@ const NavigatorPrincipal = createDrawerNavigator(
     tabNavigator
   },
   {
-    initialRouteName: "CadastroDeTreino"
+    initialRouteName: "CrudAlunos"
   },
 );
 

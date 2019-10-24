@@ -21,7 +21,7 @@ import {
 } from "../assets/colors/colors";
 import window from "../constants/Layout";
 import { Ionicons } from "@expo/vector-icons";
-
+import { withNavigation } from 'react-navigation';
 const mockAlunos = [
   {
     nome: "Italo Alves",
@@ -60,35 +60,35 @@ const mockAlunos = [
   },
   {
     nome: "Italo Alves",
-    key: "a",
+    key: "f",
     plano: "semestral",
     avatar_url:
       "https://s3.amazonaws.com/uifaces/faces/twitter/adhamdannaway/128.jpg"
   },
   {
     nome: "Roney Sousa",
-    key: "b",
+    key: "g",
     plano: "trimestral",
     avatar_url:
       "https://s3.amazonaws.com/uifaces/faces/twitter/adhamdannaway/128.jpg"
   },
   {
     nome: "Chico Deca",
-    key: "c",
+    key: "h",
     plano: "anual",
     avatar_url:
       "https://s3.amazonaws.com/uifaces/faces/twitter/adhamdannaway/128.jpg"
   },
   {
     nome: "Zé Padeiro",
-    key: "d",
+    key: "i",
     plano: "mensal",
     avatar_url:
       "https://s3.amazonaws.com/uifaces/faces/twitter/adhamdannaway/128.jpg"
   },
   {
     nome: "Zé Neguin",
-    key: "e",
+    key: "j",
     plano: "semestral",
     avatar_url:
       "https://s3.amazonaws.com/uifaces/faces/twitter/adhamdannaway/128.jpg"
@@ -117,7 +117,7 @@ class ModalContent extends Component {
 }
 */
 
-export default class CustomFlatListAlunos extends Component {
+class CustomFlatListAlunos extends Component {
   constructor(props) {
     super(props);
     this.state = {
@@ -131,6 +131,11 @@ export default class CustomFlatListAlunos extends Component {
           "https://s3.amazonaws.com/uifaces/faces/twitter/adhamdannaway/128.jpg"
       }
     };
+  }
+
+  exibeTreinos=()=>{
+    this.setState({ modalVisible: false })
+    this.props.navigation.navigate('CrudTreino',{ alunoKey: this.state.aluno.key, alunoNome: this.state.aluno.nome })
   }
 
   render() {
@@ -197,7 +202,7 @@ export default class CustomFlatListAlunos extends Component {
 
                       <View style={styles.separator}/>
 
-                      <TouchableOpacity style={styles.botaoModal}>
+                      <TouchableOpacity style={styles.botaoModal} onPress={this.exibeTreinos}>
                         <Ionicons name="md-lock" size={24} color="white" />
                         <Text style={styles.textoBotaoModal}>Alterar Treino</Text>
                       </TouchableOpacity>
@@ -217,7 +222,6 @@ export default class CustomFlatListAlunos extends Component {
                         <Text style={styles.textoBotaoModal}>Cancelar</Text>
                       </TouchableOpacity>
                     </View>
-
                   </View>
                 </View>
               </View>
@@ -350,3 +354,5 @@ const styles = StyleSheet.create({
     width: "100%"
   }
 });
+
+export default withNavigation(CustomFlatListAlunos);
