@@ -23,6 +23,7 @@ import CadastrarExercicios from '../screens/CadastrarExercicios';
 import CadastroDeTreino from '../screens/CadastroDeTreino';
 import AlunoOptions from "../screens/AlunoOptions";
 import AlunoExercicios from "../screens/AlunoExercicios";
+import AlterarExercicios from "../screens/AlterarExercicio";
 
 const config = Platform.select({
   web: { headerMode: "screen" },
@@ -111,10 +112,11 @@ const NavigatorPrincipal = createDrawerNavigator(
     CadastroDeTreino: CadastroDeTreino,
     AlunoOptions: AlunoOptions,
     AlunoExercicios: AlunoExercicios,
+    AlterarExercicios: AlterarExercicios,
     tabNavigator
   },
   {
-    initialRouteName: "AlunoOptions"
+    initialRouteName: "AlterarExercicios"
   },
 );
 
