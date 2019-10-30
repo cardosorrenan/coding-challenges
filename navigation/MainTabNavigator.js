@@ -14,6 +14,8 @@ import BoasVindas from "../screens/BoasVindas";
 import LoginAluno from "../screens/LoginAluno";
 import LoginPersonal from "../screens/LoginPersonal";
 import CrudAlunos from "../screens/CrudAlunos";
+import CrudTreino from "../screens/CrudTreino";
+import AddTreino from "../screens/AddTreino";
 import PersonalOptions from "../screens/PersonalOptions";
 import ChatLogin from '../screens/ChatLogin';
 import Chat from '../screens/Chat';
@@ -23,7 +25,8 @@ import CadastrarExercicios from '../screens/CadastrarExercicios';
 import CadastroDeTreino from '../screens/CadastroDeTreino';
 import AlunoOptions from "../screens/AlunoOptions";
 import AlunoExercicios from "../screens/AlunoExercicios";
-import AlterarExercicios from "../screens/AlterarExercicio";
+import AlterarExercicio from "../screens/AlterarExercicio";
+import AlteraTreinoEspecifico from "../screens/AlteraTreinoEspecifico";
 
 const config = Platform.select({
   web: { headerMode: "screen" },
@@ -97,7 +100,7 @@ const tabNavigator = createBottomTabNavigator({
   SettingsStack
 });
 
-const NavigatorPrincipal = createDrawerNavigator(
+const NavigatorPrincipal = createStackNavigator(
   {
     ChatPrivado: ChatPrivado,
     ChatLogin: ChatLogin,
@@ -106,17 +109,20 @@ const NavigatorPrincipal = createDrawerNavigator(
     LoginAluno: LoginAluno,
     LoginPersonal: LoginPersonal,
     CrudAlunos: CrudAlunos,
+    CrudTreino: CrudTreino,
     PersonalOptions: PersonalOptions,
     MostrarExercicios: MostrarExercicios,
     CadastrarExercicios: CadastrarExercicios,
     CadastroDeTreino: CadastroDeTreino,
     AlunoOptions: AlunoOptions,
     AlunoExercicios: AlunoExercicios,
-    AlterarExercicios: AlterarExercicios,
+    AlterarExercicio: AlterarExercicio,
+    AddTreino: AddTreino,
+    AlteraTreinoEspecifico: AlteraTreinoEspecifico,
     tabNavigator
   },
   {
-    initialRouteName: "AlterarExercicios"
+    initialRouteName: "AlteraTreinoEspecifico"
   },
 );
 

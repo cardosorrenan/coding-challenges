@@ -1,84 +1,54 @@
-import React, { Component } from "react";
-import { Image, View, Text, StyleSheet, TouchableOpacity } from "react-native";
-import window from "../constants/Layout";
-import { Ionicons } from "@expo/vector-icons";
+//import liraries
+import React, { Component } from 'react';
+import { View, Text, StyleSheet } from 'react-native';
+import CustomFlatListExercicio from '../components/CustomFlatListExercicio';
+import { withNavigation } from 'react-navigation';
 
-export default class AlunoExercicios extends Component {
- 
-  static navigationOptions = ({ navigation }) => {
-    return {
-      title: "Exercicios",
-      headerStyle: {
-        backgroundColor: '#86C232',
-      },
-      headerTintColor: '#000',
-      headerTitleStyle: {
-        fontWeight: "200",
-        fontFamily: 'noto-sans',
-        color: 'black',
-        fontSize: 18,
+// create a component
+class AlunoExercicios extends Component {
   
-      },
-      
-    }
+  constructor(props) {
+    super(props);
+    this.state = {
+      //alunoNome: this.props.navigation.state.params.alunoNome
+      //alunoKey: this.props.navigation.state.params.alunoKey
+    };
+  }
+
+  static navigationOptions = {
+    title: "Exercicios",
+    headerStyle: {
+      backgroundColor: '#86C232',
+    },
+    headerTintColor: '#000',
+    headerTitleStyle: {
+      fontWeight: "200",
+      fontFamily: 'noto-sans',
+      color: '#000',
+      fontSize: 18,
+    },
   };
 
   render() {
     return (
       <View style={styles.container}>
-        <View style={styles.botaoRow}>
-          <TouchableOpacity style={styles.Botao}>
-            <Text style={styles.textoBotao}>Exercício 1</Text>
-          </TouchableOpacity>
-         </View>
-
-         <View style={styles.botaoRow}>
-          <TouchableOpacity style={styles.Botao}>
-            <Text style={styles.textoBotao}>Exercício 2</Text>
-          </TouchableOpacity>
-         </View>       
-
-        <View style={styles.botaoRow}>
-          <TouchableOpacity style={styles.Botao}>
-            <Text style={styles.textoBotao}>Exercício 3</Text>
-          </TouchableOpacity>          
-        </View>
-
+          <Text style={{marginTop: 14}}>{this.state.alunoNome}</Text>
+          <CustomFlatListExercicio/>
       </View>
     );
   }
 }
 
+// define your styles
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    justifyContent: "flex-start",
-    alignItems: "center",
-    backgroundColor: "#FFF",
-    marginTop: 30
+    width: '100%',
+    justifyContent: 'center',
+    alignItems: 'center',
+    backgroundColor: 'white',
   },
-
-  botaoRow: {
-    flexDirection: "row",
-    width: window.window.width,
-    height: window.window.height / 7,
-    justifyContent: "space-around",
-    
-  },
-
-  Botao: {
-    width: 300,
-    height: 60,
-    backgroundColor: '#61892F',
-    borderRadius: 10,
-    justifyContent: "center",
-    alignItems: "center",    
-  },
-
-  textoBotao: {
-    color: "#FFF",  
-    fontWeight: "bold",
-  },
-
-
 });
+
+//make this component available to the app
+export default withNavigation(AlunoExercicios);

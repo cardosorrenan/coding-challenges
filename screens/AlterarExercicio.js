@@ -8,7 +8,8 @@ import {
   TextInput,
   KeyboardAvoidingView,
 } from "react-native";
-
+import { KeyboardAwareScrollView } from 'react-native-keyboard-aware-scroll-view';
+import CustomFlatListExercicio from '../components/CustomFlatListExercicio';
 import * as ImagePicker from "expo-image-picker";
 
 import * as Colors from "../assets/colors/colors";
@@ -16,11 +17,40 @@ import window from "../constants/Layout";
 import { ScrollView } from "react-native-gesture-handler";
 
 export default class AlterarExercicio extends Component {
+  constructor(props) {
+    super(props);
+    this.state = {
+      //alunoNome: this.props.navigation.state.params.alunoNome
+      //alunoKey: this.props.navigation.state.params.alunoKey
+      //treinoNome: this.props.navigation.state.params.treinoNome
+      //treinoKey: this.props.navigation.state.params.treinoKey
+    };
+  }
+
+  static navigationOptions = {
+    title: "Alteração de Exercicios",
+    headerStyle: {
+      backgroundColor: '#86C232',
+    },
+    headerTintColor: '#000',
+    headerTitleStyle: {
+      fontWeight: "200",
+      fontFamily: 'noto-sans',
+      color: '#000',
+      fontSize: 18,
+    },
+  };
+ 
   render() {
     return (
-   
-     <KeyboardAvoidingView style={styles.container} behavior="padding" enabled>    
-    
+      <KeyboardAwareScrollView 
+      enableAutomaticScroll
+      resetScrollToCoords={{ x: 0, y: 0 }}
+      extraScrollHeight={60}
+      enableOnAndroid={true}
+      contentContainerStyle={styles.container}
+      >
+      <ScrollView>
       <View style={styles.inputMaior}>
         <View>
         <Text style={styles.textTitulo}>Exercício</Text>
@@ -39,34 +69,54 @@ export default class AlterarExercicio extends Component {
       <View style ={styles.inputMenor}>
       <View>
         <Text style={styles.textTituloMenor}>Série</Text>
-        <TextInput style={styles.txtInputMenor} placeholder={"3"} />
+        <TextInput
+         style={styles.txtInputMenor} placeholder={"3"} 
+         keyboardType={"numeric"}
+         />
       </View>
       <View>
         <Text style={styles.textTituloMenor}>Repetições</Text>
         <TextInput 
-        style={styles.txtInputMenor} placeholder={"10"} />
+        style={styles.txtInputMenor} placeholder={"10"}
+        keyboardType={"numeric"}
+        />
       </View>
       <View>
         <Text style={styles.textTituloMenor}>Cadência</Text>
-        <TextInput style={styles.txtInputMenor} placeholder={"3"} />
+        <TextInput style={styles.txtInputMenor} placeholder={"3"} 
+        keyboardType={"numeric"}
+        />
       </View>
       <View>
         <Text style={styles.textTituloMenor}>Descanso</Text>
-        <TextInput style={styles.txtInputMenor} placeholder={"60"} />
+        <TextInput style={styles.txtInputMenor} placeholder={"60"}
+        keyboardType={"numeric"}
+        />
       </View>
       <View>
-        <Text style={styles.textTituloMenor}>Carga</Text>
+        <Text
+         style={styles.textTituloMenor}>Carga</Text>
         <TextInput
-         style={styles.txtInputMenor} placeholder={"3"} />
+         style={styles.txtInputMenor} placeholder={"3"}
+         keyboardType={"numeric"}
+         />
       </View>
      
       </View>         
-      
+      <View
+          style={{
+            flexDirection: "row",
+            justifyContent: "space-around",
+            width: window.window.width
+          }}
+        >
       <TouchableOpacity style={styles.btnActions}>
             <Text style={styles.btnTxtActions}> Aplicar alteração </Text>
       </TouchableOpacity>
-      <View style={{ height: 10 }} />
-      </KeyboardAvoidingView>
+        </View>
+        </ScrollView>
+      </KeyboardAwareScrollView>
+    
     );
   }
 }
