@@ -16,7 +16,7 @@ class CrudTreino extends Component {
   }
 
   static navigationOptions = {
-    title: "Alterar Treino",
+    title: "Treinos",
     headerStyle: {
       backgroundColor: '#86C232',
     },

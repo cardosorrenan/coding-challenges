@@ -37,6 +37,7 @@ export default class LoginScreen extends Component {
   render() {
     return (
       <KeyboardAvoidingView style={styles.container} behavior="padding">
+         <Image source={require('../assets/images/bgFit.png')} style={styles.backgroundImage} />
         <TouchableWithoutFeedback onPress={Keyboard.dismiss}>
           <View style={styles.loginFormView}>
             <Image source={logo} style={styles.logo} />
@@ -71,6 +72,12 @@ const styles = StyleSheet.create({
     alignItems: "center",
     backgroundColor: '#454545',
     width: '100%',
+  },
+
+  backgroundImage: {
+    resizeMode: 'contain',
+    position: 'absolute',
+    height: "100%",
   },
 
   logo: { 

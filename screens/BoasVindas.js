@@ -85,7 +85,7 @@ const styles = StyleSheet.create({
     marginTop: 0,
     justifyContent: "flex-start",
     alignItems: "center",
-    backgroundColor: '#454545',
+    backgroundColor: '#e5e5e5',
   },
 
   logo: { 

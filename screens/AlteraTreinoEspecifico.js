@@ -1,10 +1,9 @@
 //import liraries
 import React, { Component } from 'react';
-import { ScrollView, View, Text, StyleSheet } from 'react-native';
+import { ScrollView, View, Text, StyleSheet, TouchableOpacity } from 'react-native';
 import CustomFlatListExercicio from '../components/CustomFlatListExercicio';
 import { withNavigation } from 'react-navigation';
-import { TextInput } from 'react-native-gesture-handler';
-import { Button } from "react-native-elements";
+import { Ionicons } from "@expo/vector-icons";
 import {Dimensions } from "react-native";
 // create a component
 class AlterarTreinoEspecifico extends Component {
@@ -18,7 +17,7 @@ class AlterarTreinoEspecifico extends Component {
     };
   }
   static navigationOptions = {
-    title: "Alterar Treino",
+    title: "Visualizar Treino",
     headerStyle: {
       backgroundColor: '#86C232',
     },
@@ -39,12 +38,17 @@ class AlterarTreinoEspecifico extends Component {
             <View style={{justifyContent: "flex-start"}}>
               <Text style={styles.headerText}>Treino</Text>
             </View>
-            <Text
-              placeholder={this.state.treinoNome}
-              placeholderColor={"#d2d2d2"}
-              style={styles.loginFormTextInput}
-              secureTextEntry={true}
-            />  
+            <View style={{flexDirection: "row", alignItems: 'center'}}>
+              <Text
+                placeholder={this.state.treinoNome}
+                placeholderColor={"#d2d2d2"}
+                style={styles.loginFormTextInput}
+                secureTextEntry={true}
+              />
+              <TouchableOpacity style={{ marginLeft: 20}} onPress={() => navigation.navigate("")}>
+                <Ionicons name="md-trash" color={'#cc0000'} size={42} />
+              </TouchableOpacity> 
+            </View>
           </View>
             <ScrollView >
               <View style={{ alignItems: 'center'}}>
@@ -93,8 +97,8 @@ const styles = StyleSheet.create({
   },
 
   loginFormTextInput: {
-    height: 60,
-    width: Dimensions.get('window').width / 1.3,
+    height: 50,
+    width: Dimensions.get('window').width / 1.6,
     fontSize: 14,
     borderRadius: 5,
     backgroundColor: "#fff",

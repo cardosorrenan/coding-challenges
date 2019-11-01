@@ -1,54 +1,65 @@
 import React, { Component } from "react";
 import {
   Keyboard,
+  Text,
   Image,
   View,
   TextInput,
   TouchableWithoutFeedback,
   KeyboardAvoidingView,
-  StyleSheet,
+  StyleSheet
 } from "react-native";
 import { Button } from "react-native-elements";
-import logo from "../assets/images/logoApp.jpg";
+import logo from "../../assets/images/logoApp.jpg";
+import * as Colors from "../../assets/colors/colors";
 
 export default class LoginScreen extends Component {
   static navigationOptions = {
-    title: "Login Aluno",
+    title: "Login Personal",
     headerStyle: {
-      backgroundColor: '#86C232',
+      backgroundColor: Colors.verdeNeon,
     },
-    headerTintColor: '#000',
+    headerTintColor:  Colors.preto,
     headerTitleStyle: {
       fontWeight: "200",
       fontFamily: 'noto-sans',
-      color: "#000",
+      color: Colors.preto,
       fontSize: 18,
     },
   };
 
+  constructor() {
+    super()
+    this.state = {
+       personal: 'Maromba'
+    }
+  }
+
   render() {
     return (
       <KeyboardAvoidingView style={styles.container} behavior="padding">
-        <TouchableWithoutFeedback onPress={Keyboard.dismiss}>  
-            <View style={styles.loginFormView}>
-              <Image source={logo} style={styles.logo} />
-              <TextInput
-                placeholder="Usuário"
-                placeholderColor={"#d2d2d2"}
-                style={styles.loginFormTextInput}
-              />
-              <TextInput
-                placeholder="Senha"
-                placeholderColor={"#d2d2d2"}
-                style={styles.loginFormTextInput}
-                secureTextEntry={true}
-              />
-              <Button
-                buttonStyle={styles.loginButton}
-                onPress={() => this.props.navigation.navigate("AlunoOptions")}
-                title="Login"
-              />
-            </View>
+         <Image source={require('../../assets/images/bgFit.png')} style={styles.backgroundImage} />
+        <TouchableWithoutFeedback onPress={Keyboard.dismiss}>
+          <View style={styles.loginFormView}>
+            <Image source={logo} style={styles.logo} />
+            <Text style={styles.hello} >Olá, {this.state.personal}</Text>
+            <TextInput
+              placeholder="Usuário"
+              placeholderColor={Colors.cinzaClaro}
+              style={styles.loginFormTextInput}
+            />
+            <TextInput
+              placeholder="Senha"
+              placeholderColor={Colors.cinzaClaro}
+              style={styles.loginFormTextInput}
+              secureTextEntry={true}
+            />
+            <Button
+              buttonStyle={styles.loginButton}
+              onPress={() => this.props.navigation.navigate("PersonalOptions")}
+              title="Login"
+            />
+          </View>
         </TouchableWithoutFeedback>
       </KeyboardAvoidingView>
     );
@@ -64,6 +75,12 @@ const styles = StyleSheet.create({
     width: '100%',
   },
 
+  backgroundImage: {
+    resizeMode: 'contain',
+    position: 'absolute',
+    height: "100%",
+  },
+
   logo: { 
     width: 200,
     height: 200,
@@ -75,6 +92,14 @@ const styles = StyleSheet.create({
   loginFormView: {
     flex: 1,
     alignItems: 'center',
+  },
+
+  hello: {
+    fontFamily: 'noto-sans',
+    fontSize: 14,
+    lineHeight: 20,
+    textAlign: 'center',
+    color: 'white'
   },
 
   loginFormTextInput: {
@@ -105,4 +130,5 @@ const styles = StyleSheet.create({
     shadowOpacity: 1.0,
     marginTop: 50,
   },
+
 });

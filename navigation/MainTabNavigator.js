@@ -6,13 +6,25 @@ import {
   createDrawerNavigator
 } from "react-navigation";
 
+// components
 import TabBarIcon from "../components/TabBarIcon";
+
+// screens
+import BoasVindas from "../screens/BoasVindas";
+
+// screens/personalScreens/
+import LoginPersonal from "../screens/personalScreens/LoginPersonal";
+
+// screens/alunoScreens/
+import LoginAluno from "../screens/alunoScreens/LoginAluno";
+
+
+
+
 import HomeScreen from "../screens/HomeScreen";
 import LinksScreen from "../screens/LinksScreen";
 import SettingsScreen from "../screens/SettingsScreen";
-import BoasVindas from "../screens/BoasVindas";
-import LoginAluno from "../screens/LoginAluno";
-import LoginPersonal from "../screens/LoginPersonal";
+
 import CrudAlunos from "../screens/CrudAlunos";
 import CrudTreino from "../screens/CrudTreino";
 import AddTreino from "../screens/AddTreino";
@@ -25,6 +37,8 @@ import CadastrarExercicios from '../screens/CadastrarExercicios';
 import CadastroDeTreino from '../screens/CadastroDeTreino';
 import AlunoOptions from "../screens/AlunoOptions";
 import AlteraTreinoEspecifico from "../screens/AlteraTreinoEspecifico";
+import AddExercicioAluno from "../screens/AddExercicioAluno";
+import ViewExercicios from "../screens/ViewExercicios";
 
 const config = Platform.select({
   web: { headerMode: "screen" },
@@ -115,10 +129,12 @@ const NavigatorPrincipal = createStackNavigator(
     AlunoOptions: AlunoOptions,
     AddTreino: AddTreino,
     AlteraTreinoEspecifico: AlteraTreinoEspecifico,
+    AddExercicioAluno: AddExercicioAluno,
+    ViewExercicios: ViewExercicios,
     tabNavigator
   },
   {
-    initialRouteName: "CrudAlunos"
+    initialRouteName: "BoasVindas"
   },
 );
 

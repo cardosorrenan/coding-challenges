@@ -67,14 +67,19 @@ class CustomFlatListExercicios extends Component {
   }
 
   addExercicio=()=>{
-    this.props.navigation.navigate('AddExercicio')
+    this.props.navigation.navigate('AddExercicioAluno')
   }
 
+  alteraExercicio=()=>{ // Aqui vai a tela do Heli
+    this.props.navigation.navigate('', { exercicioKey: item.key, exercicioNome: item.nomeExercicio }) // Aqui vai a tela do Heli
+  }
+
+  
   render() {
     const items = this.state.data.map(item => {
       return (
         <View style = {styles.flatList}>
-          <TouchableOpacity key={item.key} style={styles.itemList} onPress={() => this.props.navigation.navigate('AlteraExercicio', { exercicioKey: item.key, exercicioNome: item.nomeExercicio })}>        
+          <TouchableOpacity key={item.key} style={styles.itemList} onPress={this.alteraExercicio}>        
               <Text style={styles.tipoTreino}>{item.nomeExercicio}</Text>
           </TouchableOpacity>
         </View>
