@@ -9,7 +9,8 @@ import {
 import window from "../constants/Layout";
 import { Ionicons } from "@expo/vector-icons";
 import { withNavigation } from 'react-navigation';
-import {Dimensions } from "react-native";
+import { Dimensions } from "react-native";
+
 const mockExercicio = [
   {
     nomeExercicio: "exercicio0",

@@ -1,11 +1,10 @@
-//import liraries
 import React, { Component } from 'react';
-import { ScrollView, View, Text, StyleSheet, TouchableOpacity } from 'react-native';
-import CustomFlatListExercicio from '../components/CustomFlatListExercicio';
+import { ScrollView, View, Text, StyleSheet, TouchableOpacity, Dimensions } from 'react-native';
+import CustomFlatListExercicio from "../../components/CustomFlatListExercicio"
 import { withNavigation } from 'react-navigation';
 import { Ionicons } from "@expo/vector-icons";
-import {Dimensions } from "react-native";
-// create a component
+import * as Colors from "../../assets/colors/colors";
+
 class AlterarTreinoEspecifico extends Component {
   constructor(props) {
     super(props);
@@ -16,50 +15,49 @@ class AlterarTreinoEspecifico extends Component {
       //treinoKey: this.props.navigation.state.params.treinoKey
     };
   }
+
   static navigationOptions = {
     title: "Visualizar Treino",
     headerStyle: {
-      backgroundColor: '#86C232',
+      backgroundColor: Colors.verdeNeon,
     },
-    headerTintColor: '#000',
+    headerTintColor: Colors.preto,
     headerTitleStyle: {
       fontWeight: "200",
       fontFamily: 'noto-sans',
-      color: '#000',
+      color: Colors.preto,
       fontSize: 18,
     },
   };
 
   render() {
     return (
-      
-        <View style={styles.container}>
-          <View style={styles.header}>
-            <View style={{justifyContent: "flex-start"}}>
-              <Text style={styles.headerText}>Treino</Text>
-            </View>
-            <View style={{flexDirection: "row", alignItems: 'center'}}>
-              <Text
-                placeholder={this.state.treinoNome}
-                placeholderColor={"#d2d2d2"}
-                style={styles.loginFormTextInput}
-                secureTextEntry={true}
-              />
-              <TouchableOpacity style={{ marginLeft: 20}} onPress={() => navigation.navigate("")}>
-                <Ionicons name="md-trash" color={'#cc0000'} size={42} />
-              </TouchableOpacity> 
-            </View>
+      <View style={styles.container}>
+        <View style={styles.header}>
+          <View style={{justifyContent: "flex-start"}}>
+            <Text style={styles.headerText}>Treino</Text>
           </View>
-            <ScrollView >
-              <View style={{ alignItems: 'center'}}>
-                <View style={{width: '80%', marginTop: 25}}>
-                  <Text style={styles.containerText}>Exercícios</Text>
-                </View>
-                <CustomFlatListExercicio />
-              </View>      
-            </ScrollView>
+          <View style={{flexDirection: "row", alignItems: 'center'}}>
+            <Text
+              placeholder={this.state.treinoNome}
+              placeholderColor={Colors.cinzaClaro}
+              style={styles.loginFormTextInput}
+              secureTextEntry={true}
+            />
+            <TouchableOpacity style={{ marginLeft: 20}} onPress={() => navigation.navigate("")}>
+              <Ionicons name="md-trash" color={Colors.vermelhoVivo} size={42} />
+            </TouchableOpacity> 
+          </View>
         </View>
-      
+          <ScrollView >
+            <View style={{ alignItems: 'center'}}>
+              <View style={{width: '80%', marginTop: 25}}>
+                <Text style={styles.containerText}>Exercícios</Text>
+              </View>
+              <CustomFlatListExercicio />
+            </View>      
+          </ScrollView>
+      </View>
     );
   }
 }
@@ -68,13 +66,13 @@ class AlterarTreinoEspecifico extends Component {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: "#F5f5f5",
+    backgroundColor: Colors.branco,
     width: '100%',
     alignItems: 'center',
   },
 
   header: {
-    backgroundColor: "#61892F",
+    backgroundColor: Colors.verdeEscuro,
     alignItems: 'center',
     justifyContent: "center",
     height: 140,
@@ -83,7 +81,7 @@ const styles = StyleSheet.create({
 
   loginButton: {
     borderRadius: 5,
-    backgroundColor: '#61892F',
+    backgroundColor: Colors.verdeEscuro,
     justifyContent: "center",
     alignItems: "center",
     width: 135,
@@ -93,7 +91,7 @@ const styles = StyleSheet.create({
     shadowColor: 'rgba(0, 0, 0, 0.25)',
     shadowOpacity: 1.0,
     borderWidth: 1,
-    borderColor: 'white',
+    borderColor: Colors.branco,
   },
 
   loginFormTextInput: {
@@ -101,7 +99,7 @@ const styles = StyleSheet.create({
     width: Dimensions.get('window').width / 1.6,
     fontSize: 14,
     borderRadius: 5,
-    backgroundColor: "#fff",
+    backgroundColor: Colors.branco,
     paddingLeft: 15,
     fontFamily: 'open-sans',
     elevation: 10,
@@ -116,7 +114,7 @@ const styles = StyleSheet.create({
   },
 
   headerText: {
-    color: "#FFF",
+    color: Colors.branco,
     fontWeight: "bold",
     fontSize: 16,
     fontFamily: 'maven-pro',
@@ -125,7 +123,7 @@ const styles = StyleSheet.create({
   },
 
   containerText: {
-    color: "#61892F",
+    color: Colors.verdeEscuro,
     fontWeight: "bold",
     fontSize: 16,
     fontFamily: 'maven-pro',
@@ -133,5 +131,4 @@ const styles = StyleSheet.create({
   },
 });
 
-//make this component available to the app
 export default withNavigation(AlterarTreinoEspecifico);

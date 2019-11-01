@@ -1,7 +1,14 @@
 import React, { Component } from "react";
-import { Image, View, Text, StyleSheet, TouchableOpacity } from "react-native";
-import window from "../constants/Layout";
+import { 
+  Image, 
+  View, 
+  Text, 
+  StyleSheet, 
+  TouchableOpacity 
+} from "react-native";
+import window from "../../constants/Layout";
 import { Ionicons } from "@expo/vector-icons";
+import * as Colors from "../../assets/colors/colors";
 
 export default class PersonalOptions extends Component {
 
@@ -9,12 +16,12 @@ export default class PersonalOptions extends Component {
     return {
       title: "Personal Maromba",
       headerStyle: {
-        backgroundColor: '#86C232',
+        backgroundColor: Colors.verdeNeon,
       },
-      headerTintColor: '#fff',
+      headerTintColor: Colors.branco,
       headerTitleStyle: {
         fontWeight: "200",
-        color: 'black',
+        color: Colors.black,
         fontFamily: 'noto-sans',
         fontSize: 18,
       },
@@ -34,7 +41,7 @@ export default class PersonalOptions extends Component {
   render() {
     return (
       <View style={styles.container}>
-        <Image source={require('../assets/images/bgFit.png')} style={styles.backgroundImage} />
+        <Image source={require('../../assets/images/bgFit.png')} style={styles.backgroundImage} />
         <View style={styles.botaoRow}>
           <TouchableOpacity style={styles.Botao} onPress={() => this.props.navigation.navigate("CrudAlunos")}>
             <Ionicons style={styles.icon} name="ios-body" size={56} />
@@ -73,7 +80,7 @@ const styles = StyleSheet.create({
     flex: 1,
     justifyContent: "center",
     alignItems: "center",
-    backgroundColor: "#86C232",
+    backgroundColor: Colors.verdeNeon,
   },
 
   backgroundImage: {
@@ -92,7 +99,7 @@ const styles = StyleSheet.create({
   Botao: {
     width: 140,
     height: 140,
-    backgroundColor: '#86C232',
+    backgroundColor: Colors.verdeNeon,
     borderRadius: 10,
     justifyContent: "flex-end",
     alignItems: "center",

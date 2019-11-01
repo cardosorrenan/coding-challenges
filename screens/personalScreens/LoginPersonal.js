@@ -71,7 +71,7 @@ const styles = StyleSheet.create({
     flex: 1,
     justifyContent: "center",
     alignItems: "center",
-    backgroundColor: '#454545',
+    backgroundColor: Colors.cinzaEscuro,
     width: '100%',
   },
 
@@ -107,7 +107,7 @@ const styles = StyleSheet.create({
     width: 250,
     fontSize: 14,
     borderRadius: 5,
-    backgroundColor: "#fff",
+    backgroundColor: Colors.branco,
     paddingLeft: 15,
     fontFamily: 'open-sans',
     marginTop: 20,
@@ -119,7 +119,7 @@ const styles = StyleSheet.create({
 
   loginButton: {
     borderRadius: 5,
-    backgroundColor: '#61892F',
+    backgroundColor: Colors.verdeEscuro,
     justifyContent: "center",
     alignItems: "center",
     width: 135,

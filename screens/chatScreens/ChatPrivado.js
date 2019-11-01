@@ -1,7 +1,7 @@
 //import liraries
 import React, { Component } from "react";
 import { View, Text, StyleSheet, FlatList, ScrollView } from "react-native";
-import Fire from "../database/FireChat";
+import Fire from "../../database/FireChat";
 
 // create a component
 class ChatPrivado extends Component {

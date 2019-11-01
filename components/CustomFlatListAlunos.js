@@ -2,26 +2,18 @@ import React, { Component } from "react";
 import {
   View,
   Text,
-  FlatList,
   TouchableOpacity,
   StyleSheet,
   Image,
   SafeAreaView,
   ScrollView
 } from "react-native";
-
 import Modal from "react-native-modal";
-
-import {
-  cinzaEscuro,
-  verdeEscuro,
-  branco,
-  verdeNeon,
-  verdeNormal
-} from "../assets/colors/colors";
+import * as Colors from "../assets/colors/colors";
 import window from "../constants/Layout";
 import { Ionicons } from "@expo/vector-icons";
 import { withNavigation } from 'react-navigation';
+
 const mockAlunos = [
   {
     nome: "Italo Alves",
@@ -95,27 +87,6 @@ const mockAlunos = [
   }
 ];
 
-const avatar_url =
-  "https://s3.amazonaws.com/uifaces/faces/twitter/adhamdannaway/128.jpg";
-
-/*
-class ModalContent extends Component {
-
-  state={
-    isVisible: false
-  }
-
-  render() {
-    let isVisible,
-      userNome,
-      userAvatar,
-      userPlano = this.props;
-    return (
-
-    );
-  }
-}
-*/
 
 class CustomFlatListAlunos extends Component {
   constructor(props) {
@@ -135,7 +106,7 @@ class CustomFlatListAlunos extends Component {
 
   exibeTreinos=()=>{
     this.setState({ modalVisible: false })
-    this.props.navigation.navigate('CrudTreino',{ alunoKey: this.state.aluno.key, alunoNome: this.state.aluno.nome })
+    this.props.navigation.navigate('CrudTreino', { alunoKey: this.state.aluno.key, alunoNome: this.state.aluno.nome } )
   }
 
   render() {
@@ -165,14 +136,12 @@ class CustomFlatListAlunos extends Component {
     return (
       <SafeAreaView>
         <View >
-          
           <ScrollView>
             <TouchableOpacity style={styles.addAlunoButton}>
-              <Ionicons name="md-add-circle-outline" size={45} color='#61892F' />
+              <Ionicons name="md-add-circle-outline" size={45} color={Colors.verdeEscuro} />
             </TouchableOpacity>
             {items}
           </ScrollView>
-          
           <Modal
             // animationType="slide"
             // transparent={false}
@@ -191,34 +160,26 @@ class CustomFlatListAlunos extends Component {
                       <Text style={styles.userPlanoModal}>{this.state.aluno.plano}</Text>
                     </View>
                   </View>
-
-                  <View style={styles.botoesModalContainer}>
-                    
+                  <View style={styles.botoesModalContainer}>     
                     <View style={{flexDirection: 'row'}} >
                       <TouchableOpacity style={styles.botaoModal}>
-                        <Ionicons name="md-lock" size={24} color="white" />
+                        <Ionicons name="md-lock" size={24} color={Colors.branco} />
                         <Text style={styles.textoBotaoModal}>Alterar Dados</Text>
                       </TouchableOpacity>
-
                       <View style={styles.separator}/>
-
                       <TouchableOpacity style={styles.botaoModal} onPress={this.exibeTreinos}>
-                        <Ionicons name="md-lock" size={24} color="white" />
+                        <Ionicons name="md-lock" size={24} color={Colors.branco} />
                         <Text style={styles.textoBotaoModal}>Alterar Treino</Text>
                       </TouchableOpacity>
-
                       <View style={styles.separator}/>
-
                       <TouchableOpacity style={styles.botaoModal}>
-                        <Ionicons name="md-trash" size={24} color="red" />
+                        <Ionicons name="md-trash" size={24} color={Colors.vermelhoVivo} />
                         <Text style={styles.textoBotaoModal}>Excluir</Text>
                       </TouchableOpacity>
-
                       <View style={styles.separator}>
-                      </View>
-                      
+                      </View>            
                       <TouchableOpacity style={styles.botaoModal} onPress={() => { this.setState({ modalVisible: false }); }}>
-                        <Ionicons name="md-close" size={24} color="red" />
+                        <Ionicons name="md-close" size={24} color={Colors.vermelhoVivo} />
                         <Text style={styles.textoBotaoModal}>Cancelar</Text>
                       </TouchableOpacity>
                     </View>
@@ -245,7 +206,7 @@ const styles = StyleSheet.create({
 
   userAvatar: {
     borderWidth: 2,
-    borderColor: '#61892F',
+    borderColor: Colors.verdeEscuro,
     height: window.window.height / 10 - 5,
     width: window.window.height / 10 - 5,
     borderRadius: (window.window.height / 10 - 5) / 2,
@@ -257,7 +218,7 @@ const styles = StyleSheet.create({
   },
 
   userNome: {
-    color: "#61892F",
+    color: Colors.verdeEscuro,
     fontWeight: "bold",
     fontSize: 16,
     fontFamily: 'maven-pro',
@@ -266,7 +227,7 @@ const styles = StyleSheet.create({
 
   userPlano: {
     fontFamily: 'maven-pro',
-    color: "#61892F",
+    color: Colors.verdeEscuro,
     fontSize: 13
   },
 
@@ -281,13 +242,13 @@ const styles = StyleSheet.create({
   },
 
   addAlunoButtonText: {
-    color: branco,
+    color: Colors.branco,
     fontWeight: "bold",
     fontSize: 25
   },
 
   modal: {
-    backgroundColor: "#86C232",
+    backgroundColor: Colors.verdeNeon,
     alignSelf: "center",
     width: window.window.width - 20,
     height: 280,
@@ -299,7 +260,7 @@ const styles = StyleSheet.create({
 
   userAvatarModal: {
     borderWidth: 3,
-    borderColor: '#FFF',
+    borderColor: Colors.branco,
     height: window.window.height / 5.5 - 5,
     width: window.window.height / 5.5 - 5,
     borderRadius: 100,
@@ -307,7 +268,7 @@ const styles = StyleSheet.create({
   },
 
   userNomeModal: {
-    color: "#FFF",
+    color: Colors.branco,
     fontWeight: "bold",
     fontSize: 21,
     fontFamily: 'maven-pro',
@@ -316,7 +277,7 @@ const styles = StyleSheet.create({
 
   userPlanoModal: {
     fontFamily: 'maven-pro',
-    color: "#FFF",
+    color: Colors.branco,
     fontSize: 16
   },
 
@@ -340,7 +301,7 @@ const styles = StyleSheet.create({
   textoBotaoModal: {
     marginTop: 10,
     fontFamily: 'maven-pro',
-    color: "#FFF",
+    color: Colors.branco,
     textAlign: "center",
   },
   
@@ -348,7 +309,6 @@ const styles = StyleSheet.create({
     flexDirection: "row",
     justifyContent: "space-between",
     alignItems: "center",
-    // alignSelf: "center",
     position: 'absolute',
     bottom:5,
     width: "100%"

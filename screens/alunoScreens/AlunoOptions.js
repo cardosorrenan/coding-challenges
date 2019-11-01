@@ -1,7 +1,14 @@
 import React, { Component } from "react";
-import { Image, View, Text, StyleSheet, TouchableOpacity } from "react-native";
-import window from "../constants/Layout";
+import { 
+  Image, 
+  View, 
+  Text, 
+  StyleSheet, 
+  TouchableOpacity 
+} from "react-native";
+import window from "../../constants/Layout";
 import { Ionicons } from "@expo/vector-icons";
+import * as Colors from "../../assets/colors/colors";
 
 export default class AlunoOptions extends Component {
  
@@ -9,13 +16,13 @@ export default class AlunoOptions extends Component {
     return {
       title: "Aluno Maromba",
       headerStyle: {
-        backgroundColor: '#86C232',
+        backgroundColor: Colors.verdeNeon,
       },
-      headerTintColor: '#fff',
+      headerTintColor: Colors.branco,
       headerTitleStyle: {
         fontWeight: "200",
         fontFamily: 'noto-sans',
-        color: 'black',
+        color: Colors.black,
         fontSize: 18,
       },
       headerLeft: (
@@ -34,7 +41,7 @@ export default class AlunoOptions extends Component {
   render() {
     return (
       <View style={styles.container}>
-        <Image source={require('../assets/images/bgFit.png')} style={styles.backgroundImage} />
+        <Image source={require('../../assets/images/bgFit.png')} style={styles.backgroundImage} />
         <View style={styles.botaoRow}>
           <TouchableOpacity style={styles.Botao}>
             <Ionicons style={styles.icon} name="md-analytics" size={56} />
@@ -68,7 +75,7 @@ const styles = StyleSheet.create({
     flex: 1,
     justifyContent: "center",
     alignItems: "center",
-    backgroundColor: "#86C232",
+    backgroundColor: Colors.verdeNeon,
   },
 
   backgroundImage: {
@@ -87,7 +94,7 @@ const styles = StyleSheet.create({
   Botao: {
     width: 140,
     height: 140,
-    backgroundColor: '#86C232',
+    backgroundColor: Colors.verdeNeon,
     borderRadius: 10,
     justifyContent: "flex-end",
     alignItems: "center",
@@ -96,7 +103,6 @@ const styles = StyleSheet.create({
   BotaoInvisible: {
     width: 140,
     height: 140,
-    //backgroundColor: '#86C232',
     borderRadius: 10,
     justifyContent: "flex-end",
     alignItems: "center",
@@ -104,14 +110,14 @@ const styles = StyleSheet.create({
 
   icon: {
     marginBottom: 25,
-    color: 'black',
+    color: Colors.preto,
   },
 
   botaoBottom: {
     textAlign: 'center',
     alignItems: 'center',
     justifyContent: "center",
-    backgroundColor: 'black',
+    backgroundColor: Colors.preto,
     width: 140,
     height: 30,
     paddingBottom: 5,
@@ -124,7 +130,7 @@ const styles = StyleSheet.create({
     fontSize: 14,
     lineHeight: 20,
     textAlign: 'center',
-    color: 'white'
+    color: Colors.branco
   },
 
 });

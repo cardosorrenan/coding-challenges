@@ -1,18 +1,17 @@
-//import liraries
 import React, { Component } from 'react';
 import { View, Text, StyleSheet } from 'react-native';
-import CustomFlatListTreino from '../components/CustomFlatListTreino';
 import { withNavigation } from 'react-navigation';
 import { TextInput } from 'react-native-gesture-handler';
 import { Button } from "react-native-elements";
-// create a component
-class AddTreino extends Component {
+
+class AddExercicioAluno extends Component {
   constructor(props) {
     super(props);
     this.state = {
       novoTreino: "",
     };
   }
+  
   static navigationOptions = {
     title: "Adicionar Treino",
     headerStyle: {
@@ -31,15 +30,15 @@ class AddTreino extends Component {
     return (
       <View style={styles.container}>
           <TextInput
-                placeholder="Novo treino..."
+                placeholder="Selecionar Exercício..."
                 placeholderColor={"#d2d2d2"}
                 style={styles.loginFormTextInput}
                 secureTextEntry={true}
               />
               <Button
                 buttonStyle={styles.loginButton}
-                onPress={() => this.props.navigation.navigate("CrudTreino")}
-                title="Adicionar"
+                onPress={() => this.props.navigation.navigate("AlteraTreinoEspecifico")}
+                title="Adicionar Exercício"
               />
       
       </View>
@@ -55,12 +54,13 @@ const styles = StyleSheet.create({
     width: '100%',
     alignItems: 'center',
   },
+
   loginButton: {
     borderRadius: 5,
     backgroundColor: '#61892F',
     justifyContent: "center",
     alignItems: "center",
-    width: 135,
+    width: 180,
     height: 60,
     elevation: 10,
     shadowOffset: {  width: 0,  height: 10,  },
@@ -94,4 +94,4 @@ const styles = StyleSheet.create({
 });
 
 //make this component available to the app
-export default withNavigation(AddTreino);
+export default withNavigation(AddExercicioAluno);

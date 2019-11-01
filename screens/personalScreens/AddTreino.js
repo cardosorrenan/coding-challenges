@@ -1,11 +1,10 @@
-//import liraries
 import React, { Component } from 'react';
-import { View, Text, StyleSheet } from 'react-native';
-import CustomFlatListTreino from '../components/CustomFlatListTreino';
+import { View,  StyleSheet } from 'react-native';
 import { withNavigation } from 'react-navigation';
 import { TextInput } from 'react-native-gesture-handler';
 import { Button } from "react-native-elements";
-// create a component
+import * as Colors from "../../assets/colors/colors";
+
 class AddTreino extends Component {
   constructor(props) {
     super(props);
@@ -13,16 +12,17 @@ class AddTreino extends Component {
       novoTreino: "",
     };
   }
+
   static navigationOptions = {
     title: "Adicionar Treino",
     headerStyle: {
-      backgroundColor: '#86C232',
+      backgroundColor: Colors.verdeNeon,
     },
-    headerTintColor: '#000',
+    headerTintColor: Colors.preto,
     headerTitleStyle: {
       fontWeight: "200",
       fontFamily: 'noto-sans',
-      color: '#000',
+      color: Colors.preto,
       fontSize: 18,
     },
   };
@@ -30,34 +30,33 @@ class AddTreino extends Component {
   render() {
     return (
       <View style={styles.container}>
-          <TextInput
-                placeholder="Novo treino..."
-                placeholderColor={"#d2d2d2"}
-                style={styles.loginFormTextInput}
-                secureTextEntry={true}
-              />
-              <Button
-                buttonStyle={styles.loginButton}
-                onPress={() => this.props.navigation.navigate("CrudTreino")}
-                title="Adicionar"
-              />
-      
+        <TextInput
+          placeholder="Novo treino..."
+          placeholderColor={Colors.cinzaClaro}
+          style={styles.loginFormTextInput}
+          secureTextEntry={true}
+        />
+        <Button
+          buttonStyle={styles.loginButton}
+          onPress={() => this.props.navigation.navigate("CrudTreino")}
+          title="Adicionar"
+        />
       </View>
     );
   }
 }
 
-// define your styles
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: "#61892F",
+    backgroundColor: Colors.verdeEscuro,
     width: '100%',
     alignItems: 'center',
   },
+
   loginButton: {
     borderRadius: 5,
-    backgroundColor: '#61892F',
+    backgroundColor: Colors.verdeEscuro,
     justifyContent: "center",
     alignItems: "center",
     width: 135,
@@ -68,7 +67,7 @@ const styles = StyleSheet.create({
     shadowOpacity: 1.0,
     marginTop: 25,
     borderWidth: 1,
-    borderColor: 'white',
+    borderColor: Colors.branco,
   },
 
   loginFormTextInput: {
@@ -76,7 +75,7 @@ const styles = StyleSheet.create({
     width: 250,
     fontSize: 14,
     borderRadius: 5,
-    backgroundColor: "#fff",
+    backgroundColor: Colors.branco,
     paddingLeft: 15,
     fontFamily: 'open-sans',
     marginTop: 20,
