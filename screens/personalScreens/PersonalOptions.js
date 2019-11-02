@@ -49,7 +49,7 @@ export default class PersonalOptions extends Component {
               <Text style={styles.textoBotao}>Alunos</Text>
             </View>
           </TouchableOpacity>
-          <TouchableOpacity style={styles.Botao} onPress={() => this.props.navigation.navigate("ViewExercicios")}>
+          <TouchableOpacity style={styles.Botao} onPress={() => this.props.navigation.navigate("Exercicios")}>
             <Ionicons style={styles.icon} name="md-bicycle" size={56} />
             <View style={styles.botaoBottom}>
               <Text style={styles.textoBotao}>Exercícios</Text>

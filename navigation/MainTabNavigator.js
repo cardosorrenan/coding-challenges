@@ -10,11 +10,13 @@ import BoasVindas from "../screens/BoasVindas";
 // screens/personalScreens/
 import LoginPersonal from "../screens/personalScreens/LoginPersonal";
 import PersonalOptions from "../screens/personalScreens/PersonalOptions";
+import Exercicios from '../screens/Exercicios';
 import CrudAlunos from "../screens/personalScreens/CrudAlunos";
 import CrudTreino from "../screens/personalScreens/CrudTreino";
 import AddTreino from "../screens/personalScreens/AddTreino";
 import AlteraTreinoEspecifico from "../screens/personalScreens/AlteraTreinoEspecifico";
 import AddExercicioAluno from "../screens/personalScreens/AddExercicioAluno";
+import AlterarExercicio from '../screens/AlterarExercicio';
 
 // screens/alunoScreens/
 import LoginAluno from "../screens/alunoScreens/LoginAluno";
@@ -25,13 +27,13 @@ import Chat from '../screens/chatScreens/Chat';
 import ChatLogin from '../screens/chatScreens/ChatLogin';
 import ChatPrivado from '../screens/chatScreens/ChatPrivado';
 
+
 // screens/outOfApp/
 /* 
 import MostrarExercicios from '../screens/MostrarExercicios';
 import CadastrarExercicios from '../screens/CadastrarExercicios';
 import CadastroDeTreino from '../screens/CadastroDeTreino';
 */
-
 
 const NavigatorPrincipal = createStackNavigator(
   {
@@ -43,9 +45,11 @@ const NavigatorPrincipal = createStackNavigator(
     AddTreino: AddTreino,
     AlteraTreinoEspecifico: AlteraTreinoEspecifico,
     AddExercicioAluno: AddExercicioAluno,
+    AlterarExercicio: AlterarExercicio,
     LoginAluno: LoginAluno,
     AlunoOptions: AlunoOptions,
     AlunoOptions: AlunoOptions,
+    Exercicios: Exercicios,
     Chat: Chat,
     ChatLogin: ChatLogin,
     ChatPrivado: ChatPrivado,
@@ -54,6 +58,7 @@ const NavigatorPrincipal = createStackNavigator(
     CadastrarExercicios: CadastrarExercicios,
     CadastroDeTreino: CadastroDeTreino,
   */
+    
   },
   {
     initialRouteName: "BoasVindas"

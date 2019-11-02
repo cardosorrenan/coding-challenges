@@ -13,6 +13,7 @@ import logo from "../assets/images/logoApp.jpg";
 import haltere from "../assets/images/haltere.png";
 import {Notifications} from 'expo'
 import * as Permissions from 'expo-permissions'
+import { withNavigation } from 'react-navigation';
 
 // create a component
 class BoasVindas extends Component {
@@ -161,4 +162,4 @@ const styles = StyleSheet.create({
 });
 
 //make this component available to the app
-export default BoasVindas;
+export default withNavigation(BoasVindas);

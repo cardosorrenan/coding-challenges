@@ -9,8 +9,9 @@ import {
 import window from "../../constants/Layout";
 import { Ionicons } from "@expo/vector-icons";
 import * as Colors from "../../assets/colors/colors";
+import { withNavigation } from 'react-navigation';
 
-export default class AlunoOptions extends Component {
+class AlunoOptions extends Component {
  
   static navigationOptions = ({ navigation }) => {
     return {
@@ -134,3 +135,5 @@ const styles = StyleSheet.create({
   },
 
 });
+
+export default withNavigation(AlunoOptions);

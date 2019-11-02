@@ -11,8 +11,9 @@ import {
 import { Button } from "react-native-elements";
 import logo from "../../assets/images/logoApp.jpg";
 import * as Colors from "../../assets/colors/colors";
+import { withNavigation } from 'react-navigation';
 
-export default class LoginScreen extends Component {
+class LoginScreen extends Component {
   static navigationOptions = {
     title: "Login Aluno",
     headerStyle: {
@@ -113,3 +114,5 @@ const styles = StyleSheet.create({
     marginTop: 50,
   },
 });
+
+export default withNavigation(LoginScreen);
