@@ -46,6 +46,7 @@ const NavigatorPrincipal = createStackNavigator(
     LoginAluno: LoginAluno,
     AlunoOptions: AlunoOptions,
     AlunoOptions: AlunoOptions,
+    Chat: Chat,
     ChatLogin: ChatLogin,
     ChatPrivado: ChatPrivado,
   /*
