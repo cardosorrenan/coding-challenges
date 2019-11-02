@@ -1,13 +1,22 @@
 //import liraries
 import React, { Component } from 'react';
 import { View, Text, StyleSheet } from 'react-native';
-import CustomFlatListAlunos from '../components/CustomFlatListAlunos';
+import CustomFlatListExercicio from '../components/CustomFlatListExercicio';
+import { withNavigation } from 'react-navigation';
 
 // create a component
-class CrudAlunos extends Component {
+class AlunoExercicios extends Component {
+  
+  constructor(props) {
+    super(props);
+    this.state = {
+      //alunoNome: this.props.navigation.state.params.alunoNome
+      //alunoKey: this.props.navigation.state.params.alunoKey
+    };
+  }
 
   static navigationOptions = {
-    title: "Meus Alunos",
+    title: "Exercicios",
     headerStyle: {
       backgroundColor: '#86C232',
     },
@@ -23,7 +32,7 @@ class CrudAlunos extends Component {
   render() {
     return (
       <View style={styles.container}>
-          <CustomFlatListAlunos/>
+          <CustomFlatListExercicio/>
       </View>
     );
   }
@@ -33,11 +42,12 @@ class CrudAlunos extends Component {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    justifyContent: 'center',
-    alignItems: 'center',
+    width: '100%',
+    justifyContent: 'flex-start',
+    alignItems: 'flex-start',
     backgroundColor: 'white',
   },
 });
 
 //make this component available to the app
-export default CrudAlunos;
+export default withNavigation(AlunoExercicios);

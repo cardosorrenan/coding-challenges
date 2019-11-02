@@ -9,7 +9,8 @@ import {
 import window from "../constants/Layout";
 import { Ionicons } from "@expo/vector-icons";
 import { withNavigation } from 'react-navigation';
-import {Dimensions } from "react-native";
+import { Dimensions } from "react-native";
+
 const mockExercicio = [
   {
     nomeExercicio: "exercicio0",
@@ -67,15 +68,19 @@ class CustomFlatListExercicios extends Component {
   }
 
   addExercicio=()=>{
-    this.props.navigation.navigate('AddExercicio')
+    this.props.navigation.navigate('AddExercicioAluno')
+  }
+
+  alteraExercicio=(item)=>{
+    this.props.navigation.navigate('AlterarExercicio', { exercicioKey: item.key, exercicioNome: item.nomeExercicio })
   }
 
   render() {
     const items = this.state.data.map(item => {
       return (
         <View style = {styles.flatList}>
-          <TouchableOpacity key={item.key} style={styles.itemList} onPress={() => this.props.navigation.navigate('AlterarExercicio', { exercicioKey: item.key, exercicioNome: item.nomeExercicio })}>        
-              <Text style={styles.tipoTreino}>{item.nomeExercicio}</Text>
+          <TouchableOpacity key={item.key} style={styles.itemList} onPress={() => this.alteraExercicio(item)}>        
+            <Text style={styles.tipoTreino}>{item.nomeExercicio}</Text>
           </TouchableOpacity>
         </View>
       ); 

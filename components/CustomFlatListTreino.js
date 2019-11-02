@@ -4,14 +4,15 @@ import {
   Text,
   TouchableOpacity,
   StyleSheet,
-  Image,
   SafeAreaView,
   ScrollView
 } from "react-native";
 import window from "../constants/Layout";
 import { Ionicons } from "@expo/vector-icons";
 import { withNavigation } from 'react-navigation';
-import {Dimensions } from "react-native";
+import { Dimensions } from "react-native";
+import * as Colors from "../assets/colors/colors";
+
 const mockTreinos = [
   {
     nomeTreino: "A",
@@ -44,13 +45,12 @@ class CustomFlatListTreinos extends Component {
     this.props.navigation.navigate('AddTreino')
   }
 
-
   render() {
     const items = this.state.data.map(item => {
       return (
         <View style = {styles.flatList}>
           <TouchableOpacity key={item.key} style={styles.itemList} onPress={() => this.props.navigation.navigate('AlteraTreinoEspecifico', { treinoKey: item.key, treinoNome: item.nomeTreino })}>        
-              <Text style={styles.tipoTreino}>{item.nomeTreino}</Text>
+            <Text style={styles.tipoTreino}>{item.nomeTreino}</Text>
           </TouchableOpacity>
         </View>
       ); 
@@ -59,14 +59,12 @@ class CustomFlatListTreinos extends Component {
     return (
       <SafeAreaView  style={styles.container}> 
         <View>
-
           <ScrollView>
             <TouchableOpacity style={styles.addTreinoButton} onPress={this.addTreino}>
-              <Ionicons name="md-add-circle-outline" size={45} color='#61892F' />
+              <Ionicons name="md-add-circle-outline" size={45} color={Colors.verdeEscuro} />
             </TouchableOpacity>
             {items}
-          </ScrollView>
-          
+          </ScrollView>   
         </View>
       </SafeAreaView>
     );

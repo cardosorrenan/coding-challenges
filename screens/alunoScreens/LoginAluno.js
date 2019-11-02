@@ -9,19 +9,21 @@ import {
   StyleSheet,
 } from "react-native";
 import { Button } from "react-native-elements";
-import logo from "../assets/images/logoApp.jpg";
+import logo from "../../assets/images/logoApp.jpg";
+import * as Colors from "../../assets/colors/colors";
+import { withNavigation } from 'react-navigation';
 
-export default class LoginScreen extends Component {
+class LoginScreen extends Component {
   static navigationOptions = {
     title: "Login Aluno",
     headerStyle: {
-      backgroundColor: '#86C232',
+      backgroundColor: Colors.verdeNeon,
     },
-    headerTintColor: '#000',
+    headerTintColor: Colors.preto,
     headerTitleStyle: {
       fontWeight: "200",
       fontFamily: 'noto-sans',
-      color: "#000",
+      color: Colors.preto,
       fontSize: 18,
     },
   };
@@ -29,17 +31,18 @@ export default class LoginScreen extends Component {
   render() {
     return (
       <KeyboardAvoidingView style={styles.container} behavior="padding">
+        <Image source={require('../../assets/images/bgFit.png')} style={styles.backgroundImage} />
         <TouchableWithoutFeedback onPress={Keyboard.dismiss}>  
             <View style={styles.loginFormView}>
               <Image source={logo} style={styles.logo} />
               <TextInput
                 placeholder="Usuário"
-                placeholderColor={"#d2d2d2"}
+                placeholderColor={Colors.cinzaClaro}
                 style={styles.loginFormTextInput}
               />
               <TextInput
                 placeholder="Senha"
-                placeholderColor={"#d2d2d2"}
+                placeholderColor={Colors.cinzaClaro}
                 style={styles.loginFormTextInput}
                 secureTextEntry={true}
               />
@@ -60,8 +63,13 @@ const styles = StyleSheet.create({
     flex: 1,
     justifyContent: "center",
     alignItems: "center",
-    backgroundColor: '#454545',
     width: '100%',
+  },
+
+  backgroundImage: {
+    resizeMode: 'contain',
+    position: 'absolute',
+    height: "100%",
   },
 
   logo: { 
@@ -82,7 +90,7 @@ const styles = StyleSheet.create({
     width: 250,
     fontSize: 14,
     borderRadius: 5,
-    backgroundColor: "#fff",
+    backgroundColor: Colors.branco,
     paddingLeft: 15,
     fontFamily: 'open-sans',
     marginTop: 20,
@@ -94,7 +102,7 @@ const styles = StyleSheet.create({
 
   loginButton: {
     borderRadius: 5,
-    backgroundColor: '#61892F',
+    backgroundColor: Colors.verdeEscuro,
     justifyContent: "center",
     alignItems: "center",
     width: 135,
@@ -106,3 +114,5 @@ const styles = StyleSheet.create({
     marginTop: 50,
   },
 });
+
+export default withNavigation(LoginScreen);

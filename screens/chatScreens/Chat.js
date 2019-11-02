@@ -6,7 +6,7 @@ import {
   KeyboardAvoidingView,
   Keyboard
 } from "react-native";
-import Fire from "../database/FireChat";
+import Fire from "../../database/FireChat";
 import { GiftedChat, Send } from "react-native-gifted-chat";
 import { Ionicons } from "@expo/vector-icons";
 

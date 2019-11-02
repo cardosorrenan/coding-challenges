@@ -1,132 +1,63 @@
-import React from "react";
-import { Platform } from "react-native";
 import {
   createStackNavigator,
   createBottomTabNavigator,
   createDrawerNavigator
 } from "react-navigation";
 
-import TabBarIcon from "../components/TabBarIcon";
-import HomeScreen from "../screens/HomeScreen";
-import LinksScreen from "../screens/LinksScreen";
-import SettingsScreen from "../screens/SettingsScreen";
+// screens
 import BoasVindas from "../screens/BoasVindas";
-import LoginAluno from "../screens/LoginAluno";
-import LoginPersonal from "../screens/LoginPersonal";
-import CrudAlunos from "../screens/CrudAlunos";
-import CrudTreino from "../screens/CrudTreino";
-import AddTreino from "../screens/AddTreino";
-import PersonalOptions from "../screens/PersonalOptions";
-import ChatLogin from '../screens/ChatLogin';
-import Chat from '../screens/Chat';
-import ChatPrivado from '../screens/ChatPrivado';
-import MostrarExercicios from '../screens/MostrarExercicios';
-import CadastrarExercicios from '../screens/CadastrarExercicios';
-import CadastroDeTreino from '../screens/CadastroDeTreino';
-import AlunoOptions from "../screens/AlunoOptions";
-import AlunoExercicios from "../screens/AlunoExercicios";
-import AlterarExercicio from "../screens/AlterarExercicio";
-import AlteraTreinoEspecifico from "../screens/AlteraTreinoEspecifico";
 
-const config = Platform.select({
-  web: { headerMode: "screen" },
-  default: {}
-});
+// screens/personalScreens/
+import LoginPersonal from "../screens/personalScreens/LoginPersonal";
+import PersonalOptions from "../screens/personalScreens/PersonalOptions";
+import Exercicios from '../screens/Exercicios';
+import CrudAlunos from "../screens/personalScreens/CrudAlunos";
+import CrudTreino from "../screens/personalScreens/CrudTreino";
+import AddTreino from "../screens/personalScreens/AddTreino";
+import AlteraTreinoEspecifico from "../screens/personalScreens/AlteraTreinoEspecifico";
+import AddExercicioAluno from "../screens/personalScreens/AddExercicioAluno";
+import AlterarExercicio from '../screens/AlterarExercicio';
 
-const HomeStack = createStackNavigator(
-  {
-    Home: HomeScreen
-  },
-  config
-);
+// screens/alunoScreens/
+import LoginAluno from "../screens/alunoScreens/LoginAluno";
+import AlunoOptions from "../screens/alunoScreens/AlunoOptions";
 
-HomeStack.navigationOptions = {
-  tabBarLabel: "Home",
-  tabBarIcon: ({ focused }) => (
-    <TabBarIcon
-      focused={focused}
-      name={
-        Platform.OS === "ios"
-          ? `ios-information-circle${focused ? "" : "-outline"}`
-          : "md-information-circle"
-      }
-    />
-  )
-};
+// screens/chatScreens/
+import Chat from '../screens/chatScreens/Chat';
+import ChatLogin from '../screens/chatScreens/ChatLogin';
+import ChatPrivado from '../screens/chatScreens/ChatPrivado';
 
-HomeStack.path = "";
 
-const LinksStack = createStackNavigator(
-  {
-    Links: LinksScreen
-  },
-  config
-);
-
-LinksStack.navigationOptions = {
-  tabBarLabel: "Links",
-  tabBarIcon: ({ focused }) => (
-    <TabBarIcon
-      focused={focused}
-      name={Platform.OS === "ios" ? "ios-link" : "md-link"}
-    />
-  )
-};
-
-LinksStack.path = "";
-
-const SettingsStack = createStackNavigator(
-  {
-    Settings: SettingsScreen
-  },
-  config
-);
-
-SettingsStack.navigationOptions = {
-  tabBarLabel: "Settings",
-  tabBarIcon: ({ focused }) => (
-    <TabBarIcon
-      focused={focused}
-      name={Platform.OS === "ios" ? "ios-options" : "md-options"}
-    />
-  )
-};
-
-SettingsStack.path = "";
-
-const tabNavigator = createBottomTabNavigator({
-  HomeStack,
-  LinksStack,
-  SettingsStack
-});
-
+// screens/outOfApp/
 const NavigatorPrincipal = createStackNavigator(
   {
-    ChatPrivado: ChatPrivado,
-    ChatLogin: ChatLogin,
-    Chat: Chat,
     BoasVindas: BoasVindas,
-    LoginAluno: LoginAluno,
     LoginPersonal: LoginPersonal,
+    PersonalOptions: PersonalOptions,
     CrudAlunos: CrudAlunos,
     CrudTreino: CrudTreino,
-    PersonalOptions: PersonalOptions,
+    AddTreino: AddTreino,
+    AlteraTreinoEspecifico: AlteraTreinoEspecifico,
+    AddExercicioAluno: AddExercicioAluno,
+    AlterarExercicio: AlterarExercicio,
+    LoginAluno: LoginAluno,
+    AlunoOptions: AlunoOptions,
+    AlunoOptions: AlunoOptions,
+    Exercicios: Exercicios,
+    Chat: Chat,
+    ChatLogin: ChatLogin,
+    ChatPrivado: ChatPrivado,
+  /*
     MostrarExercicios: MostrarExercicios,
     CadastrarExercicios: CadastrarExercicios,
     CadastroDeTreino: CadastroDeTreino,
-    AlunoOptions: AlunoOptions,
-    AlunoExercicios: AlunoExercicios,
-    AlterarExercicio: AlterarExercicio,
-    AddTreino: AddTreino,
-    AlteraTreinoEspecifico: AlteraTreinoEspecifico,
-    tabNavigator
+  */
+    
   },
   {
-    initialRouteName: "AlteraTreinoEspecifico"
+    initialRouteName: "BoasVindas"
   },
 );
 
-
-tabNavigator.path = "";
 
 export default NavigatorPrincipal;
