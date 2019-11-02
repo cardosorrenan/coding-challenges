@@ -24,7 +24,7 @@ export default class AlunoOptions extends Component {
         </TouchableOpacity>
       ),
       headerRight: (
-        <TouchableOpacity style={{ marginRight: 25}} onPress={() => navigation.navigate("BoasVindas")}>
+        <TouchableOpacity style={{ marginRight: 25}} onPress={() => this.props.navigation.navigate("BoasVindas")}>
           <Ionicons name="md-close" size={24} />
         </TouchableOpacity>
       ),
@@ -42,7 +42,7 @@ export default class AlunoOptions extends Component {
               <Text style={styles.textoBotao}>Avaliação Física</Text>
             </View>
           </TouchableOpacity>
-          <TouchableOpacity style={styles.Botao}>
+          <TouchableOpacity style={styles.Botao} onPress={() => this.props.navigation.navigate("AlunoExercicios")}>
             <Ionicons style={styles.icon} name="md-bicycle" size={56} />
             <View style={styles.botaoBottom}>
               <Text style={styles.textoBotao}>Exercícios</Text>
