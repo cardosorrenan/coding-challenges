@@ -29,7 +29,10 @@ import ChatPrivado from '../screens/chatScreens/ChatPrivado';
 
 
 // screens/outOfApp/
-const NavigatorPrincipal = createStackNavigator(
+
+import CadastrarExercicios from '../screens/outOfApp/CadastrarExercicios'
+
+const NavigatorPrincipal = createDrawerNavigator(
   {
     BoasVindas: BoasVindas,
     LoginPersonal: LoginPersonal,
@@ -47,15 +50,16 @@ const NavigatorPrincipal = createStackNavigator(
     Chat: Chat,
     ChatLogin: ChatLogin,
     ChatPrivado: ChatPrivado,
-  /*
-    MostrarExercicios: MostrarExercicios,
+  
+    // MostrarExercicios: MostrarExercicios,
     CadastrarExercicios: CadastrarExercicios,
-    CadastroDeTreino: CadastroDeTreino,
-  */
+    // CadastroDeTreino: CadastroDeTreino,
+  
     
   },
   {
-    initialRouteName: "BoasVindas"
+    // initialRouteName: "BoasVindas"
+    initialRouteName: "CadastrarExercicios"
   },
 );
 
