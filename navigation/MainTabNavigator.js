@@ -21,6 +21,8 @@ import AlterarExercicio from '../screens/personalScreens/AlterarExercicio';
 // screens/alunoScreens/
 import LoginAluno from "../screens/alunoScreens/LoginAluno";
 import AlunoOptions from "../screens/alunoScreens/AlunoOptions";
+import ExerciciosAluno from "../screens/alunoScreens/ExerciciosAluno";
+import VisualizaTreinoEspecifico from "../screens/alunoScreens/VisualizaTreinoEspecifico";
 
 // screens/chatScreens/
 import ChatOptions from "../screens/chatScreens/ChatOptions";
@@ -47,6 +49,8 @@ const NavigatorPrincipal = createStackNavigator(
     LoginAluno: LoginAluno,
     AlunoOptions: AlunoOptions,
     AlunoOptions: AlunoOptions,
+    ExerciciosAluno: ExerciciosAluno,
+    VisualizaTreinoEspecifico: VisualizaTreinoEspecifico,
     Exercicios: Exercicios,
     ChatOptions: ChatOptions,
     Chat: Chat,
@@ -61,7 +65,7 @@ const NavigatorPrincipal = createStackNavigator(
   },
   {
     // initialRouteName: "BoasVindas"
-    initialRouteName: "LoginAluno"
+    initialRouteName: "ExerciciosAluno"
   },
 );
 

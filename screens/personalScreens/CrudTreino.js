@@ -51,7 +51,7 @@ class CrudTreino extends Component {
         <View style={{width: '80%', marginTop: 25}}>
           <Text style={styles.containerText}>Treinos</Text>
         </View>
-        <CustomFlatListTreino/>
+        <CustomFlatListTreino addIcon={true}/>
       </View>
     );
   }

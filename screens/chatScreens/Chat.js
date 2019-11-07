@@ -52,9 +52,6 @@ class Chat extends Component {
     Fire.shared.off();
   }
 
-  static navigationOptions = ({ navigation }) => ({
-    title: (navigation.state.params || {}).name || "Chat!"
-  }); // 3.
 
   state = {
     messages: []

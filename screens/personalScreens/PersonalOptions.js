@@ -32,11 +32,23 @@ export default class PersonalOptions extends Component {
       ),
       headerRight: (
         <TouchableOpacity style={{ marginRight: 25}} onPress={() => navigation.navigate("BoasVindas")}>
-          <Ionicons name="md-close" size={24} />
+          <Ionicons name="md-log-out" size={24} />
         </TouchableOpacity>
       ),
     }
   };
+
+
+  constructor(props){
+    super(props);
+    this.state = {
+      nomePersonal: this.props.navigation.state.params.nomePersonal,
+    }
+  }
+
+  goToChat = () => {
+    this.props.navigation.navigate("ChatOptions", { name: this.state.nomePersonal })
+  }
 
   render() {
     return (
@@ -57,7 +69,7 @@ export default class PersonalOptions extends Component {
           </TouchableOpacity>
         </View>
         <View style={styles.botaoRow}>
-          <TouchableOpacity style={styles.Botao}>
+          <TouchableOpacity style={styles.Botao} onPress={this.goToChat}>
             <Ionicons style={styles.icon} name="md-chatbubbles" size={56} />
             <View style={styles.botaoBottom}>
               <Text style={styles.textoBotao}>Chat</Text>

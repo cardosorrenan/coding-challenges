@@ -13,30 +13,18 @@ import { withNavigation } from 'react-navigation';
 
 class ChatOptions extends Component {
  
-  static navigationOptions = ({ navigation }) => {
-    return {
-      title: "Chat",
-      headerStyle: {
-        backgroundColor: Colors.verdeNeon,
-      },
-      headerTintColor: Colors.branco,
-      headerTitleStyle: {
-        fontWeight: "200",
-        fontFamily: 'noto-sans',
-        color: Colors.black,
-        fontSize: 18,
-      },
-      headerLeft: (
-        <TouchableOpacity style={{ marginLeft: 20}}>
-          <Ionicons name="md-chatboxes" size={24} />
-        </TouchableOpacity>
-      ),
-      headerRight: (
-        <TouchableOpacity style={{ marginRight: 25}} onPress={() => navigation.navigate("BoasVindas")}>
-          <Ionicons name="md-close" size={24} />
-        </TouchableOpacity>
-      ),
-    }
+  static navigationOptions = {
+    title: "Chat",
+    headerStyle: {
+      backgroundColor: Colors.verdeNeon,
+    },
+    headerTintColor:  Colors.preto,
+    headerTitleStyle: {
+      fontWeight: "200",
+      fontFamily: 'noto-sans',
+      color: Colors.preto,
+      fontSize: 18,
+    },
   };
 
   constructor(props){
@@ -47,11 +35,11 @@ class ChatOptions extends Component {
   }
 
   goToChatGeral = () => {
-    this.props.navigation.navigate("Chat", { name: name })
+    this.props.navigation.navigate("Chat", { name: this.state.name })
   }
 
   goToChatPrivado = () => {
-    this.props.navigation.navigate("ChatPrivado", { name: name })
+    this.props.navigation.navigate("ChatPrivado", { name: this.state.name })
   }
 
   render() {

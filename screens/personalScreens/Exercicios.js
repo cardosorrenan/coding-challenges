@@ -32,7 +32,7 @@ class AlunoExercicios extends Component {
   render() {
     return (
       <View style={styles.container}>
-          <CustomFlatListExercicio/>
+          <CustomFlatListExercicio addIcon={true}/>
       </View>
     );
   }

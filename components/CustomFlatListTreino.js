@@ -45,29 +45,51 @@ class CustomFlatListTreinos extends Component {
     this.props.navigation.navigate('AddTreino')
   }
 
+  goTo=(item)=>{ // Aqui, reutilizo o props que define se é aluno ou personal para redirecionar a telas diferentes
+    if (this.props.addIcon) {
+      this.props.navigation.navigate('AlteraTreinoEspecifico', { treinoKey: item.key, treinoNome: item.nomeTreino })
+    } else {
+      this.props.navigation.navigate('VisualizaTreinoEspecifico', { treinoKey: item.key, treinoNome: item.nomeTreino })
+    }
+  }
+
+
   render() {
     const items = this.state.data.map(item => {
       return (
         <View style = {styles.flatList}>
-          <TouchableOpacity key={item.key} style={styles.itemList} onPress={() => this.props.navigation.navigate('AlteraTreinoEspecifico', { treinoKey: item.key, treinoNome: item.nomeTreino })}>        
+          <TouchableOpacity key={item.key} style={styles.itemList} onPress={this.goTo(item)}>        
             <Text style={styles.tipoTreino}>{item.nomeTreino}</Text>
           </TouchableOpacity>
         </View>
       ); 
     });
 
-    return (
-      <SafeAreaView  style={styles.container}> 
-        <View>
-          <ScrollView>
-            <TouchableOpacity style={styles.addTreinoButton} onPress={this.addTreino}>
-              <Ionicons name="md-add-circle-outline" size={45} color={Colors.verdeEscuro} />
-            </TouchableOpacity>
-            {items}
-          </ScrollView>   
-        </View>
-      </SafeAreaView>
-    );
+    if (this.props.addIcon) {
+      return (
+        <SafeAreaView  style={styles.container}> 
+          <View>
+            <ScrollView>
+              <TouchableOpacity style={styles.addTreinoButton} onPress={this.addTreino}>
+                <Ionicons name="md-add-circle-outline" size={45} color={Colors.verdeEscuro} />
+              </TouchableOpacity>
+              {items}
+            </ScrollView>   
+          </View>
+        </SafeAreaView>
+      )
+    } else { // Aqui é o caso quando o aluno for consumir esse componente, não terá o botão de adicionar
+      return (
+        <SafeAreaView  style={styles.containerAluno}> 
+          <View>
+            <ScrollView>
+              {items}
+            </ScrollView>   
+          </View>
+        </SafeAreaView>
+      )
+    }
+ 
   }
 }
 
@@ -76,6 +98,13 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     width: Dimensions.get('window').width,
     alignItems: 'center',
+  },
+
+  containerAluno: {
+    justifyContent: 'center',
+    width: Dimensions.get('window').width,
+    alignItems: 'center',
+    marginTop: 50,
   },
 
   flatList: {

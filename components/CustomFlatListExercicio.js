@@ -86,18 +86,27 @@ class CustomFlatListExercicios extends Component {
       ); 
     });
 
-    return (
-      <SafeAreaView  style={styles.container}> 
-        <View>
-
-          <TouchableOpacity style={styles.addTreinoButton} onPress={this.addExercicio}>
-            <Ionicons name="md-add-circle-outline" size={45} color='#61892F' />
-          </TouchableOpacity>
-          {items}    
-        
-        </View>
-      </SafeAreaView>
-    );
+    if (this.props.addIcon) {
+      return (
+        <SafeAreaView  style={styles.container}> 
+          <View>  
+            <TouchableOpacity style={styles.addTreinoButton} onPress={this.addExercicio}>
+              <Ionicons name="md-add-circle-outline" size={45} color='#61892F' />
+            </TouchableOpacity>
+            {items}    
+          </View>
+        </SafeAreaView>
+      );
+    } else { // Aqui é o caso quando o aluno for consumir esse componente, não terá o botão de adicionar
+      return (
+        <SafeAreaView  style={styles.containerAluno}> 
+          <View>
+            {items}    
+          </View>
+        </SafeAreaView>
+      );
+    }
+   
   }
 }
 
@@ -106,6 +115,13 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     width: Dimensions.get('window').width,
     alignItems: 'center',    
+  },
+
+  containerAluno: {
+    justifyContent: 'center',
+    width: Dimensions.get('window').width,
+    alignItems: 'center',    
+    marginTop: 50,
   },
 
   flatList: {
