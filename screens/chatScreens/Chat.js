@@ -9,6 +9,7 @@ import {
 import Fire from "../../database/FireChat";
 import { GiftedChat, Send } from "react-native-gifted-chat";
 import { Ionicons } from "@expo/vector-icons";
+import * as Colors from "../../assets/colors/colors";
 
 function renderSend(props) {
   return (
@@ -26,6 +27,19 @@ function renderSend(props) {
 }
 
 class Chat extends Component {
+  static navigationOptions = {
+    title: "Chat Geral",
+    headerStyle: {
+      backgroundColor: Colors.verdeNeon,
+    },
+    headerTintColor: Colors.preto,
+    headerTitleStyle: {
+      fontWeight: "200",
+      fontFamily: 'noto-sans',
+      color: Colors.preto,
+      fontSize: 18,
+    },
+  };
   // 1.
   componentDidMount() {
     Fire.shared.on(message =>

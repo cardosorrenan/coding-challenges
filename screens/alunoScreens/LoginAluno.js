@@ -28,6 +28,17 @@ class LoginScreen extends Component {
     },
   };
 
+  constructor(props) {
+    super(props);
+    this.state = {
+      nomeAluno: "NomeGenérico",
+    }
+  }
+
+  goToOptions = () => {
+    this.props.navigation.navigate("AlunoOptions", { nomeAluno: this.state.nomeAluno })
+  }
+
   render() {
     return (
       <KeyboardAvoidingView style={styles.container} behavior="padding">
@@ -39,6 +50,8 @@ class LoginScreen extends Component {
                 placeholder="Usuário"
                 placeholderColor={Colors.cinzaClaro}
                 style={styles.loginFormTextInput}
+                onChangeText={(nomeAluno) => this.setState({nomeAluno})}
+                value={this.state.nomeAluno}
               />
               <TextInput
                 placeholder="Senha"
@@ -48,7 +61,7 @@ class LoginScreen extends Component {
               />
               <Button
                 buttonStyle={styles.loginButton}
-                onPress={() => this.props.navigation.navigate("AlunoOptions")}
+                onPress={this.goToOptions}
                 title="Login"
               />
             </View>

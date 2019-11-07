@@ -23,6 +23,7 @@ import LoginAluno from "../screens/alunoScreens/LoginAluno";
 import AlunoOptions from "../screens/alunoScreens/AlunoOptions";
 
 // screens/chatScreens/
+import ChatOptions from "../screens/chatScreens/ChatOptions";
 import Chat from '../screens/chatScreens/Chat';
 import ChatLogin from '../screens/chatScreens/ChatLogin';
 import ChatPrivado from '../screens/chatScreens/ChatPrivado';
@@ -32,7 +33,7 @@ import ChatPrivado from '../screens/chatScreens/ChatPrivado';
 
 import CadastrarExercicios from '../screens/outOfApp/CadastrarExercicios'
 
-const NavigatorPrincipal = createDrawerNavigator(
+const NavigatorPrincipal = createStackNavigator(
   {
     BoasVindas: BoasVindas,
     LoginPersonal: LoginPersonal,
@@ -47,6 +48,7 @@ const NavigatorPrincipal = createDrawerNavigator(
     AlunoOptions: AlunoOptions,
     AlunoOptions: AlunoOptions,
     Exercicios: Exercicios,
+    ChatOptions: ChatOptions,
     Chat: Chat,
     ChatLogin: ChatLogin,
     ChatPrivado: ChatPrivado,
@@ -59,7 +61,7 @@ const NavigatorPrincipal = createDrawerNavigator(
   },
   {
     // initialRouteName: "BoasVindas"
-    initialRouteName: "CadastrarExercicios"
+    initialRouteName: "LoginAluno"
   },
 );
 

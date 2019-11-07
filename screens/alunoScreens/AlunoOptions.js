@@ -39,6 +39,17 @@ class AlunoOptions extends Component {
     }
   };
 
+  constructor(props){
+    super(props);
+    this.state = {
+      nomeAluno: this.props.navigation.state.params.nomeAluno,
+    }
+  }
+
+  goToChat = () => {
+    this.props.navigation.navigate("ChatOptions", { name: this.state.nomeAluno })
+  }
+
   render() {
     return (
       <View style={styles.container}>
@@ -58,7 +69,7 @@ class AlunoOptions extends Component {
           </TouchableOpacity>
         </View>
         <View style={styles.botaoRow}>
-          <TouchableOpacity style={styles.Botao}>
+          <TouchableOpacity style={styles.Botao} onPress={this.goToChat()}>
             <Ionicons style={styles.icon} name="md-chatbubbles" size={56} />
             <View style={styles.botaoBottom}>
               <Text style={styles.textoBotao}>Chat</Text>
