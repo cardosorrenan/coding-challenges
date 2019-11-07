@@ -42,7 +42,7 @@ export default class PersonalOptions extends Component {
   constructor(props){
     super(props);
     this.state = {
-      nomePersonal: this.props.navigation.state.params.nomePersonal,
+      //nomePersonal: this.props.navigation.state.params.nomePersonal,
     }
   }
 

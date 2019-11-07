@@ -14,6 +14,7 @@ import { Dimensions } from "react-native";
 const mockExercicio = [
   {
     nomeExercicio: "exercicio0",
+    descricao: "teste0",
     metodo: "teste0",
     serie: "teste0",
     repeticoes: "teste0",
@@ -23,6 +24,7 @@ const mockExercicio = [
   },
   {
     nomeExercicio: "exercicio1",
+    descricao: "teste1",
     metodo: "teste1",
     serie: "teste1",
     repeticoes: "teste1",
@@ -32,21 +34,23 @@ const mockExercicio = [
   },
   {
     nomeExercicio: "exercicio2",
-    metodo: "teste0",
-    serie: "teste0",
-    repeticoes: "teste0",
-    cadencia: "teste0",
-    descanso: "teste0",
-    carga: "teste0",
+    descricao: "teste2",
+    metodo: "teste2",
+    serie: "teste2",
+    repeticoes: "teste2",
+    cadencia: "teste2",
+    descanso: "teste2",
+    carga: "teste2",
   },
   {
     nomeExercicio: "exercicio3",
-    metodo: "teste1",
-    serie: "teste1",
-    repeticoes: "teste1",
-    cadencia: "teste1",
-    descanso: "teste1",
-    carga: "teste1",
+    descricao: "teste3",
+    metodo: "teste3",
+    serie: "teste3",
+    repeticoes: "teste3",
+    cadencia: "teste3",
+    descanso: "teste3",
+    carga: "teste3",
   },
 ];
 
@@ -57,22 +61,24 @@ class CustomFlatListExercicios extends Component {
       data: mockExercicio,
       exercicio: {
         nomeExercicio: "exercicio0",
-        metodo: "teste2",
-        serie: "teste2",
-        repeticoes: "teste2",
-        cadencia: "teste2",
-        descanso: "teste2",
-        carga: "teste2",
+        descricao: "teste0",
+        metodo: "teste0",
+        serie: "teste0",
+        repeticoes: "teste0",
+        cadencia: "teste0",
+        descanso: "teste0",
+        carga: "teste0",
       },
+   
     };
   }
 
   addExercicio=()=>{
-    this.props.navigation.navigate('AddExercicioAluno')
+    this.props.navigation.navigate('CadastrarExercicios', { exercicioKey: null, exercicioNome: null, exercicioDesc: null } )
   }
 
   alteraExercicio=(item)=>{
-    this.props.navigation.navigate('AlterarExercicio', { exercicioKey: item.key, exercicioNome: item.nomeExercicio })
+    this.props.navigation.navigate('CadastrarExercicios', { exercicioKey: item.key, exercicioNome: item.nomeExercicio, exercicioDesc: item.descricao})
   }
 
   render() {
