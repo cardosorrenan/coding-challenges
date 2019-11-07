@@ -1,7 +1,7 @@
 //import liraries
 import React, { Component } from 'react';
 import { View, Text, StyleSheet } from 'react-native';
-import CustomFlatListExercicio from '../components/CustomFlatListExercicio';
+import CustomFlatListExercicio from '../../components/CustomFlatListExercicio';
 import { withNavigation } from 'react-navigation';
 
 // create a component
@@ -32,7 +32,7 @@ class AlunoExercicios extends Component {
   render() {
     return (
       <View style={styles.container}>
-          <CustomFlatListExercicio/>
+          <CustomFlatListExercicio addIcon={true}/>
       </View>
     );
   }

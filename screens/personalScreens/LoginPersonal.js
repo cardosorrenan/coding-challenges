@@ -31,8 +31,13 @@ export default class LoginScreen extends Component {
   constructor() {
     super()
     this.state = {
-       personal: 'Maromba'
+       nomePersonal: "",
     }
+  }
+
+
+  goToOptions = () => {
+    this.props.navigation.navigate("PersonalOptions", { nomePersonal: this.state.nomePersonal })
   }
 
   render() {
@@ -42,11 +47,13 @@ export default class LoginScreen extends Component {
         <TouchableWithoutFeedback onPress={Keyboard.dismiss}>
           <View style={styles.loginFormView}>
             <Image source={logo} style={styles.logo} />
-            <Text style={styles.hello} >Olá, {this.state.personal}</Text>
+            <Text style={styles.hello} >Olá, {this.state.nomePersonal}</Text>
             <TextInput
               placeholder="Usuário"
               placeholderColor={Colors.cinzaClaro}
               style={styles.loginFormTextInput}
+              onChangeText={(nomePersonal) => this.setState({nomePersonal})}
+              value={this.state.nomePersonal}
             />
             <TextInput
               placeholder="Senha"
@@ -56,7 +63,7 @@ export default class LoginScreen extends Component {
             />
             <Button
               buttonStyle={styles.loginButton}
-              onPress={() => this.props.navigation.navigate("PersonalOptions")}
+              onPress={this.goToOptions}
               title="Login"
             />
           </View>

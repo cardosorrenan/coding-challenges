@@ -32,12 +32,28 @@ class AlunoOptions extends Component {
         </TouchableOpacity>
       ),
       headerRight: (
-        <TouchableOpacity style={{ marginRight: 25}} onPress={() => this.props.navigation.navigate("BoasVindas")}>
-          <Ionicons name="md-close" size={24} />
+        <TouchableOpacity style={{ marginRight: 25}} onPress={() => navigation.navigate("BoasVindas")}>
+          <Ionicons name="md-log-out" size={24} />
         </TouchableOpacity>
       ),
     }
   };
+
+  constructor(props){
+    super(props);
+    this.state = {
+      nomeAluno: this.props.navigation.state.params.nomeAluno,
+      keyAluno: "",
+    }
+  }
+
+  goToChat = () => {
+    this.props.navigation.navigate("ChatOptions", { name: this.state.nomeAluno })
+  }
+
+  goToExercises = () => {
+    this.props.navigation.navigate("ExerciciosAluno", { nomeAluno: this.state.nomeAluno, keyAluno: this.state.keyAluno })
+  }
 
   render() {
     return (
@@ -50,7 +66,7 @@ class AlunoOptions extends Component {
               <Text style={styles.textoBotao}>Avaliação Física</Text>
             </View>
           </TouchableOpacity>
-          <TouchableOpacity style={styles.Botao} onPress={() => this.props.navigation.navigate("AlunoExercicios")}>
+          <TouchableOpacity style={styles.Botao} onPress={this.goToExercises}>
             <Ionicons style={styles.icon} name="md-bicycle" size={56} />
             <View style={styles.botaoBottom}>
               <Text style={styles.textoBotao}>Exercícios</Text>
@@ -58,7 +74,7 @@ class AlunoOptions extends Component {
           </TouchableOpacity>
         </View>
         <View style={styles.botaoRow}>
-          <TouchableOpacity style={styles.Botao}>
+          <TouchableOpacity style={styles.Botao} onPress={this.goToChat}>
             <Ionicons style={styles.icon} name="md-chatbubbles" size={56} />
             <View style={styles.botaoBottom}>
               <Text style={styles.textoBotao}>Chat</Text>

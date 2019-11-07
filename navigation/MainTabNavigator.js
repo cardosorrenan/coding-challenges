@@ -10,19 +10,22 @@ import BoasVindas from "../screens/BoasVindas";
 // screens/personalScreens/
 import LoginPersonal from "../screens/personalScreens/LoginPersonal";
 import PersonalOptions from "../screens/personalScreens/PersonalOptions";
-import Exercicios from '../screens/Exercicios';
+import Exercicios from '../screens/personalScreens/Exercicios';
 import CrudAlunos from "../screens/personalScreens/CrudAlunos";
 import CrudTreino from "../screens/personalScreens/CrudTreino";
 import AddTreino from "../screens/personalScreens/AddTreino";
 import AlteraTreinoEspecifico from "../screens/personalScreens/AlteraTreinoEspecifico";
 import AddExercicioAluno from "../screens/personalScreens/AddExercicioAluno";
-import AlterarExercicio from '../screens/AlterarExercicio';
+import AlterarExercicio from '../screens/personalScreens/AlterarExercicio';
 
 // screens/alunoScreens/
 import LoginAluno from "../screens/alunoScreens/LoginAluno";
 import AlunoOptions from "../screens/alunoScreens/AlunoOptions";
+import ExerciciosAluno from "../screens/alunoScreens/ExerciciosAluno";
+import VisualizaTreinoEspecifico from "../screens/alunoScreens/VisualizaTreinoEspecifico";
 
 // screens/chatScreens/
+import ChatOptions from "../screens/chatScreens/ChatOptions";
 import Chat from '../screens/chatScreens/Chat';
 import ChatLogin from '../screens/chatScreens/ChatLogin';
 import ChatPrivado from '../screens/chatScreens/ChatPrivado';
@@ -32,7 +35,7 @@ import ChatPrivado from '../screens/chatScreens/ChatPrivado';
 
 import CadastrarExercicios from '../screens/outOfApp/CadastrarExercicios'
 
-const NavigatorPrincipal = createDrawerNavigator(
+const NavigatorPrincipal = createStackNavigator(
   {
     BoasVindas: BoasVindas,
     LoginPersonal: LoginPersonal,
@@ -46,7 +49,10 @@ const NavigatorPrincipal = createDrawerNavigator(
     LoginAluno: LoginAluno,
     AlunoOptions: AlunoOptions,
     AlunoOptions: AlunoOptions,
+    ExerciciosAluno: ExerciciosAluno,
+    VisualizaTreinoEspecifico: VisualizaTreinoEspecifico,
     Exercicios: Exercicios,
+    ChatOptions: ChatOptions,
     Chat: Chat,
     ChatLogin: ChatLogin,
     ChatPrivado: ChatPrivado,
@@ -59,7 +65,8 @@ const NavigatorPrincipal = createDrawerNavigator(
   },
   {
     // initialRouteName: "BoasVindas"
-    initialRouteName: "CadastrarExercicios"
+
+    initialRouteName: "BoasVindas"
   },
 );
 

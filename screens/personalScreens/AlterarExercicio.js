@@ -9,11 +9,11 @@ import {
   KeyboardAvoidingView,
 } from "react-native";
 import { KeyboardAwareScrollView } from 'react-native-keyboard-aware-scroll-view';
-import CustomFlatListExercicio from '../components/CustomFlatListExercicio';
+import CustomFlatListExercicio from '../../components/CustomFlatListExercicio';
 import * as ImagePicker from "expo-image-picker";
 
-import * as Colors from "../assets/colors/colors";
-import window from "../constants/Layout";
+import * as Colors from "../../assets/colors/colors";
+import window from "../../constants/Layout";
 import { ScrollView } from "react-native-gesture-handler";
 
 export default class AlterarExercicio extends Component {

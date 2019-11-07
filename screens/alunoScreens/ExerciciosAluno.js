@@ -1,22 +1,22 @@
 //import liraries
 import React, { Component } from 'react';
 import { View, Text, StyleSheet } from 'react-native';
-import CustomFlatListExercicio from '../components/CustomFlatListExercicio';
+import CustomFlatListTreino from '../../components/CustomFlatListTreino';
 import { withNavigation } from 'react-navigation';
 
 // create a component
-class AlunoExercicios extends Component {
+class ExerciciosAluno extends Component {
   
   constructor(props) {
     super(props);
     this.state = {
-      //alunoNome: this.props.navigation.state.params.alunoNome
+      //alunoNome: this.props.navigation.state.params.alunoNome,
       //alunoKey: this.props.navigation.state.params.alunoKey
     };
   }
 
   static navigationOptions = {
-    title: "Exercicios",
+    title: "Treinos",
     headerStyle: {
       backgroundColor: '#86C232',
     },
@@ -32,8 +32,7 @@ class AlunoExercicios extends Component {
   render() {
     return (
       <View style={styles.container}>
-          <Text style={{marginTop: 14}}>{this.state.alunoNome}</Text>
-          <CustomFlatListExercicio/>
+          <CustomFlatListTreino addIcon={false} key={this.state.alunoKey}/>
       </View>
     );
   }
@@ -44,11 +43,11 @@ const styles = StyleSheet.create({
   container: {
     flex: 1,
     width: '100%',
-    justifyContent: 'center',
-    alignItems: 'center',
+    justifyContent: 'flex-start',
+    alignItems: 'flex-start',
     backgroundColor: 'white',
   },
 });
 
 //make this component available to the app
-export default withNavigation(AlunoExercicios);
+export default withNavigation(ExerciciosAluno);
