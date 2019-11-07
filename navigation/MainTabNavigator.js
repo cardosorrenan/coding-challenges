@@ -35,7 +35,7 @@ import ChatPrivado from '../screens/chatScreens/ChatPrivado';
 // screens/outOfApp/
 
 
-const NavigatorPrincipal = createStackNavigator(
+const NavigatorPrincipal = createDrawerNavigator(
   {
     BoasVindas: BoasVindas,
     LoginPersonal: LoginPersonal,

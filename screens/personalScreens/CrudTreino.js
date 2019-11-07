@@ -13,7 +13,7 @@ class CrudTreino extends Component {
   constructor(props) {
     super(props);
     this.state = {
-      alunoNome: this.props.navigation.state.params.alunoNome
+      //alunoNome: this.props.navigation.state.params.alunoNome
       //alunoKey: this.props.navigation.state.params.alunoKey
     };
   }
@@ -40,15 +40,12 @@ class CrudTreino extends Component {
             <Text style={styles.headerText}>Aluno</Text>
           </View>
           <View style={{flexDirection: "row", alignItems: 'center'}}>
-            <Text
-              placeholder={this.state.alunoNome}
-              placeholderColor={Colors.cinzaClaro}
-              style={styles.loginFormTextInput}
-              secureTextEntry={true}
-            />
+            <Text style={styles.loginFormTextInput} secureTextEntry={true}>
+              {!this.state.alunoNome ? "generic aluno" : this.state.alunoNome }
+            </Text>
           </View>
         </View>
-        <View style={{width: '80%', marginTop: 25}}>
+        <View style={{width:'80%', marginTop: 25}}>
           <Text style={styles.containerText}>Treinos</Text>
         </View>
         <CustomFlatListTreino addIcon={true}/>
@@ -83,6 +80,10 @@ const styles = StyleSheet.create({
   },
 
   loginFormTextInput: {
+    fontSize: 17,
+    fontWeight: "bold",
+    color: Colors.cinzaEscuro,
+    paddingTop: 15,
     height: 50,
     width: Dimensions.get('window').width / 1.3,
     fontSize: 14,

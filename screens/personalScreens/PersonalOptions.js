@@ -43,6 +43,7 @@ export default class PersonalOptions extends Component {
     super(props);
     this.state = {
       //nomePersonal: this.props.navigation.state.params.nomePersonal,
+      //idPersonal: this.props.navigation.state.params.idPersonal,
     }
   }
 
@@ -50,18 +51,27 @@ export default class PersonalOptions extends Component {
     this.props.navigation.navigate("ChatOptions", { name: this.state.nomePersonal })
   }
 
+  goToExercises = () => {
+    this.props.navigation.navigate("Exercicios")
+  }
+
+  goToAlunos = () => {
+    this.props.navigation.navigate("CrudAlunos", { nomePersonal: this.state.nomePersonal, idPersonal: this.state.idPersonall })
+  }
+  
+
   render() {
     return (
       <View style={styles.container}>
         <Image source={require('../../assets/images/bgFit.png')} style={styles.backgroundImage} />
         <View style={styles.botaoRow}>
-          <TouchableOpacity style={styles.Botao} onPress={() => this.props.navigation.navigate("CrudAlunos")}>
+          <TouchableOpacity style={styles.Botao} onPress={this.goToAlunos}>
             <Ionicons style={styles.icon} name="ios-body" size={56} />
             <View style={styles.botaoBottom}>
               <Text style={styles.textoBotao}>Alunos</Text>
             </View>
           </TouchableOpacity>
-          <TouchableOpacity style={styles.Botao} onPress={() => this.props.navigation.navigate("Exercicios")}>
+          <TouchableOpacity style={styles.Botao} onPress={this.goToExercises}>
             <Ionicons style={styles.icon} name="md-bicycle" size={56} />
             <View style={styles.botaoBottom}>
               <Text style={styles.textoBotao}>Exercícios</Text>

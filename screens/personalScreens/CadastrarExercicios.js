@@ -48,9 +48,9 @@ class CadastrarExercicios extends Component {
       gifUrlLocal: "",
       gifUrlFirebase: "",
       sucesso: "gif",
-      exercicioNome: this.props.navigation.state.params.exercicioNome,
-      exercicioKey: this.props.navigation.state.params.exercicioKey,
-      exercicioDesc: this.props.navigation.state.params.exercicioDesc,
+      //exercicioNome: this.props.navigation.state.params.exercicioNome,
+      //exercicioKey: this.props.navigation.state.params.exercicioKey,
+      //exercicioDesc: this.props.navigation.state.params.exercicioDesc,
     };
     
 

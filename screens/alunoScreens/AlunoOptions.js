@@ -42,7 +42,7 @@ class AlunoOptions extends Component {
   constructor(props){
     super(props);
     this.state = {
-      nomeAluno: this.props.navigation.state.params.nomeAluno,
+      //nomeAluno: this.props.navigation.state.params.nomeAluno,
       keyAluno: "",
     }
   }

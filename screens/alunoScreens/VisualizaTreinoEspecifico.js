@@ -100,7 +100,7 @@ const styles = StyleSheet.create({
     width: Dimensions.get('window').width / 1.6,
     fontSize: 16,
     fontWeight: "bold",
-    color: Colors.cinzaClaro,
+    color: Colors.cinzaEscuro,
     borderRadius: 5,
     backgroundColor: Colors.branco,
     paddingLeft: 15,
