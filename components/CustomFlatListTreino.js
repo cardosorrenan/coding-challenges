@@ -45,7 +45,7 @@ class CustomFlatListTreinos extends Component {
     this.props.navigation.navigate('AddTreino')
   }
 
-  goTo=(item)=>{ // Aqui, reutilizo o props que define se é aluno ou personal para redirecionar a telas diferentes
+  goTo(item){ // Aqui, reutilizo o props que define se é aluno ou personal para redirecionar a telas diferentes
     if (this.props.addIcon) {
       this.props.navigation.navigate('AlteraTreinoEspecifico', { treinoKey: item.key, treinoNome: item.nomeTreino })
     } else {
@@ -58,7 +58,7 @@ class CustomFlatListTreinos extends Component {
     const items = this.state.data.map(item => {
       return (
         <View style = {styles.flatList}>
-          <TouchableOpacity key={item.key} style={styles.itemList} onPress={this.goTo(item)}>        
+          <TouchableOpacity key={item.key} style={styles.itemList} onPress={() => this.goTo(item)}>        
             <Text style={styles.tipoTreino}>{item.nomeTreino}</Text>
           </TouchableOpacity>
         </View>

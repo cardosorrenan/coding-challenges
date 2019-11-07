@@ -43,7 +43,7 @@ class VisualizaTreinoEspecifico extends Component {
               placeholderColor={Colors.cinzaClaro}
               style={styles.loginFormTextInput}
               secureTextEntry={true}
-            />
+            >{(this.state.treinoNome ? this.state.treinoNome : "generic name")}</Text>
             <TouchableOpacity style={{ marginLeft: 20}} onPress={() => navigation.navigate("")}>
               <Ionicons name="md-eye" color={Colors.branco} size={42} />
             </TouchableOpacity> 
@@ -95,9 +95,12 @@ const styles = StyleSheet.create({
   },
 
   loginFormTextInput: {
+    paddingTop: 13,
     height: 50,
     width: Dimensions.get('window').width / 1.6,
-    fontSize: 14,
+    fontSize: 16,
+    fontWeight: "bold",
+    color: Colors.cinzaClaro,
     borderRadius: 5,
     backgroundColor: Colors.branco,
     paddingLeft: 15,

@@ -17,6 +17,7 @@ import AddTreino from "../screens/personalScreens/AddTreino";
 import AlteraTreinoEspecifico from "../screens/personalScreens/AlteraTreinoEspecifico";
 import AddExercicioAluno from "../screens/personalScreens/AddExercicioAluno";
 import AlterarExercicio from '../screens/personalScreens/AlterarExercicio';
+import CadastrarExercicios from '../screens/personalScreens/CadastrarExercicios'
 
 // screens/alunoScreens/
 import LoginAluno from "../screens/alunoScreens/LoginAluno";
@@ -33,7 +34,6 @@ import ChatPrivado from '../screens/chatScreens/ChatPrivado';
 
 // screens/outOfApp/
 
-import CadastrarExercicios from '../screens/outOfApp/CadastrarExercicios'
 
 const NavigatorPrincipal = createStackNavigator(
   {
@@ -65,7 +65,7 @@ const NavigatorPrincipal = createStackNavigator(
   },
   {
     // initialRouteName: "BoasVindas"
-    initialRouteName: "ExerciciosAluno"
+    initialRouteName: "PersonalOptions"
   },
 );
 
