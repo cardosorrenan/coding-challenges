@@ -55,8 +55,10 @@ class BoasVindas extends Component {
           <View style={styles.btnContainer}>
             <TouchableOpacity
               style={styles.button}
+
                onPress={() => this.props.navigation.navigate("LoginAluno")}
               // onPress={() => this.props.navigation.openDrawer()}
+
             >
               <Text style={styles.nameButton}>Aluno</Text>
             </TouchableOpacity>
