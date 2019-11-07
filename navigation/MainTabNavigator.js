@@ -65,7 +65,10 @@ const NavigatorPrincipal = createStackNavigator(
   },
   {
     // initialRouteName: "BoasVindas"
-    initialRouteName: "PersonalOptions"
+
+
+    initialRouteName: "BoasVindas"
+
   },
 );
 
