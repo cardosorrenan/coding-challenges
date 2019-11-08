@@ -68,17 +68,26 @@ class CustomFlatListExercicios extends Component {
         cadencia: "teste0",
         descanso: "teste0",
         carga: "teste0",
-      },
-   
+      },   
     };
   }
 
   addExercicio=()=>{
-    this.props.navigation.navigate('CadastrarExercicios', { exercicioKey: null, exercicioNome: null, exercicioDesc: null } )
+    this.props.alunoKey ? ( 
+      this.props.navigation.navigate('AddExercicioAluno', { keyAluno: this.state.keyAluno } )
+    ) : (
+      this.props.navigation.navigate('CadastrarExercicios', { exercicioKey: null, exercicioNome: null, exercicioDesc: null } )
+    )
+  
   }
 
   alteraExercicio=(item)=>{
-    this.props.navigation.navigate('CadastrarExercicios', { exercicioKey: item.key, exercicioNome: item.nomeExercicio, exercicioDesc: item.descricao})
+    this.props.alunoKey ? (
+      this.props.navigation.navigate('AlterarExercicio')
+    ) : (
+      this.props.navigation.navigate('CadastrarExercicios', { exercicioKey: item.key, exercicioNome: item.nomeExercicio, exercicioDesc: item.descricao})
+    )
+    
   }
 
   render() {

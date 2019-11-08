@@ -56,7 +56,7 @@ class AlterarTreinoEspecifico extends Component {
               <View style={{width: '80%', marginTop: 25}}>
                 <Text style={styles.containerText}>Exercícios</Text>
               </View>
-              <CustomFlatListExercicio addIcon={true}/>
+              <CustomFlatListExercicio addIcon={true} alunoKey={true} />
             </View>      
           </ScrollView>
       </View>

@@ -128,8 +128,8 @@ class CadastrarExercicios extends Component {
   render() {
     return (
       <ScrollView style={styles.scroll}>
-     <View style={styles.container}>
-        {/* {this.state.gifUrlLocal ? ( */}
+        <View style={styles.container}>
+          {/* {this.state.gifUrlLocal ? ( */}
     
           <View style={{ flexDirection: "column" }}>
             {/* {this.state.gifUrlFirebase ? ( */}
@@ -218,10 +218,11 @@ class CadastrarExercicios extends Component {
               <Text style={styles.btnTxtActions}> Salvar </Text>
             </TouchableOpacity>
           </View>
-          </View>
-        </ScrollView>
 
-       
+        </View>
+      </ScrollView>
+
+          
         
      
     );
