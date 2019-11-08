@@ -31,13 +31,16 @@ export default class LoginScreen extends Component {
   constructor() {
     super()
     this.state = {
-       nomePersonal: "",
+       nomePersonal: null,
+       idPersonal: null,
     }
   }
 
 
   goToOptions = () => {
-    this.props.navigation.navigate("PersonalOptions", { nomePersonal: this.state.nomePersonal })
+    !this.props.idPersonal ? this.state.idPersonal = "generic id" : null;
+    !this.props.nomePersonal ? this.state.nomePersonal = "generic name" : null;
+    this.props.navigation.navigate("PersonalOptions", { nomePersonal: this.state.nomePersonal, idPersonal: this.state.idPersonal })
   }
 
   render() {

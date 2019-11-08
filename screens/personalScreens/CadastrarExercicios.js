@@ -163,7 +163,6 @@ class CadastrarExercicios extends Component {
       <ScrollView style={styles.scroll}>
         <View style={styles.container}>
           {/* {this.state.gifUrlLocal ? ( */}
-
           <View style={{ justifyContent: "flex-start" }}>
             <Text style={styles.headerText}>Nome do Exercício</Text>
           </View>
@@ -260,12 +259,14 @@ class CadastrarExercicios extends Component {
           </TouchableOpacity>
         </View>
 
+
         <Modal isVisible={this.state.modalVisibility}>
           <View style={styles.modal}>
             <Text>Salvando: {this.state.progressoUpload}</Text>
           </View>
         </Modal>
       </ScrollView>
+
     );
   }
 }

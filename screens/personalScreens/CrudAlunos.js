@@ -19,10 +19,18 @@ class CrudAlunos extends Component {
     },
   };
 
+  constructor(props) {
+    super(props);
+    this.state = {
+      // nomePersonal: this.props.navigation.state.params.nomePersonal,
+      // idPersonal: this.props.navigation.state.params.idPersonal,
+    }
+  }
+
   render() {
     return (
       <View style={styles.container}>
-          <CustomFlatListAlunos/>
+        <CustomFlatListAlunos nomePersonal={this.state.nomePersonal} idPersonal={this.state.idPersonal}/>
       </View>
     );
   }

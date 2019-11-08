@@ -43,7 +43,9 @@ class AlterarTreinoEspecifico extends Component {
               placeholderColor={Colors.cinzaClaro}
               style={styles.loginFormTextInput}
               secureTextEntry={true}
-            />
+            >
+            { !this.state.treinoNome ? "generic treino" : this.state.treinoNome }
+            </Text>
             <TouchableOpacity style={{ marginLeft: 20}} onPress={() => navigation.navigate("")}>
               <Ionicons name="md-trash" color={Colors.vermelhoVivo} size={42} />
             </TouchableOpacity> 
@@ -54,7 +56,7 @@ class AlterarTreinoEspecifico extends Component {
               <View style={{width: '80%', marginTop: 25}}>
                 <Text style={styles.containerText}>Exercícios</Text>
               </View>
-              <CustomFlatListExercicio addIcon={true}/>
+              <CustomFlatListExercicio addIcon={true} alunoKey={true} />
             </View>      
           </ScrollView>
       </View>
@@ -95,6 +97,10 @@ const styles = StyleSheet.create({
   },
 
   loginFormTextInput: {
+    fontSize: 17,
+    fontWeight: "bold",
+    color: Colors.cinzaEscuro,
+    paddingTop: 15,
     height: 50,
     width: Dimensions.get('window').width / 1.6,
     fontSize: 14,

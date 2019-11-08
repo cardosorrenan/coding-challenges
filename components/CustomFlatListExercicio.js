@@ -87,6 +87,7 @@ class CustomFlatListExercicios extends Component {
       });
     });
     console.log("state" + this.state.data);
+
   }
 
   render() {
