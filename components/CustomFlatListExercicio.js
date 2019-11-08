@@ -27,7 +27,9 @@ class CustomFlatListExercicios extends Component {
       data: [],
       modalVisibility: false,
       exNome: "",
-      exKey: ""
+      exKey: "",
+      //estado que recebe a prop dizendo se quem ta vendo essa tela é u
+      aluno: false
     };
   }
 
@@ -47,6 +49,14 @@ class CustomFlatListExercicios extends Component {
       exercicioDesc: item.desc,
       exercicioGif: item.gif,
       isAddNew: false
+    });
+  };
+
+  detalhesExercicio = item => {
+    this.props.navigation.navigate("DetalhesExercicio", {
+      exercicioNome: item.name,
+      exercicioDesc: item.desc,
+      exercicioGif: item.gif
     });
   };
 
@@ -85,28 +95,42 @@ class CustomFlatListExercicios extends Component {
       console.log("key: " + item.key);
       return (
         <View style={styles.flatList} key={item.key}>
-          <TouchableOpacity
-            style={styles.itemList}
-            onPress={() => this.alteraExercicio(item)}
-          >
-            <Text style={styles.tipoTreino}>{item.name}</Text>
-          </TouchableOpacity>
-          <TouchableOpacity
-            style={styles.iconTrash}
-            onPress={() => {
-              this.setState({
-                exKey: item.key,
-                exNome: item.name,
-                modalVisibility: true
-              });
-            }}
-          >
-            <Ionicons
-              name="md-trash"
-              size={42}
-              color={Colors.vermelhoPanoDePrato}
-            />
-          </TouchableOpacity>
+          {/* se for um personal, carrega a tela de editar exercicio
+          se for um aluno, carrega a tela de detalhes de exercicio */}
+          {this.props.addIcon ? (
+            <TouchableOpacity
+              style={styles.itemList}
+              onPress={() => this.alteraExercicio(item)}
+            >
+              <Text style={styles.tipoTreino}>{item.name}</Text>
+            </TouchableOpacity>
+          ) : (
+            <TouchableOpacity
+              style={styles.itemList}
+              onPress={() => this.detalhesExercicio(item)}
+            >
+              <Text style={styles.tipoTreino}>{item.name}</Text>
+            </TouchableOpacity>
+          )}
+
+          {this.props.addIcon ? (
+            <TouchableOpacity
+              style={styles.iconTrash}
+              onPress={() => {
+                this.setState({
+                  exKey: item.key,
+                  exNome: item.name,
+                  modalVisibility: true
+                });
+              }}
+            >
+              <Ionicons
+                name="md-trash"
+                size={42}
+                color={Colors.vermelhoPanoDePrato}
+              />
+            </TouchableOpacity>
+          ) : null}
         </View>
       );
     });
@@ -129,10 +153,9 @@ class CustomFlatListExercicios extends Component {
           </ScrollView>
           <Modal
             isVisible={this.state.modalVisibility}
-            
             children={
-              <View style={styles.modal} >
-                <Text style={styles.modalTxt} >
+              <View style={styles.modal}>
+                <Text style={styles.modalTxt}>
                   Tem certeza que deseja excluir o exercício:{" "}
                   {this.state.exNome}
                 </Text>
@@ -154,11 +177,11 @@ class CustomFlatListExercicios extends Component {
                   <TouchableOpacity
                     style={styles.iconModal}
                     onPress={() => {
-                      database.ref('exercicios/' + this.state.exKey).remove()
-                      console.log('removido: ' + this.state.exNome)
+                      database.ref("exercicios/" + this.state.exKey).remove();
+                      console.log("removido: " + this.state.exNome);
                       this.setState({
                         modalVisibility: false
-                      })
+                      });
                       // this.setState({
                       //   exKey: item.key,
                       //   exNome: item.name,
@@ -211,13 +234,13 @@ const styles = StyleSheet.create({
     alignItems: "center",
     borderRadius: 10,
     borderColor: "rgba(0, 0, 0, 0.1)",
-    justifyContent: 'space-around'
+    justifyContent: "space-around"
   },
 
   modalTxt: {
     fontSize: 25,
-    textAlign: 'center',
-    color: Colors.branco,
+    textAlign: "center",
+    color: Colors.branco
   },
 
   containerAluno: {
@@ -252,18 +275,19 @@ const styles = StyleSheet.create({
     backgroundColor: "#61892F",
     borderBottomWidth: 0.2,
     borderBottomColor: "#99B378",
-    // borderRadius: 10,
+    borderRadius: 10,
     elevation: 10,
     shadowOffset: { width: 0, height: 10 },
     shadowColor: "rgba(0, 0, 0, 0.25)",
-    shadowOpacity: 1.0,
-    borderBottomLeftRadius: 10,
-    borderTopLeftRadius: 10
+    shadowOpacity: 1.0
+    // borderBottomLeftRadius: 10,
+    // borderTopLeftRadius: 10,
   },
 
   iconTrash: {
     height: 50,
     marginBottom: 25,
+    marginLeft: 5,
     width: 40,
     alignSelf: "center",
     backgroundColor: "#61892F",
@@ -271,12 +295,13 @@ const styles = StyleSheet.create({
     shadowOffset: { width: 0, height: 10 },
     shadowColor: "rgba(0, 0, 0, 0.25)",
     shadowOpacity: 1.0,
-    borderBottomRightRadius: 10,
-    borderTopRightRadius: 10,
+    // borderBottomRightRadius: 10,
+    // borderTopRightRadius: 10,
     borderBottomWidth: 0.2,
     borderBottomColor: "#99B378",
     justifyContent: "center",
-    alignItems: "center"
+    alignItems: "center",
+    borderRadius: 10
   },
   iconModal: {
     height: 70,

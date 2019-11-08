@@ -23,6 +23,7 @@ import CadastrarExercicios from '../screens/personalScreens/CadastrarExercicios'
 import LoginAluno from "../screens/alunoScreens/LoginAluno";
 import AlunoOptions from "../screens/alunoScreens/AlunoOptions";
 import ExerciciosAluno from "../screens/alunoScreens/ExerciciosAluno";
+import DetalhesExercicio from "../screens/alunoScreens/DetalhesExercicio";
 import VisualizaTreinoEspecifico from "../screens/alunoScreens/VisualizaTreinoEspecifico";
 
 // screens/chatScreens/
@@ -56,6 +57,7 @@ const NavigatorPrincipal = createStackNavigator(
     Chat: Chat,
     ChatLogin: ChatLogin,
     ChatPrivado: ChatPrivado,
+    DetalhesExercicio: DetalhesExercicio,
   
     // MostrarExercicios: MostrarExercicios,
     CadastrarExercicios: CadastrarExercicios,
@@ -64,7 +66,7 @@ const NavigatorPrincipal = createStackNavigator(
     
   },
   {
-    initialRouteName: "BoasVindas"
+    initialRouteName: "VisualizaTreinoEspecifico"
 
 
     // initialRouteName: "Exercicios"
