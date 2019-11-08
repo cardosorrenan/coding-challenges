@@ -4,165 +4,300 @@ import {
   Text,
   TouchableOpacity,
   StyleSheet,
-  SafeAreaView,
+  SafeAreaView
 } from "react-native";
 import window from "../constants/Layout";
 import { Ionicons } from "@expo/vector-icons";
-import { withNavigation } from 'react-navigation';
+import { withNavigation, ScrollView } from "react-navigation";
 import { Dimensions } from "react-native";
+import Modal from "react-native-modal";
 
-const mockExercicio = [
-  {
-    nomeExercicio: "exercicio0",
-    descricao: "teste0",
-    metodo: "teste0",
-    serie: "teste0",
-    repeticoes: "teste0",
-    cadencia: "teste0",
-    descanso: "teste0",
-    carga: "teste0",
-  },
-  {
-    nomeExercicio: "exercicio1",
-    descricao: "teste1",
-    metodo: "teste1",
-    serie: "teste1",
-    repeticoes: "teste1",
-    cadencia: "teste1",
-    descanso: "teste1",
-    carga: "teste1",
-  },
-  {
-    nomeExercicio: "exercicio2",
-    descricao: "teste2",
-    metodo: "teste2",
-    serie: "teste2",
-    repeticoes: "teste2",
-    cadencia: "teste2",
-    descanso: "teste2",
-    carga: "teste2",
-  },
-  {
-    nomeExercicio: "exercicio3",
-    descricao: "teste3",
-    metodo: "teste3",
-    serie: "teste3",
-    repeticoes: "teste3",
-    cadencia: "teste3",
-    descanso: "teste3",
-    carga: "teste3",
-  },
-];
+import * as Colors from "../assets/colors/colors";
+
+import firebase from "../database/FireApiKeys";
+
+const database = firebase.database();
+
+var lista = [];
 
 class CustomFlatListExercicios extends Component {
   constructor(props) {
     super(props);
     this.state = {
-      data: mockExercicio,
-      exercicio: {
-        nomeExercicio: "exercicio0",
-        descricao: "teste0",
-        metodo: "teste0",
-        serie: "teste0",
-        repeticoes: "teste0",
-        cadencia: "teste0",
-        descanso: "teste0",
-        carga: "teste0",
-      },
-   
+      data: [],
+      modalVisibility: false,
+      exNome: "",
+      exKey: ""
     };
   }
 
-  addExercicio=()=>{
-    this.props.navigation.navigate('CadastrarExercicios', { exercicioKey: null, exercicioNome: null, exercicioDesc: null } )
-  }
+  addExercicio = () => {
+    this.props.navigation.navigate("CadastrarExercicios", {
+      exercicioKey: null,
+      exercicioNome: null,
+      exercicioDesc: null,
+      isAddNew: true
+    });
+  };
 
-  alteraExercicio=(item)=>{
-    this.props.navigation.navigate('CadastrarExercicios', { exercicioKey: item.key, exercicioNome: item.nomeExercicio, exercicioDesc: item.descricao})
+  alteraExercicio = item => {
+    this.props.navigation.navigate("CadastrarExercicios", {
+      exercicioKey: item.key,
+      exercicioNome: item.name,
+      exercicioDesc: item.desc,
+      exercicioGif: item.gif,
+      isAddNew: false
+    });
+  };
+
+  // parseExercicios = item => {
+  //   const { key: _id } = item;
+  //   return _id;
+  // };
+
+  componentDidMount() {
+    database.ref("exercicios").on("value", snapshot => {
+      this.state.data = [];
+
+      lista = [];
+
+      snapshot.forEach(child => {
+        lista.push({
+          name: child.val().nome,
+          key: child.key,
+          desc: child.val().desc,
+          gif: child.val().gif
+        });
+      });
+
+      console.log("lista: " + lista);
+
+      this.setState({
+        data: lista
+      });
+    });
+    console.log("state" + this.state.data);
   }
 
   render() {
     const items = this.state.data.map(item => {
+      console.log(item);
+      console.log("key: " + item.key);
       return (
-        <View style = {styles.flatList}>
-          <TouchableOpacity key={item.key} style={styles.itemList} onPress={() => this.alteraExercicio(item)}>        
-            <Text style={styles.tipoTreino}>{item.nomeExercicio}</Text>
+        <View style={styles.flatList} key={item.key}>
+          <TouchableOpacity
+            style={styles.itemList}
+            onPress={() => this.alteraExercicio(item)}
+          >
+            <Text style={styles.tipoTreino}>{item.name}</Text>
+          </TouchableOpacity>
+          <TouchableOpacity
+            style={styles.iconTrash}
+            onPress={() => {
+              this.setState({
+                exKey: item.key,
+                exNome: item.name,
+                modalVisibility: true
+              });
+            }}
+          >
+            <Ionicons
+              name="md-trash"
+              size={42}
+              color={Colors.vermelhoPanoDePrato}
+            />
           </TouchableOpacity>
         </View>
-      ); 
+      );
     });
 
     if (this.props.addIcon) {
       return (
-        <SafeAreaView  style={styles.container}> 
-          <View>  
-            <TouchableOpacity style={styles.addTreinoButton} onPress={this.addExercicio}>
-              <Ionicons name="md-add-circle-outline" size={45} color='#61892F' />
+        <SafeAreaView style={styles.container}>
+          <ScrollView>
+            <TouchableOpacity
+              style={styles.addTreinoButton}
+              onPress={this.addExercicio}
+            >
+              <Ionicons
+                name="md-add-circle-outline"
+                size={45}
+                color="#61892F"
+              />
             </TouchableOpacity>
-            {items}    
-          </View>
+            {items}
+          </ScrollView>
+          <Modal
+            isVisible={this.state.modalVisibility}
+            
+            children={
+              <View style={styles.modal} >
+                <Text style={styles.modalTxt} >
+                  Tem certeza que deseja excluir o exercício:{" "}
+                  {this.state.exNome}
+                </Text>
+                <View style={styles.modalBtns}>
+                  <TouchableOpacity
+                    style={styles.iconModal}
+                    onPress={() => {
+                      this.setState({
+                        modalVisibility: false
+                      });
+                    }}
+                  >
+                    <Ionicons
+                      name="md-close-circle"
+                      size={62}
+                      color={Colors.vermelhoPanoDePrato}
+                    />
+                  </TouchableOpacity>
+                  <TouchableOpacity
+                    style={styles.iconModal}
+                    onPress={() => {
+                      database.ref('exercicios/' + this.state.exKey).remove()
+                      console.log('removido: ' + this.state.exNome)
+                      this.setState({
+                        modalVisibility: false
+                      })
+                      // this.setState({
+                      //   exKey: item.key,
+                      //   exNome: item.name,
+                      //   modalVisibility: true
+                      // });
+                    }}
+                  >
+                    <Ionicons
+                      name="md-trash"
+                      size={62}
+                      color={Colors.vermelhoPanoDePrato}
+                    />
+                  </TouchableOpacity>
+                </View>
+              </View>
+            }
+          />
         </SafeAreaView>
       );
-    } else { // Aqui é o caso quando o aluno for consumir esse componente, não terá o botão de adicionar
+    } else {
+      // Aqui é o caso quando o aluno for consumir esse componente, não terá o botão de adicionar
       return (
-        <SafeAreaView  style={styles.containerAluno}> 
-          <View>
-            {items}    
-          </View>
+        <SafeAreaView style={styles.containerAluno}>
+          <View>{items}</View>
         </SafeAreaView>
       );
     }
-   
   }
 }
 
 const styles = StyleSheet.create({
   container: {
-    justifyContent: 'center',
-    width: Dimensions.get('window').width,
-    alignItems: 'center',    
+    justifyContent: "center",
+    width: Dimensions.get("window").width,
+    alignItems: "center"
+  },
+
+  modalBtns: {
+    flexDirection: "row",
+    justifyContent: "space-around",
+    width: "100%"
+  },
+
+  modal: {
+    backgroundColor: Colors.verdeNeon,
+    alignSelf: "center",
+    width: window.window.width - 20,
+    height: 280,
+    padding: 22,
+    alignItems: "center",
+    borderRadius: 10,
+    borderColor: "rgba(0, 0, 0, 0.1)",
+    justifyContent: 'space-around'
+  },
+
+  modalTxt: {
+    fontSize: 25,
+    textAlign: 'center',
+    color: Colors.branco,
   },
 
   containerAluno: {
-    justifyContent: 'center',
-    width: Dimensions.get('window').width,
-    alignItems: 'center',    
-    marginTop: 50,
+    justifyContent: "center",
+    width: Dimensions.get("window").width,
+    alignItems: "center",
+    marginTop: 50
   },
 
   flatList: {
     marginTop: 0,
     paddingTop: 0,
-    alignItems: 'center',
-    width: Dimensions.get('window').width,
+    alignItems: "center",
+    width: Dimensions.get("window").width,
+    flexDirection: "row",
+    justifyContent: "center"
   },
 
   addTreinoButton: {
     marginTop: 10,
     marginBottom: 25,
-    justifyContent: 'center',
-    alignItems: 'center',
+    justifyContent: "center",
+    alignItems: "center"
   },
 
   itemList: {
     width: "80%",
     height: 50,
     marginBottom: 25,
-    justifyContent: 'center',
+    justifyContent: "center",
     alignItems: "center",
     backgroundColor: "#61892F",
     borderBottomWidth: 0.2,
-    borderBottomColor: '#99B378',
-    borderRadius: 10,
+    borderBottomColor: "#99B378",
+    // borderRadius: 10,
     elevation: 10,
-    shadowOffset: {  width: 0,  height: 10,  },
-    shadowColor: 'rgba(0, 0, 0, 0.25)',
+    shadowOffset: { width: 0, height: 10 },
+    shadowColor: "rgba(0, 0, 0, 0.25)",
     shadowOpacity: 1.0,
+    borderBottomLeftRadius: 10,
+    borderTopLeftRadius: 10
+  },
+
+  iconTrash: {
+    height: 50,
+    marginBottom: 25,
+    width: 40,
+    alignSelf: "center",
+    backgroundColor: "#61892F",
+    elevation: 10,
+    shadowOffset: { width: 0, height: 10 },
+    shadowColor: "rgba(0, 0, 0, 0.25)",
+    shadowOpacity: 1.0,
+    borderBottomRightRadius: 10,
+    borderTopRightRadius: 10,
+    borderBottomWidth: 0.2,
+    borderBottomColor: "#99B378",
+    justifyContent: "center",
+    alignItems: "center"
+  },
+  iconModal: {
+    height: 70,
+    marginBottom: 25,
+    width: 70,
+    // backgroundColor: "#61892F",
+    elevation: 10,
+    shadowOffset: { width: 0, height: 10 },
+    shadowColor: "rgba(0, 0, 0, 0.25)",
+    shadowOpacity: 1.0,
+    // borderBottomRightRadius: 10,
+    // borderTopRightRadius: 10,
+    // borderBottomWidth: 0.2,
+    // borderBottomColor: "#99B378",
+    justifyContent: "center",
+    alignItems: "center"
   },
 
   userAvatar: {
     borderWidth: 2,
-    borderColor: '#61892F',
+    borderColor: "#61892F",
     height: window.window.height / 10 - 5,
     width: window.window.height / 10 - 5,
     borderRadius: (window.window.height / 10 - 5) / 2,
@@ -170,19 +305,16 @@ const styles = StyleSheet.create({
   },
 
   dadosContainer: {
-    flexDirection: "column",
+    flexDirection: "column"
   },
 
   tipoTreino: {
     color: "#FFF",
     fontWeight: "bold",
     fontSize: 16,
-    fontFamily: 'maven-pro',
+    fontFamily: "maven-pro",
     marginBottom: 5
-  },
-
-  
-
+  }
 });
 
 export default withNavigation(CustomFlatListExercicios);

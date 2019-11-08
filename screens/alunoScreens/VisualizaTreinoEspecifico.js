@@ -44,7 +44,7 @@ class VisualizaTreinoEspecifico extends Component {
               style={styles.loginFormTextInput}
               secureTextEntry={true}
             >{(this.state.treinoNome ? this.state.treinoNome : "generic name")}</Text>
-            <TouchableOpacity style={{ marginLeft: 20}} onPress={() => navigation.navigate("")}>
+            <TouchableOpacity style={{ marginLeft: 20}} onPress={() => this.props.navigation.navigate("")}>
               <Ionicons name="md-eye" color={Colors.branco} size={42} />
             </TouchableOpacity> 
           </View>

@@ -64,10 +64,10 @@ const NavigatorPrincipal = createStackNavigator(
     
   },
   {
-    // initialRouteName: "BoasVindas"
-
-
     initialRouteName: "BoasVindas"
+
+
+    // initialRouteName: "Exercicios"
 
   },
 );

@@ -6,7 +6,8 @@ import {
   StyleSheet,
   SafeAreaView,
   Image,
-  TouchableOpacity
+  TouchableOpacity,
+  ImageBackground
 } from "react-native";
 
 import logo from "../assets/images/logoApp.jpg";
@@ -15,18 +16,20 @@ import {Notifications} from 'expo'
 import * as Permissions from 'expo-permissions'
 import { withNavigation } from 'react-navigation';
 
+import bg from '../assets/images/bgFit.png'
+
 // create a component
 class BoasVindas extends Component {
 
   registerForPushNotifications = async () => {
     //checking for existing permissions
-    const { status } = await Permissions.getAsync(Permissions.NOTIFICATIONS);
+    const { status } = await Permissions.getAsync(Permissions.NOTIFICATIONS, Permissions.CAMERA_ROLL);
     let finalStatus = status;
     console.log(status);
   
     //if no existing permissions, ask user for it
     if (status !== 'granted'){
-      const {status } = await Permissions.askAsync(Permissions.NOTIFICATIONS);
+      const {status } = await Permissions.askAsync(Permissions.NOTIFICATIONS, Permissions.CAMERA_ROLL);
       finalStatus = status;
     }
   
@@ -50,7 +53,7 @@ class BoasVindas extends Component {
 
   render() {
     return (
-      <SafeAreaView style={styles.container}>
+      <ImageBackground source={bg} style={styles.container}>
           <Image source={logo} style={styles.logo} />
           <View style={styles.btnContainer}>
             <TouchableOpacity
@@ -76,7 +79,7 @@ class BoasVindas extends Component {
                 <Text style={styles.workout}>Workout</Text>
               </View>
             </View>
-      </SafeAreaView>
+      </ImageBackground>
     );
   }
 }
