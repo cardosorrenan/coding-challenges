@@ -8,3 +8,4 @@ export const verdeNormal = "#008000"
 export const vermelhoVivo = "#FF0000"
 export const vermelhoPanoDePrato = "#820101"
 export const cinzaMalveira = '#f3f1f1'
+export const black = '#000'

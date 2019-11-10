@@ -69,7 +69,7 @@ class CadastrarExercicios extends Component {
   render() {
     return (
       <ScrollView style={styles.scroll}>
-      <StatusBar translucent backgroundColor={Colors.verdeNeon} />
+        <StatusBar translucent backgroundColor={Colors.verdeNeon} />
         <View style={styles.container}>
           {/* {this.state.gifUrlLocal ? ( */}
 
@@ -88,16 +88,9 @@ class CadastrarExercicios extends Component {
           </View>
 
           <View style={styles.txtDesc}>
-            <Text style={{fontSize: 16, paddingBotton: 15}}>Descrição: </Text>
+            <Text style={{ fontSize: 16 }}>Descrição: {"\n"}</Text>
 
-            <Text
-              // style={styles.txtDesc}
-              // underlineColorAndroid="transparent"
-              // placeholder={"Faça uma descrição..."}
-              // numberOfLines={10}
-              // multiline={true}
-              // onChangeText={text => this.setState({ exercicioDesc: text })}
-            >
+            <Text>
               {this.state.exercicioDesc ? this.state.exercicioDesc : null}
             </Text>
           </View>
@@ -121,18 +114,19 @@ class CadastrarExercicios extends Component {
         </View>
 
         {/* <View style={styles.btnContainer}> */}
-          {/* <TouchableOpacity
+        {/* <TouchableOpacity
             style={styles.btnActions}
             onPress={() => this.props.navigation.goBack()}
           >
             <Text style={styles.btnTxtActions}> Ok </Text>
           </TouchableOpacity> */}
 
-          <TouchableOpacity style={styles.buttonContato} onPress={ () => this.props.navigation.goBack() }>
-            <Text style={styles.buttonTextContato}>
-              Voltar
-                </Text>
-          </TouchableOpacity>
+        <TouchableOpacity
+          style={styles.buttonContato}
+          onPress={() => this.props.navigation.goBack()}
+        >
+          <Text style={styles.buttonTextContato}>Voltar</Text>
+        </TouchableOpacity>
 
         {/* </View> */}
 
@@ -153,17 +147,6 @@ const styles = StyleSheet.create({
     // justifyContent: "space-around",
     alignItems: "center",
     width: window.window.width
-  },
-
-  modal: {
-    height: 200,
-    width: 200,
-    alignItems: "center",
-    justifyContent: "center",
-    backgroundColor: "#fafafa",
-    borderColor: Colors.verdeEscuro,
-    borderRadius: 10,
-    alignSelf: "center"
   },
 
   scroll: {
@@ -188,8 +171,7 @@ const styles = StyleSheet.create({
     borderRadius: 10,
     alignSelf: "center",
     justifyContent: "center",
-    alignItems: "center",
-   
+    alignItems: "center"
   },
 
   btnTxt: {
@@ -248,19 +230,19 @@ const styles = StyleSheet.create({
     borderRadius: 10,
     borderColor: Colors.branco,
     borderWidth: 1,
-    marginTop:10,
-    marginBottom:10,
-    height: 54,  
-    justifyContent: 'center',
-    alignItems: 'center',
+    marginTop: 10,
+    marginBottom: 10,
+    height: 54,
+    justifyContent: "center",
+    alignItems: "center",
     marginRight: 10,
-    marginLeft: 10,
+    marginLeft: 10
   },
 
   buttonTextContato: {
     color: Colors.branco,
-    fontWeight: 'bold',
-    fontSize: 16,
+    fontWeight: "bold",
+    fontSize: 16
   },
 
   gif: {

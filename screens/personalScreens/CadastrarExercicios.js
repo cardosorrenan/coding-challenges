@@ -23,20 +23,20 @@ import Modal from "react-native-modal";
 const storage = firebase.storage();
 const database = firebase.database();
 
-onChooseImagePress = async () => {
-  let result = await ImagePicker.launchImageLibraryAsync();
+// onChooseImagePress = async () => {
+//   let result = await ImagePicker.launchImageLibraryAsync();
 
-  if (!result.cancelled) {
-    console.log(result.uri);
-    this.uploadImage(result.uri, "ovo")
-      .then(() => {
-        console.log("Success");
-      })
-      .catch(error => {
-        console.log(error);
-      });
-  }
-};
+//   if (!result.cancelled) {
+//     console.log(result.uri);
+//     this.uploadImage(result.uri, "ovo")
+//       .then(() => {
+//         console.log("Success");
+//       })
+//       .catch(error => {
+//         console.log(error);
+//       });
+//   }
+// };
 
 class CadastrarExercicios extends Component {
   constructor(props) {
