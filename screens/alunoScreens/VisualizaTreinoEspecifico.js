@@ -37,16 +37,15 @@ class VisualizaTreinoEspecifico extends Component {
           <View style={{justifyContent: "flex-start"}}>
             <Text style={styles.headerText}>Treino</Text>
           </View>
-          <View style={{flexDirection: "row", alignItems: 'center'}}>
+          <View style={styles.itemList}>
             <Text
               placeholder={this.state.treinoNome}
               placeholderColor={Colors.cinzaClaro}
-              style={styles.loginFormTextInput}
+              style={styles.itemListText}
               secureTextEntry={true}
-            >{(this.state.treinoNome ? this.state.treinoNome : "generic name")}</Text>
-            <TouchableOpacity style={{ marginLeft: 20}} onPress={() => this.props.navigation.navigate("")}>
-              <Ionicons name="md-eye" color={Colors.branco} size={42} />
-            </TouchableOpacity> 
+            >
+            { !this.state.treinoNome ? "generic treino" : this.state.treinoNome }
+            </Text>
           </View>
         </View>
           <ScrollView >
@@ -97,7 +96,7 @@ const styles = StyleSheet.create({
   loginFormTextInput: {
     paddingTop: 13,
     height: 50,
-    width: Dimensions.get('window').width / 1.6,
+    width: Dimensions.get('window').width / 1.2,
     fontSize: 16,
     fontWeight: "bold",
     color: Colors.cinzaEscuro,
@@ -123,6 +122,7 @@ const styles = StyleSheet.create({
     fontFamily: 'maven-pro',
     marginBottom: 5,
     width: Dimensions.get('window').width / 1.3,
+    marginRight: 20,
   },
 
   containerText: {
@@ -132,6 +132,50 @@ const styles = StyleSheet.create({
     fontFamily: 'maven-pro',
     width: Dimensions.get('window').width / 1.3,
   },
+
+  containerText: {
+    color: Colors.verdeEscuro,
+    fontWeight: "bold",
+    fontSize: 16,
+    fontFamily: 'maven-pro',
+    marginRight: 20,
+  },
+
+  headerText: {
+    color: Colors.branco,
+    fontWeight: "bold",
+    fontSize: 16,
+    fontFamily: 'maven-pro',
+    marginBottom: 5,
+    width: Dimensions.get('window').width / 1.3,
+    marginRight: 20,
+  },
+
+  itemListText: {
+    color: Colors.verdeEscuro,
+    fontWeight: "bold",
+    fontSize: 16,
+    fontFamily: "maven-pro",
+    marginBottom: 5,
+    marginLeft: 15,
+  },
+
+  itemList: {
+    width: "90%",
+    height: 50,
+    marginBottom: 5,
+    justifyContent: 'center',
+    alignItems: "flex-start",
+    backgroundColor: Colors.branco,
+    borderBottomWidth: 0.2,
+    borderBottomColor: "#99B378",
+    borderRadius: 10,
+    elevation: 10,
+    shadowOffset: { width: 0, height: 10 },
+    shadowColor: "rgba(0, 0, 0, 0.25)",
+    shadowOpacity: 1.0,
+  }
+  
 });
 
 export default withNavigation(VisualizaTreinoEspecifico);

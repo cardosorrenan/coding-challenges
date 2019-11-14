@@ -39,9 +39,14 @@ class CrudTreino extends Component {
           <View style={{justifyContent: "flex-start"}}>
             <Text style={styles.headerText}>Aluno</Text>
           </View>
-          <View style={{flexDirection: "row", alignItems: 'center'}}>
-            <Text style={styles.loginFormTextInput} secureTextEntry={true}>
-              {!this.state.alunoNome ? "generic aluno" : this.state.alunoNome }
+          <View style={styles.itemList}>
+            <Text
+              placeholder={this.state.treinoNome}
+              placeholderColor={Colors.cinzaClaro}
+              style={styles.itemListText}
+              secureTextEntry={true}
+            >
+            { !this.state.treinoNome ? "generic aluno" : this.state.treinoNome }
             </Text>
           </View>
         </View>
@@ -102,8 +107,43 @@ const styles = StyleSheet.create({
     fontWeight: "bold",
     fontSize: 16,
     fontFamily: 'maven-pro',
-    width: Dimensions.get('window').width / 1.3,
+    marginRight: 20,
   },
+
+  headerText: {
+    color: Colors.branco,
+    fontWeight: "bold",
+    fontSize: 16,
+    fontFamily: 'maven-pro',
+    marginBottom: 5,
+    width: Dimensions.get('window').width / 1.3,
+    marginRight: 20,
+  },
+
+  itemListText: {
+    color: Colors.verdeEscuro,
+    fontWeight: "bold",
+    fontSize: 16,
+    fontFamily: "maven-pro",
+    marginBottom: 5,
+    marginLeft: 15,
+  },
+
+  itemList: {
+    width: "90%",
+    height: 50,
+    marginBottom: 5,
+    justifyContent: 'center',
+    alignItems: "flex-start",
+    backgroundColor: Colors.branco,
+    borderBottomWidth: 0.2,
+    borderBottomColor: "#99B378",
+    borderRadius: 10,
+    elevation: 10,
+    shadowOffset: { width: 0, height: 10 },
+    shadowColor: "rgba(0, 0, 0, 0.25)",
+    shadowOpacity: 1.0,
+  }
 });
 
 

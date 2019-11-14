@@ -16,7 +16,7 @@ class ExerciciosAluno extends Component {
   }
 
   static navigationOptions = {
-    title: "Treinos",
+    title: "Meus Treinos",
     headerStyle: {
       backgroundColor: '#86C232',
     },

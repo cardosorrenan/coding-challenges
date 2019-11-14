@@ -90,7 +90,7 @@ class CadastrarExercicios extends Component {
           <View style={styles.txtDesc}>
             <Text style={{ fontSize: 16 }}>Descrição: {"\n"}</Text>
 
-            <Text>
+            <Text style={styles.descricao} >
               {this.state.exercicioDesc ? this.state.exercicioDesc : null}
             </Text>
           </View>
@@ -210,20 +210,25 @@ const styles = StyleSheet.create({
     fontSize: 16,
     fontWeight: "bold",
     color: Colors.cinzaEscuro,
-    // height: 150,
     width: "85%",
-    fontSize: 14,
+    fontSize: 15,
     borderRadius: 5,
     backgroundColor: Colors.branco,
     padding: 15,
-    fontFamily: "open-sans",
-    // paddingBottom: 100,
+    fontFamily: "maven-pro",
     elevation: 10,
     shadowOffset: { width: 0, height: 10 },
     shadowColor: "rgba(0, 0, 0, 0.25)",
     shadowOpacity: 1.0,
     marginTop: 15
   },
+
+  descricao: {
+    fontWeight: "300",
+    textAlign: "justify",
+    fontFamily: "maven-pro",
+  },
+
 
   buttonContato: {
     backgroundColor: Colors.verdeNeon,

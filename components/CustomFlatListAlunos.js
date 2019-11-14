@@ -164,12 +164,12 @@ class CustomFlatListAlunos extends Component {
                     <View style={{flexDirection: 'row'}} >
                       <TouchableOpacity style={styles.botaoModal}>
                         <Ionicons name="md-lock" size={24} color={Colors.branco} />
-                        <Text style={styles.textoBotaoModal}>Alterar Dados</Text>
+                        <Text style={styles.textoBotaoModal}>Dados</Text>
                       </TouchableOpacity>
                       <View style={styles.separator}/>
                       <TouchableOpacity style={styles.botaoModal} onPress={this.exibeTreinos}>
                         <Ionicons name="md-lock" size={24} color={Colors.branco} />
-                        <Text style={styles.textoBotaoModal}>Alterar Treino</Text>
+                        <Text style={styles.textoBotaoModal}>Treinos</Text>
                       </TouchableOpacity>
                       <View style={styles.separator}/>
                       <TouchableOpacity style={styles.botaoModal}>
@@ -179,8 +179,8 @@ class CustomFlatListAlunos extends Component {
                       <View style={styles.separator}>
                       </View>            
                       <TouchableOpacity style={styles.botaoModal} onPress={() => { this.setState({ modalVisible: false }); }}>
-                        <Ionicons name="md-close" size={24} color={Colors.vermelhoVivo} />
-                        <Text style={styles.textoBotaoModal}>Cancelar</Text>
+                        <Ionicons name="md-log-out" size={24} color={Colors.branco} />
+                        <Text style={styles.textoBotaoModal}>Voltar</Text>
                       </TouchableOpacity>
                     </View>
                   </View>
@@ -254,7 +254,7 @@ const styles = StyleSheet.create({
     height: 280,
     padding: 22,
     alignItems: "center",
-    borderRadius: 4,
+    borderRadius: 10,
     borderColor: "rgba(0, 0, 0, 0.1)",
   },
 
@@ -299,7 +299,9 @@ const styles = StyleSheet.create({
   },
 
   textoBotaoModal: {
-    marginTop: 10,
+    marginTop: 20,
+    fontSize: 14,
+    fontWeight: "300",
     fontFamily: 'maven-pro',
     color: Colors.branco,
     textAlign: "center",

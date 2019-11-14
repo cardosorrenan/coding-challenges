@@ -107,7 +107,7 @@ class CustomFlatListExercicios extends Component {
             </TouchableOpacity>
           ) : (
             <TouchableOpacity
-              style={styles.itemList}
+              style={styles.itemListAluno}
               onPress={() => this.detalhesExercicio(item)}
             >
               <Text style={styles.tipoTreino}>{item.name}</Text>
@@ -127,8 +127,8 @@ class CustomFlatListExercicios extends Component {
             >
               <Ionicons
                 name="md-trash"
-                size={42}
-                color={Colors.vermelhoPanoDePrato}
+                size={32}
+                color={"#FFF"}
               />
             </TouchableOpacity>
           ) : null}
@@ -156,13 +156,8 @@ class CustomFlatListExercicios extends Component {
             isVisible={this.state.modalVisibility}
             children={
               <View style={styles.modal}>
-                <Text style={styles.modalTxt}>
-                  Tem certeza que deseja excluir o exercício:{" "}
-                  {this.state.exNome}
-                </Text>
-                <View style={styles.modalBtns}>
-                  <TouchableOpacity
-                    style={styles.iconModal}
+                <TouchableOpacity
+                    style={styles.iconExit}
                     onPress={() => {
                       this.setState({
                         modalVisibility: false
@@ -170,13 +165,19 @@ class CustomFlatListExercicios extends Component {
                     }}
                   >
                     <Ionicons
-                      name="md-close-circle"
-                      size={62}
-                      color={Colors.vermelhoPanoDePrato}
+                         name="md-close-circle"
+                         size={32}
+                         color={Colors.branco}
                     />
                   </TouchableOpacity>
+                <Text style={styles.modalTxt}>
+                  Tem certeza que deseja excluir o exercício:{" "}
+                  {this.state.exNome}
+                </Text>
+                <View style={styles.modalBtns}>
+                  
                   <TouchableOpacity
-                    style={styles.iconModal}
+                    style={styles.iconTrash}
                     onPress={() => {
                       database.ref("exercicios/" + this.state.exKey).remove();
                       console.log("removido: " + this.state.exNome);
@@ -192,8 +193,8 @@ class CustomFlatListExercicios extends Component {
                   >
                     <Ionicons
                       name="md-trash"
-                      size={62}
-                      color={Colors.vermelhoPanoDePrato}
+                      size={32}
+                      color={"#FFF"}
                     />
                   </TouchableOpacity>
                 </View>
@@ -227,10 +228,10 @@ const styles = StyleSheet.create({
   },
 
   modal: {
-    backgroundColor: Colors.verdeNeon,
+    backgroundColor: Colors.verdeEscuro,
     alignSelf: "center",
     width: window.window.width - 20,
-    height: 280,
+    height: 200,
     padding: 22,
     alignItems: "center",
     borderRadius: 10,
@@ -239,9 +240,12 @@ const styles = StyleSheet.create({
   },
 
   modalTxt: {
-    fontSize: 25,
-    textAlign: "center",
-    color: Colors.branco
+    color: "#FFF",
+    alignSelf: 'center',
+    textAlign: 'center',
+    fontSize: 18,
+    fontFamily: "noto-sans",
+    marginBottom: 25
   },
 
   containerAluno: {
@@ -285,21 +289,41 @@ const styles = StyleSheet.create({
     // borderTopLeftRadius: 10,
   },
 
+  iconExit:{
+    marginLeft: window.window.width * 0.7,
+    width: 50,
+    height: 50,
+  },
+
+  itemListAluno: {
+    width: "90%",
+    height: 50,
+    marginBottom: 25,
+    justifyContent: "center",
+    alignItems: "center",
+    backgroundColor: "#61892F",
+    borderBottomWidth: 0.2,
+    borderBottomColor: "#99B378",
+    borderRadius: 10,
+    elevation: 10,
+    shadowOffset: { width: 0, height: 10 },
+    shadowColor: "rgba(0, 0, 0, 0.25)",
+    shadowOpacity: 1.0
+    // borderBottomLeftRadius: 10,
+    // borderTopLeftRadius: 10,
+  },
+
   iconTrash: {
     height: 50,
     marginBottom: 25,
     marginLeft: 5,
     width: 40,
     alignSelf: "center",
-    backgroundColor: "#61892F",
+    backgroundColor: Colors.vermelhoPanoDePrato,
     elevation: 10,
     shadowOffset: { width: 0, height: 10 },
     shadowColor: "rgba(0, 0, 0, 0.25)",
     shadowOpacity: 1.0,
-    // borderBottomRightRadius: 10,
-    // borderTopRightRadius: 10,
-    borderBottomWidth: 0.2,
-    borderBottomColor: "#99B378",
     justifyContent: "center",
     alignItems: "center",
     borderRadius: 10

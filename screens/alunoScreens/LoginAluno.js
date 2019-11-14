@@ -44,21 +44,13 @@ class LoginScreen extends Component {
 
   render() {
     return (
-      <KeyboardAvoidingView
-        behavior="position"
-        enabled
-        keyboardVerticalOffset={50}
-        style={{flex: 1}}
-      >
-        <ImageBackground
-          onPress={Keyboard.dismiss}
-          source={require("../../assets/images/bgFit.png")}
-          style={styles.container}
-        >
+      <KeyboardAvoidingView style={styles.container} behavior="padding">
+        <Image source={require('../../assets/images/bgFit.png')} style={styles.backgroundImage} />
+        <TouchableWithoutFeedback onPress={Keyboard.dismiss}>
           <View style={styles.loginFormView}>
             <Image source={logo} style={styles.logo} />
             <TextInput
-              placeholder="seu@email.com"
+              placeholder="Usuário"
               placeholderColor={Colors.cinzaClaro}
               style={styles.loginFormTextInput}
               onChangeText={nomeAluno => this.setState({ nomeAluno })}
@@ -70,15 +62,14 @@ class LoginScreen extends Component {
               style={styles.loginFormTextInput}
               secureTextEntry={true}
             />
+            <Button
+              buttonStyle={styles.loginButton}
+              onPress={this.goToOptions}
+              title="Login"
+            />
           </View>
-
-          <Button
-            buttonStyle={styles.loginButton}
-            onPress={this.goToOptions}
-            title="Login"
-          />
-        </ImageBackground>
-      </KeyboardAvoidingView>
+        </TouchableWithoutFeedback>
+      </KeyboardAvoidingView> 
     );
   }
 }
@@ -88,21 +79,35 @@ const styles = StyleSheet.create({
     flex: 1,
     justifyContent: "center",
     alignItems: "center",
-    width: "100%"
+    backgroundColor: Colors.cinzaEscuro,
+    width: '100%',
   },
 
-  logo: {
+  backgroundImage: {
+    resizeMode: 'contain',
+    position: 'absolute',
+    height: "100%",
+  },
+
+  logo: { 
     width: 200,
     height: 200,
     borderRadius: 100,
     marginTop: 20,
-    marginBottom: 30
+    marginBottom: 30,
   },
 
   loginFormView: {
     flex: 1,
-    alignItems: "center",
-    marginTop: 55
+    alignItems: 'center',
+  },
+
+  hello: {
+    fontFamily: 'noto-sans',
+    fontSize: 14,
+    lineHeight: 20,
+    textAlign: 'center',
+    color: 'white'
   },
 
   loginFormTextInput: {
@@ -112,12 +117,12 @@ const styles = StyleSheet.create({
     borderRadius: 5,
     backgroundColor: Colors.branco,
     paddingLeft: 15,
-    fontFamily: "open-sans",
+    fontFamily: 'open-sans',
     marginTop: 20,
     elevation: 10,
-    shadowOffset: { width: 0, height: 10 },
-    shadowColor: "rgba(0, 0, 0, 0.25)",
-    shadowOpacity: 1.0
+    shadowOffset: {  width: 0,  height: 10,  },
+    shadowColor: 'rgba(0, 0, 0, 0.25)',
+    shadowOpacity: 1.0,
   },
 
   loginButton: {
@@ -128,12 +133,11 @@ const styles = StyleSheet.create({
     width: 135,
     height: 40,
     elevation: 10,
-    shadowOffset: { width: 0, height: 10 },
-    shadowColor: "rgba(0, 0, 0, 0.25)",
+    shadowOffset: {  width: 0,  height: 10,  },
+    shadowColor: 'rgba(0, 0, 0, 0.25)',
     shadowOpacity: 1.0,
-    marginTop: 30,
-    marginBottom: 30
-  }
+    marginTop: 50,
+  },
 });
 
 export default withNavigation(LoginScreen);
