@@ -32,9 +32,10 @@ import Chat from '../screens/chatScreens/Chat';
 import ChatLogin from '../screens/chatScreens/ChatLogin';
 import ChatPrivado from '../screens/chatScreens/ChatPrivado';
 
-
-// screens/outOfApp/
-
+// screens/avaliacaoScreens/
+import AreaAvaliacao from "../screens/avaliacaoScreens/AreaAvaliacao"
+import CadastroAvaliacao from "../screens/avaliacaoScreens/CadastroAvaliacao"
+import ViewAvaliacao from "../screens/avaliacaoScreens/ViewAvaliacao"
 
 const NavigatorPrincipal = createStackNavigator(
   {
@@ -58,15 +59,14 @@ const NavigatorPrincipal = createStackNavigator(
     ChatLogin: ChatLogin,
     ChatPrivado: ChatPrivado,
     DetalhesExercicio: DetalhesExercicio,
-  
-    // MostrarExercicios: MostrarExercicios,
     CadastrarExercicios: CadastrarExercicios,
-    // CadastroDeTreino: CadastroDeTreino,
-  
-    
+    AreaAvaliacao: AreaAvaliacao,
+    CadastroAvaliacao: CadastroAvaliacao,
+    ViewAvaliacao: ViewAvaliacao,
+
   },
   {
-    initialRouteName: "BoasVindas"
+    initialRouteName: "CrudAlunos"
   },
 );
 

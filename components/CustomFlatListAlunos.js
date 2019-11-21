@@ -109,6 +109,11 @@ class CustomFlatListAlunos extends Component {
     this.props.navigation.navigate('CrudTreino', { alunoKey: this.state.aluno.key, alunoNome: this.state.aluno.nome } )
   }
 
+  exibeAvaliacao=()=>{
+    this.setState({ modalVisible: false })
+    this.props.navigation.navigate('AreaAvaliacao', { alunoKey: this.state.aluno.key, ehPersonal: true } )
+  }
+
   render() {
     const items = this.state.data.map(item => {
       return (
@@ -151,10 +156,12 @@ class CustomFlatListAlunos extends Component {
               <View>
                 <View style={styles.modal}>
                   <View style={{ width: "100%", flexDirection: "row", alignItems: "center"}}>
-                    <Image
-                      style={styles.userAvatarModal}
-                      source={{ uri: this.state.aluno.avatar_url }}
-                    />
+                    <TouchableOpacity onPress={this.exibeAvaliacao}>
+                      <Image
+                        style={styles.userAvatarModal}
+                        source={{ uri: this.state.aluno.avatar_url }}
+                      />
+                    </TouchableOpacity>
                     <View style={styles.dadosContainer}>
                       <Text style={styles.userNomeModal}>{this.state.aluno.nome}</Text>
                       <Text style={styles.userPlanoModal}>{this.state.aluno.plano}</Text>
@@ -163,12 +170,12 @@ class CustomFlatListAlunos extends Component {
                   <View style={styles.botoesModalContainer}>     
                     <View style={{flexDirection: 'row'}} >
                       <TouchableOpacity style={styles.botaoModal}>
-                        <Ionicons name="md-lock" size={24} color={Colors.branco} />
+                        <Ionicons name="md-information-circle-outline" size={24} color={Colors.branco} />
                         <Text style={styles.textoBotaoModal}>Dados</Text>
                       </TouchableOpacity>
                       <View style={styles.separator}/>
                       <TouchableOpacity style={styles.botaoModal} onPress={this.exibeTreinos}>
-                        <Ionicons name="md-lock" size={24} color={Colors.branco} />
+                        <Ionicons name="md-fitness" size={24} color={Colors.branco} />
                         <Text style={styles.textoBotaoModal}>Treinos</Text>
                       </TouchableOpacity>
                       <View style={styles.separator}/>
