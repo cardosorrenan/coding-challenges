@@ -36,6 +36,7 @@ import ChatPrivado from '../screens/chatScreens/ChatPrivado';
 import AreaAvaliacao from "../screens/avaliacaoScreens/AreaAvaliacao"
 import CadastroAvaliacao from "../screens/avaliacaoScreens/CadastroAvaliacao"
 import ViewAvaliacao from "../screens/avaliacaoScreens/ViewAvaliacao"
+import AlteraAvaliacaoEspecifico from "../screens/avaliacaoScreens/AlteraAvaliacaoEspecifico.js"
 
 const NavigatorPrincipal = createStackNavigator(
   {
@@ -63,10 +64,10 @@ const NavigatorPrincipal = createStackNavigator(
     AreaAvaliacao: AreaAvaliacao,
     CadastroAvaliacao: CadastroAvaliacao,
     ViewAvaliacao: ViewAvaliacao,
-
+    AlteraAvaliacaoEspecifico: AlteraAvaliacaoEspecifico,
   },
   {
-    initialRouteName: "CrudAlunos"
+    initialRouteName: "AlunoOptions"
   },
 );
 

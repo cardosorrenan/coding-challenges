@@ -94,13 +94,7 @@ class CustomFlatListAlunos extends Component {
     this.state = {
       data: mockAlunos,
       modalVisible: false,
-      aluno: {
-        nome: "Zé Neguin",
-        key: "e",
-        plano: "semestral",
-        avatar_url:
-          "https://s3.amazonaws.com/uifaces/faces/twitter/adhamdannaway/128.jpg"
-      }
+      aluno: "",
     };
   }
 
@@ -111,7 +105,10 @@ class CustomFlatListAlunos extends Component {
 
   exibeAvaliacao=()=>{
     this.setState({ modalVisible: false })
-    this.props.navigation.navigate('AreaAvaliacao', { alunoKey: this.state.aluno.key, ehPersonal: true } )
+    this.props.navigation.navigate('ViewAvaliacao', { 
+      aluno: this.state.aluno,
+      ehPersonal: true,
+    })
   }
 
   render() {
@@ -155,13 +152,17 @@ class CustomFlatListAlunos extends Component {
             children={
               <View>
                 <View style={styles.modal}>
+                  <TouchableOpacity style={styles.botaoSup} onPress={() => { this.setState({ modalVisible: false }); }}>
+                    <Ionicons name="md-log-out" size={24} color={Colors.branco} />
+                    <Text style={styles.textoBotaoSup}>Voltar</Text>
+                  </TouchableOpacity>
                   <View style={{ width: "100%", flexDirection: "row", alignItems: "center"}}>
-                    <TouchableOpacity onPress={this.exibeAvaliacao}>
-                      <Image
-                        style={styles.userAvatarModal}
-                        source={{ uri: this.state.aluno.avatar_url }}
-                      />
-                    </TouchableOpacity>
+                  
+                    <Image
+                      style={styles.userAvatarModal}
+                      source={{ uri: this.state.aluno.avatar_url }}
+                    />
+                
                     <View style={styles.dadosContainer}>
                       <Text style={styles.userNomeModal}>{this.state.aluno.nome}</Text>
                       <Text style={styles.userPlanoModal}>{this.state.aluno.plano}</Text>
@@ -169,9 +170,9 @@ class CustomFlatListAlunos extends Component {
                   </View>
                   <View style={styles.botoesModalContainer}>     
                     <View style={{flexDirection: 'row'}} >
-                      <TouchableOpacity style={styles.botaoModal}>
-                        <Ionicons name="md-information-circle-outline" size={24} color={Colors.branco} />
-                        <Text style={styles.textoBotaoModal}>Dados</Text>
+                      <TouchableOpacity style={styles.botaoModal} onPress={this.exibeAvaliacao}>
+                        <Ionicons name="md-analytics" size={24} color={Colors.branco} />
+                        <Text style={styles.textoBotaoModal}>Avaliação</Text>
                       </TouchableOpacity>
                       <View style={styles.separator}/>
                       <TouchableOpacity style={styles.botaoModal} onPress={this.exibeTreinos}>
@@ -180,14 +181,14 @@ class CustomFlatListAlunos extends Component {
                       </TouchableOpacity>
                       <View style={styles.separator}/>
                       <TouchableOpacity style={styles.botaoModal}>
-                        <Ionicons name="md-trash" size={24} color={Colors.vermelhoVivo} />
-                        <Text style={styles.textoBotaoModal}>Excluir</Text>
+                        <Ionicons name="md-information-circle-outline" size={24} color={Colors.branco} />
+                        <Text style={styles.textoBotaoModal}>Dados</Text>
                       </TouchableOpacity>
                       <View style={styles.separator}>
                       </View>            
-                      <TouchableOpacity style={styles.botaoModal} onPress={() => { this.setState({ modalVisible: false }); }}>
-                        <Ionicons name="md-log-out" size={24} color={Colors.branco} />
-                        <Text style={styles.textoBotaoModal}>Voltar</Text>
+                      <TouchableOpacity style={styles.botaoModal}>
+                        <Ionicons name="md-trash" size={24} color={Colors.vermelhoVivo} />
+                        <Text style={styles.textoBotaoModal}>Excluir</Text>
                       </TouchableOpacity>
                     </View>
                   </View>
@@ -255,10 +256,10 @@ const styles = StyleSheet.create({
   },
 
   modal: {
-    backgroundColor: Colors.verdeNeon,
+    backgroundColor: Colors.verdeEscuro,
     alignSelf: "center",
     width: window.window.width - 20,
-    height: 280,
+    height: 340,
     padding: 22,
     alignItems: "center",
     borderRadius: 10,
@@ -321,7 +322,29 @@ const styles = StyleSheet.create({
     position: 'absolute',
     bottom:5,
     width: "100%"
-  }
+  },
+
+  botaoSup: {
+    marginLeft: 2,
+    marginRight: 2,
+    padding: 5,
+    marginLeft: "75%",
+    marginBottom: 20,
+    alignItems: "center",
+    justifyContent: "center",
+    flexDirection: "row",
+
+  },
+
+  textoBotaoSup: {
+    marginLeft: 10,
+    fontSize: 14,
+    fontWeight: "300",
+    fontFamily: 'maven-pro',
+    color: Colors.branco,
+    textAlign: "center",
+  },
+
 });
 
 export default withNavigation(CustomFlatListAlunos);

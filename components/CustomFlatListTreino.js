@@ -202,7 +202,8 @@ const styles = StyleSheet.create({
   container: {
     justifyContent: "center",
     width: Dimensions.get("window").width,
-    alignItems: "center"
+    alignItems: "center",
+    
   },
 
   modalBtns: {

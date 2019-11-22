@@ -55,12 +55,20 @@ class AlunoOptions extends Component {
     this.props.navigation.navigate("ExerciciosAluno", { nomeAluno: this.state.nomeAluno, keyAluno: this.state.keyAluno })
   }
 
+  goToAvaliacao = () => {
+    this.props.navigation.navigate("ViewAvaliacao", {
+      nomeAluno: this.state.nomeAluno, 
+      keyAluno: this.state.keyAluno,
+      ehPersonal: false,
+    })
+  }
+
   render() {
     return (
       <View style={styles.container}>
         <Image source={require('../../assets/images/bgFit.png')} style={styles.backgroundImage} />
         <View style={styles.botaoRow}>
-          <TouchableOpacity style={styles.Botao}>
+          <TouchableOpacity style={styles.Botao} onPress={this.goToAvaliacao}>
             <Ionicons style={styles.icon} name="md-analytics" size={56} />
             <View style={styles.botaoBottom}>
               <Text style={styles.textoBotao}>Avaliação Física</Text>

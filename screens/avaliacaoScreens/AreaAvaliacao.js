@@ -37,12 +37,13 @@ class AreaAvaliacao extends Component {
         avatar_url: "https://s3.amazonaws.com/uifaces/faces/twitter/adhamdannaway/128.jpg",
       }
     }
-
-
   }
 
   goToView = () => {
-    this.props.navigation.navigate("ViewAvaliacao", { name: this.state.name })
+    this.props.navigation.navigate("ViewAvaliacao", { 
+      name: this.state.name,  
+      ehPersonal: true,
+    })
   }
 
   goToCadastro = () => {
@@ -72,13 +73,15 @@ class AreaAvaliacao extends Component {
               <Text style={styles.textoBotao}>Visualizar Avaliações</Text>
             </View>
           </TouchableOpacity>
-      
+
           <TouchableOpacity style={styles.Botao} onPress={this.goToCadastro}>
             <Ionicons style={styles.icon} name="md-add-circle-outline" size={56} />
             <View style={styles.botaoBottom}>
               <Text style={styles.textoBotao}>Cadastrar Avaliação</Text>
             </View>
           </TouchableOpacity>
+     
+         
       
         </View>
       </View>

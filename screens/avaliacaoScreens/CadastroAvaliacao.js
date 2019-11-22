@@ -34,12 +34,7 @@ class CadastroAvaliacao extends Component {
   constructor(props){
     super(props);
     this.state = {
-      aluno: {
-        nome: "Italo Alves",
-        key: "a",
-        plano: "semestral",
-        avatar_url: "https://s3.amazonaws.com/uifaces/faces/twitter/adhamdannaway/128.jpg",
-      }
+      aluno: this.props.navigation.state.params.aluno,
     }
   }
 
@@ -62,7 +57,7 @@ class CadastroAvaliacao extends Component {
               <Text style={styles.userPlano}>{this.state.aluno.plano}</Text>
             </View>
           </View>
-          <FormComponent/>
+          <FormComponent />
         </View>
       </KeyboardAwareScrollView>
     );

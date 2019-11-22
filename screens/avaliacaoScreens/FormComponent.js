@@ -10,41 +10,42 @@ import {
 import * as Colors from "../../assets/colors/colors";
 import window from "../../constants/Layout";
 import moment from "moment"
+import { withNavigation } from 'react-navigation';
 
 const Form = t.form.Form;
 
 const User = t.struct({ // Aqui eu seto meus campos e o tipo de entrada
   dataCadastro: t.Date,
-  ombro: t.maybe(t.Integer),
-  torax: t.maybe(t.Integer),
-  cintura: t.maybe(t.Integer),
-  abdômen: t.maybe(t.Integer),
-  quadril: t.maybe(t.Integer), 
-  bracoDir: t.maybe(t.Integer), 
-  bracoEsq: t.maybe(t.Integer), 
-  antebracoDir: t.maybe(t.Integer), 
-  antebracoEsq: t.maybe(t.Integer), 
-  coxaDireita: t.maybe(t.Integer), 
-  coxaEsq: t.maybe(t.Integer), 
-  pernaDir: t.maybe(t.Integer), 
-  pernaEsq: t.maybe(t.Integer), 
-  peso: t.maybe(t.Integer), 
-  subescap: t.maybe(t.Integer), 
-  abdominal: t.maybe(t.Integer), 
-  tricipital: t.maybe(t.Integer), 
-  coxa: t.maybe(t.Integer), 
-  peitoral: t.maybe(t.Integer), 
-  supraIlíaca: t.maybe(t.Integer), 
-  axilarMedia: t.maybe(t.Integer), 
-  percentGordura: t.maybe(t.Integer), 
-  icq: t.maybe(t.Integer), 
-  deadLift: t.maybe(t.Integer), 
-  agachamentoLivre: t.maybe(t.Integer), 
-  supinoReto: t.maybe(t.Integer), 
-  puxador: t.maybe(t.Integer), 
-  abdominal: t.maybe(t.Integer), 
-  apoioFrente: t.maybe(t.Integer), 
-  metros2400: t.maybe(t.Integer), 
+  ombro: t.maybe(t.Number),
+  torax: t.maybe(t.Number),
+  cintura: t.maybe(t.Number),
+  abdômen: t.maybe(t.Number),
+  quadril: t.maybe(t.Number), 
+  bracoDir: t.maybe(t.Number), 
+  bracoEsq: t.maybe(t.Number), 
+  antebracoDir: t.maybe(t.Number), 
+  antebracoEsq: t.maybe(t.Number), 
+  coxaDireita: t.maybe(t.Number), 
+  coxaEsq: t.maybe(t.Number), 
+  pernaDir: t.maybe(t.Number), 
+  pernaEsq: t.maybe(t.Number), 
+  peso: t.maybe(t.Number), 
+  subescap: t.maybe(t.Number), 
+  abdominal: t.maybe(t.Number), 
+  tricipital: t.maybe(t.Number), 
+  coxa: t.maybe(t.Number), 
+  peitoral: t.maybe(t.Number), 
+  supraIlíaca: t.maybe(t.Number), 
+  axilarMedia: t.maybe(t.Number), 
+  percentGordura: t.maybe(t.Number), 
+  icq: t.maybe(t.Number), 
+  deadLift: t.maybe(t.Number), 
+  agachamentoLivre: t.maybe(t.Number), 
+  supinoReto: t.maybe(t.Number), 
+  puxador: t.maybe(t.Number), 
+  abdominal: t.maybe(t.Number), 
+  apoioFrente: t.maybe(t.Number), 
+  metros2400: t.maybe(t.Number), 
 });  
 
 const formStyles = { // Estilo somente do formulário
@@ -120,8 +121,19 @@ const formStyles = { // Estilo somente do formulário
   },
 }
 
+
 const options = {
   fields: {
+    dataCadastro: {
+      mode: 'date',
+      label: 'Data (Clique para alterar)',
+      error: '',
+      config: {
+        format: (date) => { // Exibo na tela nesse formato
+          return moment(date).format('DD / MM / YYYY');
+        },
+      }
+    },
     ombro: {
       label: "Ombro"
     },
@@ -211,43 +223,83 @@ const options = {
     }, 
     metros2400:  {
       label: "2.400 metros"
-    }, 
-    dataCadastro: {
-      mode: 'date',
-      label: 'Data (Clique para alterar)',
-      error: '',
-      config: {
-        format: (date) => { // Exibo na tela nesse formato
-          return moment(date).format('DD / MM / YYYY');
-        },
-      }
-    },
+    }
   },
+
   stylesheet: formStyles, // Configuro onde que está a folha de estilos do formulário
 };
 
-export default class FormComponent extends Component {
+
+class FormComponent extends Component {
 
   handleSubmit = () => { // Quando pressionado o botao submit, é enviado ao terminal os dados do forms
-    const value = this._form.getValue(); // mano, precisa ser enviado naquele padrao DD-MM-YYYY mas ta foda
-    console.log('value: ', value);
+    console.log('value: ', this._form.getValue());
   }
 
-  render() {
+  render() {  
     return (
-     
         <View style={styles.containerForm}>
-          <Form 
-            type={User}
-            ref={c => this._form = c}
-            options={options}
-          />
-          <TouchableOpacity
-            style={styles.botao}
-            onPress={this.handleSubmit}
-          >
-            <Text style={styles.textoBotao}>Cadastrar</Text>
-          </TouchableOpacity>
+          {this.props.alteraAvaliacao ? 
+
+            
+            <Form 
+              type={User}
+              ref={c => this._form = c}
+              options={options}
+              value={
+                values = {
+                  dataCadastro: this.props.alteraAvaliacao.dataCadastro,
+                  ombro: this.props.alteraAvaliacao.ombro,
+                  torax: this.props.alteraAvaliacao.torax,
+                  cintura: this.props.alteraAvaliacao.cintura,
+                  abdômen: this.props.alteraAvaliacao.abdômen,
+                  quadril: this.props.alteraAvaliacao.quadril,
+                  bracoDir: this.props.alteraAvaliacao.bracoDir,
+                  bracoEsq: this.props.alteraAvaliacao.bracoEsq,
+                  antebracoDir: this.props.alteraAvaliacao.antebracoDir,
+                  antebracoEsq: this.props.alteraAvaliacao.antebracoEsq,
+                  coxaDireita: this.props.alteraAvaliacao.coxaDireita,
+                  coxaEsq: this.props.alteraAvaliacao.coxaEsq,
+                  pernaDir: this.props.alteraAvaliacao.pernaDir,
+                  pernaEsq: this.props.alteraAvaliacao.pernaEsq,
+                  peso: this.props.alteraAvaliacao.peso,
+                  subescap: this.props.alteraAvaliacao.subescap,
+                  abdominal: this.props.alteraAvaliacao.abdominal,
+                  tricipital: this.props.alteraAvaliacao.tricipital,
+                  coxa: this.props.alteraAvaliacao.coxa,
+                  peitoral: this.props.alteraAvaliacao.peitoral,
+                  supraIlíaca: this.props.alteraAvaliacao.supraIlíaca,
+                  axilarMedia: this.props.alteraAvaliacao.axilarMedia,
+                  percentGordura: this.props.alteraAvaliacao.percentGordura,
+                  icq: this.props.alteraAvaliacao.icq,
+                  deadLift: this.props.alteraAvaliacao.deadLift,
+                  agachamentoLivre: this.props.alteraAvaliacao.agachamentoLivre,
+                  supinoReto: this.props.alteraAvaliacao.supinoReto,
+                  puxador: this.props.alteraAvaliacao.puxador,
+                  abdominal: this.props.alteraAvaliacao.abdominal,
+                  apoioFrente: this.props.alteraAvaliacao.apoioFrente,
+                  metros2400: this.props.alteraAvaliacao.metros2400,
+                }
+              }
+            />
+          : <Form 
+              type={User}
+              ref={c => this._form = c}
+              options={options}
+            />
+          }
+         
+            <TouchableOpacity
+              style={styles.botao}
+              onPress={this.handleSubmit}
+            >
+              {this.props.alteraAvaliacao ?   
+                 <Text style={styles.textoBotao}>Alterar</Text>
+              :  <Text style={styles.textoBotao}>Cadastrar</Text> 
+              }
+            </TouchableOpacity>
+          
+         
         </View>
     
     );
@@ -288,3 +340,4 @@ const styles = StyleSheet.create({
   },
 });
 
+export default withNavigation(FormComponent);

@@ -4,17 +4,17 @@ import {
   View, 
   Text, 
   StyleSheet, 
-  TouchableOpacity 
 } from "react-native";
 import window from "../../constants/Layout";
-import { Ionicons } from "@expo/vector-icons";
 import * as Colors from "../../assets/colors/colors";
 import { withNavigation } from 'react-navigation';
+import CustomFlatListAvaliação from '../../components/CustomFlatListAvaliacao'
+import { KeyboardAwareScrollView } from 'react-native-keyboard-aware-scroll-view'
 
 class ViewAvaliacao extends Component {
  
   static navigationOptions = {
-    title: "Visualizar Avaliação",
+    title: "Visualizar Avaliações",
     headerStyle: {
       backgroundColor: Colors.verdeNeon,
     },
@@ -30,55 +30,30 @@ class ViewAvaliacao extends Component {
   constructor(props){
     super(props);
     this.state = {
-      aluno: {
-        nome: "Italo Alves",
-        key: "a",
-        plano: "semestral",
-        avatar_url: "https://s3.amazonaws.com/uifaces/faces/twitter/adhamdannaway/128.jpg",
-      }
+      ehPersonal: this.props.navigation.state.params.ehPersonal,
+      aluno: this.props.navigation.state.params.aluno,
     }
-
-
-  }
-
-  goToChatGeral = () => {
-    this.props.navigation.navigate("Chat", { name: this.state.name })
-  }
-
-  goToChatPrivado = () => {
-    this.props.navigation.navigate("ChatPrivado", { name: this.state.name })
   }
 
   render() {
     return (
-      <View style={styles.container}>
-        <Image source={require('../../assets/images/bgFit.png')} style={styles.backgroundImage} />
+      <KeyboardAwareScrollView enableOnAndroid={true} scrollEnabled={true}>
+        <View style={styles.container}>
 
-        <View style={styles.presentation}>
-          <Image style={styles.userAvatar} source={{ uri: this.state.aluno.avatar_url }} />
-          <View style={styles.dadosContainer}>
-            <Text style={styles.userNome}>{this.state.aluno.nome}</Text>
-            <Text style={styles.userPlano}>{this.state.aluno.plano}</Text>
-          </View>
-        </View>
-        
-        <View style={styles.botaoColumn}>
-          <TouchableOpacity style={styles.Botao} onPress={this.goToChatGeral}>
-            <Ionicons style={styles.icon} name="md-analytics" size={56} />
-            <View style={styles.botaoBottom}>
-              <Text style={styles.textoBotao}>Visualizar Avaliações</Text>
+          {this.state.ehPersonal ? 
+            <View style={styles.presentation}>
+              <Image style={styles.userAvatar} source={{ uri: this.state.aluno.avatar_url }} />
+              <View style={styles.dadosContainer}>
+                <Text style={styles.userNome}>{this.state.aluno.nome}</Text>
+                <Text style={styles.userPlano}>{this.state.aluno.plano}</Text>
+              </View>
             </View>
-          </TouchableOpacity>
-      
-          <TouchableOpacity style={styles.Botao} onPress={this.g}>
-            <Ionicons style={styles.icon} name="md-add-circle-outline" size={56} />
-            <View style={styles.botaoBottom}>
-              <Text style={styles.textoBotao}>Cadastrar Avaliação</Text>
-            </View>
-          </TouchableOpacity>
-      
+          : null }
+          
+          <CustomFlatListAvaliação aluno={this.state.aluno} ehPersonal={this.state.ehPersonal}/>
+
         </View>
-      </View>
+      </KeyboardAwareScrollView>
     );
   }
 }
@@ -86,60 +61,8 @@ class ViewAvaliacao extends Component {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-
     alignItems: "center",
-    backgroundColor: Colors.verdeNeon,
-  },
-
-  backgroundImage: {
-    flex: 1,
-    resizeMode: 'contain',
-    position: 'absolute',
-  },
-
-  botaoColumn: {
-    flexDirection: "column",
-    justifyContent: "flex-start",
-    marginTop: 30,
-  },
-
-  Botao: {
-    width: window.window.width * 0.5,
-    height: 140,
-    backgroundColor: Colors.verdeNeon,
-    borderRadius: 10,
-    justifyContent: "flex-end",
-    alignItems: "center",
-    marginBottom: 20,
-    elevation: 10,
-    shadowOffset: {  width: 0,  height: 10,  },
-    shadowColor: 'rgba(0, 0, 0, 0.25)',
-    shadowOpacity: 1.0,
-  },
-
-  icon: {
-    marginBottom: 25,
-    color: Colors.preto,
-  },
-
-  botaoBottom: {
-    textAlign: 'center',
-    alignItems: 'center',
-    justifyContent: "center",
-    backgroundColor: Colors.preto,
-    width: window.window.width * 0.5,
-    height: 30,
-    paddingBottom: 5,
-    borderBottomLeftRadius: 10,
-    borderBottomRightRadius: 10
-  },
-
-  textoBotao: {
-    fontFamily: 'noto-sans',
-    fontSize: 14,
-    lineHeight: 20,
-    textAlign: 'center',
-    color: Colors.branco
+    backgroundColor: Colors.branco,
   },
 
   presentation: {
@@ -147,6 +70,7 @@ const styles = StyleSheet.create({
     marginVertical: 25,
     flexDirection: "row",
     padding: 25,
+    marginBottom: 25,
     borderRadius: 10,
     backgroundColor: Colors.verdeEscuro,
     elevation: 10,
