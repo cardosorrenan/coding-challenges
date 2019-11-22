@@ -12,6 +12,8 @@ import { Ionicons } from "@expo/vector-icons";
 import { withNavigation } from 'react-navigation';
 import { Dimensions } from "react-native";
 import * as Colors from "../assets/colors/colors";
+import Modal from "react-native-modal";
+import { colors } from "react-native-elements";
 
 const mockTreinos = [
   {
@@ -32,12 +34,16 @@ class CustomFlatListTreinos extends Component {
   constructor(props) {
     super(props);
     this.state = {
-      data: mockTreinos,
-      modalVisible: false,
       treino: {
         nomeTreino: "A",
         key: "a",
       },
+      data: mockTreinos,
+      modalVisibility: false,
+      exNome: "",
+      exKey: "",
+      //estado que recebe a prop dizendo se quem ta vendo essa tela é u
+      aluno: false
     };
   }
 
@@ -45,37 +51,136 @@ class CustomFlatListTreinos extends Component {
     this.props.navigation.navigate('AddTreino')
   }
 
-  goTo(item){ // Aqui, reutilizo o props que define se é aluno ou personal para redirecionar a telas diferentes
-    if (this.props.addIcon) {
-      this.props.navigation.navigate('AlteraTreinoEspecifico', { treinoKey: item.key, treinoNome: item.nomeTreino })
-    } else {
-      this.props.navigation.navigate('VisualizaTreinoEspecifico', { treinoKey: item.key, treinoNome: item.nomeTreino })
-    }
-  }
+  alteraTreinoEspecifico = item => {
+    this.props.navigation.navigate('AlteraTreinoEspecifico', { 
+      treinoKey: item.key, 
+      treinoNome: item.nomeTreino 
+    })
+  };
 
+  detalhesTreino = item => {
+    this.props.navigation.navigate('VisualizaTreinoEspecifico', { 
+      treinoKey: item.key, 
+      treinoNome: item.nomeTreino 
+    })
+  };
 
   render() {
     const items = this.state.data.map(item => {
+      console.log(item);
+      console.log("key: " + item.key);
       return (
-        <View style = {styles.flatList}>
-          <TouchableOpacity key={item.key} style={styles.itemList} onPress={() => this.goTo(item)}>        
-            <Text style={styles.tipoTreino}>{item.nomeTreino}</Text>
-          </TouchableOpacity>
+        <View style={styles.flatList} key={item.key}>
+          {/* se for um personal, carrega a tela de editar exercicio
+          se for um aluno, carrega a tela de detalhes de exercicio */}
+          {this.props.addIcon ? (
+            <TouchableOpacity
+              style={styles.itemList}
+              onPress={() => this.alteraTreinoEspecifico(item)}
+            >
+              <Text style={styles.tipoTreino}>{item.nomeTreino}</Text>
+            </TouchableOpacity>
+          ) : (
+            <TouchableOpacity
+              style={styles.itemListAluno}
+              onPress={() => this.detalhesTreino(item)}
+            >
+              <Text style={styles.tipoTreino}>{item.nomeTreino}</Text>
+            </TouchableOpacity>
+          )}
+
+          {this.props.addIcon ? (
+            <TouchableOpacity
+              style={styles.iconTrash}
+              onPress={() => {
+                this.setState({
+                  exKey: item.key,
+                  exNome: item.name,
+                  modalVisibility: true
+                });
+              }}
+            >
+              <Ionicons
+                name="md-trash"
+                size={32}
+                color={"#FFF"}
+              />
+            </TouchableOpacity>
+          ) : null}
+
         </View>
-      ); 
+      );
     });
 
     if (this.props.addIcon) {
       return (
-        <SafeAreaView  style={styles.container}> 
-          <View>
-            <ScrollView>
-              <TouchableOpacity style={styles.addTreinoButton} onPress={this.addTreino}>
-                <Ionicons name="md-add-circle-outline" size={45} color={Colors.verdeEscuro} />
-              </TouchableOpacity>
-              {items}
-            </ScrollView>   
-          </View>
+        <SafeAreaView style={styles.container}>
+          <ScrollView>
+            <TouchableOpacity
+              style={styles.addTreinoButton}
+              onPress={this.addTreino}
+            >
+              <Ionicons
+                name="md-add-circle-outline"
+                size={45}
+                color="#61892F"
+              />
+            </TouchableOpacity>
+            {items}
+          </ScrollView>
+          
+          <Modal
+         
+            isVisible={this.state.modalVisibility}
+            children={
+              <View style={styles.modal}>
+                <TouchableOpacity
+                    style={styles.iconExit}
+                    onPress={() => {
+                      this.setState({
+                        modalVisibility: false
+                      });
+                    }}
+                  >
+                    <Ionicons
+                      name="md-close-circle"
+                      size={32}
+                      color={Colors.branco}
+                    />
+                  </TouchableOpacity>
+                <Text style={styles.modalTxt}>
+                  Tem certeza que deseja excluir o treino: {" "}
+                  {this.state.exNome}
+                </Text>
+                <View style={styles.modalBtns}>
+                  
+                  <TouchableOpacity
+                    style={styles.iconTrash}
+                    onPress={() => {
+                      database.ref("exercicios/" + this.state.exKey).remove();
+                      console.log("removido: " + this.state.exNome);
+                      this.setState({
+                        modalVisibility: false
+                      });
+                      // this.setState({
+                      //   exKey: item.key,
+                      //   exNome: item.name,
+                      //   modalVisibility: true
+                      // });
+                    }}
+                  >
+                    <Ionicons
+                      name="md-trash"
+                      size={32}
+                      color={"#FFF"}
+                    />
+                  </TouchableOpacity>
+                </View>
+              </View>
+            }
+          />
+
+
         </SafeAreaView>
       )
     } else { // Aqui é o caso quando o aluno for consumir esse componente, não terá o botão de adicionar
@@ -95,48 +200,126 @@ class CustomFlatListTreinos extends Component {
 
 const styles = StyleSheet.create({
   container: {
-    justifyContent: 'center',
-    width: Dimensions.get('window').width,
-    alignItems: 'center',
+    justifyContent: "center",
+    width: Dimensions.get("window").width,
+    alignItems: "center",
+    
+  },
+
+  modalBtns: {
+    flexDirection: "row",
+    justifyContent: "space-around",
+    width: "100%"
+  },
+
+  modal: {
+    backgroundColor: Colors.verdeEscuro,
+    alignSelf: "center",
+    width: window.window.width - 20,
+    height: 200,
+    padding: 22,
+    alignItems: "center",
+    borderRadius: 10,
+    borderColor: "rgba(0, 0, 0, 0.1)",
+    justifyContent: "space-around"
+  },
+
+  modalTxt: {
+    color: "#FFF",
+    alignSelf: 'center',
+    textAlign: 'center',
+    fontSize: 18,
+    fontFamily: "noto-sans",
+    marginBottom: 25
   },
 
   containerAluno: {
-    justifyContent: 'center',
-    width: Dimensions.get('window').width,
-    alignItems: 'center',
-    marginTop: 50,
+    justifyContent: "center",
+    width: Dimensions.get("window").width,
+    alignItems: "center",
+    marginTop: 50
   },
 
   flatList: {
-    marginTop: 0, paddingTop: 0, alignItems: 'center',  width: Dimensions.get('window').width,
+    marginTop: 0,
+    paddingTop: 0,
+    alignItems: "center",
+    width: Dimensions.get("window").width,
+    flexDirection: "row",
+    justifyContent: "center"
   },
 
   addTreinoButton: {
-    marginTop: 25,
+    marginTop: 10,
     marginBottom: 25,
-    justifyContent: 'center',
-    alignItems: 'center',
+    justifyContent: "center",
+    alignItems: "center"
   },
 
   itemList: {
     width: "80%",
     height: 50,
     marginBottom: 25,
-    justifyContent: 'center',
+    justifyContent: "center",
     alignItems: "center",
     backgroundColor: "#61892F",
     borderBottomWidth: 0.2,
-    borderBottomColor: '#99B378',
+    borderBottomColor: "#99B378",
     borderRadius: 10,
     elevation: 10,
-    shadowOffset: {  width: 0,  height: 10,  },
-    shadowColor: 'rgba(0, 0, 0, 0.25)',
+    shadowOffset: { width: 0, height: 10 },
+    shadowColor: "rgba(0, 0, 0, 0.25)",
+    shadowOpacity: 1.0
+    // borderBottomLeftRadius: 10,
+    // borderTopLeftRadius: 10,
+  },
+
+  itemListAluno: {
+    width: "90%",
+    height: 50,
+    marginBottom: 25,
+    justifyContent: "center",
+    alignItems: "center",
+    backgroundColor: "#61892F",
+    borderBottomWidth: 0.2,
+    borderBottomColor: "#99B378",
+    borderRadius: 10,
+    elevation: 10,
+    shadowOffset: { width: 0, height: 10 },
+    shadowColor: "rgba(0, 0, 0, 0.25)",
+    shadowOpacity: 1.0
+    // borderBottomLeftRadius: 10,
+    // borderTopLeftRadius: 10,
+  },
+
+  iconTrash: {
+    height: 50,
+    marginBottom: 25,
+    marginLeft: 5,
+    width: 40,
+    alignSelf: "center",
+    backgroundColor: Colors.vermelhoPanoDePrato,
+    elevation: 10,
+    shadowOffset: { width: 0, height: 10 },
+    shadowColor: "rgba(0, 0, 0, 0.25)",
     shadowOpacity: 1.0,
+    // borderBottomRightRadius: 10,
+    // borderTopRightRadius: 10,
+    color: "white",
+    justifyContent: "center",
+    alignItems: "center",
+    borderRadius: 10
+  },
+
+  iconExit:{
+    marginLeft: window.window.width * 0.7,
+    width: 50,
+    height: 50,
   },
 
   userAvatar: {
     borderWidth: 2,
-    borderColor: '#61892F',
+    borderColor: "#61892F",
     height: window.window.height / 10 - 5,
     width: window.window.height / 10 - 5,
     borderRadius: (window.window.height / 10 - 5) / 2,
@@ -144,105 +327,15 @@ const styles = StyleSheet.create({
   },
 
   dadosContainer: {
-    flexDirection: "column",
+    flexDirection: "column"
   },
 
   tipoTreino: {
     color: "#FFF",
     fontWeight: "bold",
     fontSize: 16,
-    fontFamily: 'maven-pro',
+    fontFamily: "maven-pro",
     marginBottom: 5
-  },
-
-  userPlano: {
-    fontFamily: 'maven-pro',
-    color: "#61892F",
-    fontSize: 13
-  },
-
-  addAlunoButton: {
-    justifyContent: "space-around",
-    flexDirection: "row",
-    alignItems: "center",
-    width: "100%",
-    height: 60,
-    position: 'relative',
-    top: 10,
-  },
-
-  addAlunoButtonText: {
-    color: "#FFF",
-    fontWeight: "bold",
-    fontSize: 25
-  },
-
-  modal: {
-    backgroundColor: "#86C232",
-    alignSelf: "center",
-    width: window.window.width - 20,
-    height: 280,
-    padding: 22,
-    alignItems: "center",
-    borderRadius: 4,
-    borderColor: "rgba(0, 0, 0, 0.1)",
-  },
-
-  userAvatarModal: {
-    borderWidth: 3,
-    borderColor: '#FFF',
-    height: window.window.height / 5.5 - 5,
-    width: window.window.height / 5.5 - 5,
-    borderRadius: 100,
-    marginHorizontal: 25
-  },
-
-  userNomeModal: {
-    color: "#FFF",
-    fontWeight: "bold",
-    fontSize: 21,
-    fontFamily: 'maven-pro',
-    marginBottom: 5
-  },
-
-  userPlanoModal: {
-    fontFamily: 'maven-pro',
-    color: "#FFF",
-    fontSize: 16
-  },
-
-  botaoModal: {
-    width: 70,
-    height: 100,
-    marginLeft: 2,
-    marginRight: 2,
-    paddingTop: 20,
-    marginBottom: 5,
-    alignItems: "center",
-    justifyContent: "flex-start",
-  },
-
-  separator: {
-    height: 100,
-    borderWidth: 1,
-    borderColor: 'rgba(255,255,255,0.5)',
-  },
-
-  textoBotaoModal: {
-    marginTop: 10,
-    fontFamily: 'maven-pro',
-    color: "#FFF",
-    textAlign: "center",
-  },
-  
-  botoesModalContainer: {
-    flexDirection: "row",
-    justifyContent: "space-between",
-    alignItems: "center",
-    // alignSelf: "center",
-    position: 'absolute',
-    bottom:5,
-    width: "100%"
   }
 });
 

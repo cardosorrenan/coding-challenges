@@ -73,7 +73,7 @@ class BoasVindas extends Component {
             </TouchableOpacity>
           </View>
           <View style={styles.bitWorkoutLogo}>
-              <Image source={haltere} style={styles.haltere} />
+              
               <View style={styles.nameRow}>
                 <Text style={styles.bit}>BIT</Text>
                 <Text style={styles.workout}>Workout</Text>
@@ -83,7 +83,7 @@ class BoasVindas extends Component {
     );
   }
 }
-
+//<Image source={haltere} style={styles.haltere} />}
 // define your styles
 const styles = StyleSheet.create({
   container: {
@@ -155,14 +155,16 @@ const styles = StyleSheet.create({
     textShadowRadius: 1,
     textShadowOffset: {  width: 2.5,  height: 2.5,  },
     textShadowColor: 'rgba(0, 0, 0, 0.25)',
+    opacity: 0.75
   },
 
   workout: {
     fontFamily: 'pacifico',
-    fontSize: 21,
+    fontSize: 17,
     lineHeight: 37,
     textAlign: 'center',
-    color: '#000',
+    color: '#FFF',
+    
   },
 
 });

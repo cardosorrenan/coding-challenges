@@ -24,6 +24,7 @@
     "expo-permissions": "^6.0.0",
     "expo-web-browser": "6.0.0",
     "firebase": "^7.2.0",
+    "moment": "^2.24.0",
     "react": "16.8.3",
     "react-dom": "^16.8.6",
     "react-native": "https://github.com/expo/react-native/archive/sdk-34.0.0.tar.gz",
@@ -32,9 +33,11 @@
     "react-native-gifted-chat": "^0.11.3",
     "react-native-keyboard-aware-scroll-view": "^0.9.1",
     "react-native-modal": "^11.4.0",
+    "react-native-table-component": "^1.2.1",
     "react-native-touchable-scale": "^2.0.0",
     "react-native-web": "^0.11.4",
-    "react-navigation": "^3.11.0"
+    "react-navigation": "^3.11.0",
+    "tcomb-form-native": "^0.6.9"
   },
   "devDependencies": {
     "babel-preset-expo": "^6.0.0",

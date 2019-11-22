@@ -37,18 +37,15 @@ class AlterarTreinoEspecifico extends Component {
           <View style={{justifyContent: "flex-start"}}>
             <Text style={styles.headerText}>Treino</Text>
           </View>
-          <View style={{flexDirection: "row", alignItems: 'center'}}>
+          <View style={styles.itemList}>
             <Text
               placeholder={this.state.treinoNome}
               placeholderColor={Colors.cinzaClaro}
-              style={styles.loginFormTextInput}
+              style={styles.itemListText}
               secureTextEntry={true}
             >
             { !this.state.treinoNome ? "generic treino" : this.state.treinoNome }
             </Text>
-            <TouchableOpacity style={{ marginLeft: 20}} onPress={() => navigation.navigate("")}>
-              <Ionicons name="md-trash" color={Colors.vermelhoVivo} size={42} />
-            </TouchableOpacity> 
           </View>
         </View>
           <ScrollView >
@@ -56,7 +53,7 @@ class AlterarTreinoEspecifico extends Component {
               <View style={{width: '80%', marginTop: 25}}>
                 <Text style={styles.containerText}>Exercícios</Text>
               </View>
-              <CustomFlatListExercicio addIcon={true} alunoKey={true} />
+              <CustomFlatListExercicio addIcon={true}/>
             </View>      
           </ScrollView>
       </View>
@@ -119,6 +116,14 @@ const styles = StyleSheet.create({
     alignItems: 'center',
   },
 
+  containerText: {
+    color: Colors.verdeEscuro,
+    fontWeight: "bold",
+    fontSize: 16,
+    fontFamily: 'maven-pro',
+    marginRight: 20,
+  },
+
   headerText: {
     color: Colors.branco,
     fontWeight: "bold",
@@ -126,15 +131,33 @@ const styles = StyleSheet.create({
     fontFamily: 'maven-pro',
     marginBottom: 5,
     width: Dimensions.get('window').width / 1.3,
+    marginRight: 20,
   },
 
-  containerText: {
+  itemListText: {
     color: Colors.verdeEscuro,
     fontWeight: "bold",
     fontSize: 16,
-    fontFamily: 'maven-pro',
-    width: Dimensions.get('window').width / 1.3,
+    fontFamily: "maven-pro",
+    marginBottom: 5,
+    marginLeft: 15,
   },
+
+  itemList: {
+    width: "90%",
+    height: 50,
+    marginBottom: 5,
+    justifyContent: 'center',
+    alignItems: "flex-start",
+    backgroundColor: Colors.branco,
+    borderBottomWidth: 0.2,
+    borderBottomColor: "#99B378",
+    borderRadius: 10,
+    elevation: 10,
+    shadowOffset: { width: 0, height: 10 },
+    shadowColor: "rgba(0, 0, 0, 0.25)",
+    shadowOpacity: 1.0,
+  }
 });
 
 export default withNavigation(AlterarTreinoEspecifico);

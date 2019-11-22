@@ -32,9 +32,12 @@ import Chat from '../screens/chatScreens/Chat';
 import ChatLogin from '../screens/chatScreens/ChatLogin';
 import ChatPrivado from '../screens/chatScreens/ChatPrivado';
 
-
-// screens/outOfApp/
-
+// screens/avaliacaoScreens/
+import AreaAvaliacao from "../screens/avaliacaoScreens/AreaAvaliacao"
+import CadastroAvaliacao from "../screens/avaliacaoScreens/CadastroAvaliacao"
+import ViewAvaliacao from "../screens/avaliacaoScreens/ViewAvaliacao"
+import AlteraAvaliacaoEspecifico from "../screens/avaliacaoScreens/AlteraAvaliacaoEspecifico.js"
+import VisualizaAvaliacaoEspecifico from "../screens/avaliacaoScreens/VisualizaAvaliacaoEspecifico.js"
 
 const NavigatorPrincipal = createStackNavigator(
   {
@@ -58,19 +61,15 @@ const NavigatorPrincipal = createStackNavigator(
     ChatLogin: ChatLogin,
     ChatPrivado: ChatPrivado,
     DetalhesExercicio: DetalhesExercicio,
-  
-    // MostrarExercicios: MostrarExercicios,
     CadastrarExercicios: CadastrarExercicios,
-    // CadastroDeTreino: CadastroDeTreino,
-  
-    
+    AreaAvaliacao: AreaAvaliacao,
+    CadastroAvaliacao: CadastroAvaliacao,
+    ViewAvaliacao: ViewAvaliacao,
+    AlteraAvaliacaoEspecifico: AlteraAvaliacaoEspecifico,
+    VisualizaAvaliacaoEspecifico:VisualizaAvaliacaoEspecifico,
   },
   {
-    initialRouteName: "VisualizaTreinoEspecifico"
-
-
-    // initialRouteName: "Exercicios"
-
+    initialRouteName: "BoasVindas"
   },
 );
 

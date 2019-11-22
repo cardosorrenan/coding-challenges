@@ -85,12 +85,7 @@ export default class PersonalOptions extends Component {
               <Text style={styles.textoBotao}>Chat</Text>
             </View>
           </TouchableOpacity>
-          <TouchableOpacity style={styles.Botao}>
-            <Ionicons style={styles.icon} name="md-analytics" size={56} />
-            <View style={styles.botaoBottom}>
-              <Text style={styles.textoBotao}>Avaliações Físicas</Text>
-            </View>
-          </TouchableOpacity>
+          <TouchableOpacity style={styles.BotaoInvisible}/>
         </View>
       </View>
     );
@@ -150,6 +145,14 @@ const styles = StyleSheet.create({
     lineHeight: 20,
     textAlign: 'center',
     color: 'white'
+  },
+
+  BotaoInvisible: {
+    width: 140,
+    height: 140,
+    borderRadius: 10,
+    justifyContent: "flex-end",
+    alignItems: "center",
   },
 
 });
