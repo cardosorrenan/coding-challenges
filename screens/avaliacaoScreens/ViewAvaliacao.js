@@ -4,7 +4,11 @@ import {
   View, 
   Text, 
   StyleSheet, 
+  Dimensions,
+  TouchableOpacity,
+  
 } from "react-native";
+import { Ionicons } from "@expo/vector-icons";
 import window from "../../constants/Layout";
 import * as Colors from "../../assets/colors/colors";
 import { withNavigation } from 'react-navigation';
@@ -39,7 +43,7 @@ class ViewAvaliacao extends Component {
     return (
       <KeyboardAwareScrollView enableOnAndroid={true} scrollEnabled={true}>
         <View style={styles.container}>
-
+         
           {this.state.ehPersonal ? 
             <View style={styles.presentation}>
               <Image style={styles.userAvatar} source={{ uri: this.state.aluno.avatar_url }} />
@@ -49,6 +53,11 @@ class ViewAvaliacao extends Component {
               </View>
             </View>
           : null }
+
+          <TouchableOpacity style={styles.btn} onPress={this.goToAnywhere}>
+            <Text style={styles.btnTxtActions}> Visualização em Gráfico </Text>
+            <Ionicons style={{marginLeft: 15}} color="#fff" name="md-analytics" size={23} />
+          </TouchableOpacity>
           
           <CustomFlatListAvaliação aluno={this.state.aluno} ehPersonal={this.state.ehPersonal}/>
 
@@ -106,6 +115,32 @@ const styles = StyleSheet.create({
     color: Colors.branco,
     fontSize: 13
   },
+
+  btn: {
+    backgroundColor: Colors.vermelhoPanoDePrato,
+    width: Dimensions.get('window').width * 0.7,
+    height: 50,
+    borderRadius: 10,
+    marginTop: 15,
+    marginBottom: 15,
+    flexDirection: "row",
+    alignSelf: "center",
+    justifyContent: "center",
+    alignItems: "center",
+    elevation: 15,
+    shadowOffset: {  width: 0,  height: 10,  },
+    shadowColor: 'rgba(0, 0, 0, 0.4)',
+    shadowOpacity: 1.0,
+  },
+
+
+  btnTxtActions: {
+    color: Colors.branco,
+    fontFamily: 'open-sans',
+    fontSize: 16,
+    textAlign: "center",
+  },
+
 
 });
 

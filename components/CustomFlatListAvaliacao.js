@@ -149,8 +149,8 @@ class CustomFlatListTreinos extends Component {
 
   visualizaAvaliacaoEspecifico = item => {
     this.props.navigation.navigate('VisualizaAvaliacaoEspecifico', { 
-      keyAvaliacao: item.keyAvaliacao, 
-      dataAvaliacao: item.dataAvaliacao  
+      aluno: this.state.aluno,
+      avaliacao: item, 
     })
   };
 

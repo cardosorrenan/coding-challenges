@@ -57,10 +57,7 @@ export default class AlteraAvaliacaoEspecifico extends Component {
             <Text style={styles.loginFormText}>
               {this.state.avaliacao.dataAvaliacao}
             </Text>
-            <TouchableOpacity style={styles.btn} onPress={this.goToAnywhere}>
-              <Text style={styles.btnTxtActions}> Visualização em Gráfico </Text>
-              <Ionicons style={{marginLeft: 15}} color="#fff" name="md-analytics" size={23} />
-            </TouchableOpacity>
+          
          </View>
 
         <FormComponent alteraAvaliacao={this.state.avaliacao}/>

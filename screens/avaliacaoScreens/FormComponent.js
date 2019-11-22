@@ -69,7 +69,7 @@ const formStyles = { // Estilo somente do formulário
   textbox: {
     normal: {
       backgroundColor: Colors.branco,
-      color: Colors.verdeEscuro,
+      color: Colors.cinzaEscuro,
       fontWeight: "bold",
       borderRadius: 5,
       height: 45,
@@ -84,7 +84,7 @@ const formStyles = { // Estilo somente do formulário
     },
     error: {
       backgroundColor: Colors.branco,
-      color: Colors.verdeEscuro,
+      color: Colors.vermelhoPanoDePrato,
       fontWeight: "bold",
       borderRadius: 5,
       borderColor: Colors.vermelhoVivo,
@@ -102,7 +102,7 @@ const formStyles = { // Estilo somente do formulário
   },
   dateValue: { // Estilo da data
     normal: {
-      color: Colors.verdeEscuro,
+      color: Colors.cinzaEscuro,
       borderRadius: 5,
       backgroundColor: Colors.branco,
       textAlign: "center",

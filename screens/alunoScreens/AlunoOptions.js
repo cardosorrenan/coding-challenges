@@ -57,9 +57,7 @@ class AlunoOptions extends Component {
 
   goToAvaliacao = () => {
     this.props.navigation.navigate("ViewAvaliacao", {
-      nomeAluno: this.state.nomeAluno, 
-      keyAluno: this.state.keyAluno,
-      ehPersonal: false,
+      aluno: "",
     })
   }
 
