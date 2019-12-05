@@ -145,9 +145,6 @@ class CustomFlatListAlunos extends Component {
             {items}
           </ScrollView>
           <Modal
-            // animationType="slide"
-            // transparent={false}
-            // userNome={this.state.aluno.nome}
             visible={this.state.modalVisible}
             children={
               <View>
