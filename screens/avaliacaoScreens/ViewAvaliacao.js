@@ -39,6 +39,12 @@ class ViewAvaliacao extends Component {
     }
   }
 
+  goToGraphs = () => {
+    this.props.navigation.navigate("GraficoAvaliacao", {
+      aluno: "",
+    })
+  }
+
   render() {
     return (
       <KeyboardAwareScrollView enableOnAndroid={true} scrollEnabled={true}>
@@ -54,7 +60,7 @@ class ViewAvaliacao extends Component {
             </View>
           : null }
 
-          <TouchableOpacity style={styles.btn} onPress={this.goToAnywhere}>
+          <TouchableOpacity style={styles.btn} onPress={this.goToGraphs}>
             <Text style={styles.btnTxtActions}> Visualização em Gráfico </Text>
             <Ionicons style={{marginLeft: 15}} color="#fff" name="md-analytics" size={23} />
           </TouchableOpacity>
@@ -117,7 +123,7 @@ const styles = StyleSheet.create({
   },
 
   btn: {
-    backgroundColor: Colors.vermelhoPanoDePrato,
+    backgroundColor: Colors.verdeEscuro,
     width: Dimensions.get('window').width * 0.7,
     height: 50,
     borderRadius: 10,

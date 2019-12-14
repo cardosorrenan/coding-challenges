@@ -33,11 +33,12 @@ import ChatLogin from '../screens/chatScreens/ChatLogin';
 import ChatPrivado from '../screens/chatScreens/ChatPrivado';
 
 // screens/avaliacaoScreens/
-import AreaAvaliacao from "../screens/avaliacaoScreens/AreaAvaliacao"
-import CadastroAvaliacao from "../screens/avaliacaoScreens/CadastroAvaliacao"
-import ViewAvaliacao from "../screens/avaliacaoScreens/ViewAvaliacao"
+import AreaAvaliacao from "../screens/avaliacaoScreens/AreaAvaliacao.js"
+import CadastroAvaliacao from "../screens/avaliacaoScreens/CadastroAvaliacao.js"
+import ViewAvaliacao from "../screens/avaliacaoScreens/ViewAvaliacao.js"
 import AlteraAvaliacaoEspecifico from "../screens/avaliacaoScreens/AlteraAvaliacaoEspecifico.js"
 import VisualizaAvaliacaoEspecifico from "../screens/avaliacaoScreens/VisualizaAvaliacaoEspecifico.js"
+import GraficoAvaliacao from "../screens/avaliacaoScreens/GraficoAvaliacao.js"
 
 const NavigatorPrincipal = createStackNavigator(
   {
@@ -67,9 +68,10 @@ const NavigatorPrincipal = createStackNavigator(
     ViewAvaliacao: ViewAvaliacao,
     AlteraAvaliacaoEspecifico: AlteraAvaliacaoEspecifico,
     VisualizaAvaliacaoEspecifico:VisualizaAvaliacaoEspecifico,
+    GraficoAvaliacao: GraficoAvaliacao
   },
   {
-    initialRouteName: "BoasVindas"
+    initialRouteName: "AlunoOptions"
   },
 );
 
