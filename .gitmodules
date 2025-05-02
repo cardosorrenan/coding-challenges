@@ -1,0 +1,24 @@
+[submodule "agro-verx-aug24"]
+	path = agro-verx-aug24
+	url = git@github.com:cardosorrenan/agro-verx.git
+[submodule "mb-crypto-jan24"]
+	path = mb-crypto-jan24
+	url = git@github.com:cardosorrenan/mb_crypto.git
+[submodule "nextly-nov23"]
+	path = nextly-nov23
+	url = https://github.com/cardosorrenan/nextly.git
+[submodule "calcdays-may23"]
+	path = calcdays-may23
+	url = git@github.com:cardosorrenan/voxus_calcdays.git
+[submodule "stocks-sep22"]
+	path = stocks-sep22
+	url = git@github.com:cardosorrenan/stocks_brm.git
+[submodule "carshop-sep22"]
+	path = carshop-sep22
+	url = git@github.com:cardosorrenan/carshop_advice.git
+[submodule "logbook-jan22"]
+	path = logbook-jan22
+	url = https://github.com/cardosorrenan/desafio-dev.git
+[submodule "mycontacts-jun21"]
+	path = mycontacts-jun21
+	url = git@github.com:cardosorrenan/my_contacts_api.git
