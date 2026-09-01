@@ -1,0 +1,11 @@
+export const branco = "#FAFAFA"
+export const preto = "#000"
+export const verdeNeon = "#86C232"
+export const verdeEscuro = "#61892F"
+export const cinzaEscuro = "#353839"
+export const cinzaClaro = "#d2d2d2"
+export const verdeNormal = "#008000"
+export const vermelhoVivo = "#FF0000"
+export const vermelhoPanoDePrato = "#820101"
+export const cinzaMalveira = '#f3f1f1'
+export const black = '#000'
