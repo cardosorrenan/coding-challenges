@@ -348,6 +348,6 @@ Each folder holds the full contents of the original repository, on its default b
 
 Consolidated on **September 1, 2026** · The 12 original repositories remain untouched at [github.com/cardosorrenan](https://github.com/cardosorrenan)
 
-Profile organization managed in [`fix-github`](https://github.com/cardosorrenan/fix-github)
+Profile organization managed in [`repo-archivist`](https://github.com/cardosorrenan/repo-archivist)
 
 </div>
