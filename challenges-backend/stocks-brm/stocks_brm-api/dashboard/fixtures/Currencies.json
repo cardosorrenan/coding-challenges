@@ -1,0 +1,42 @@
+[
+  {
+    "model": "dashboard.currency",
+    "pk": 1,
+    "fields": {
+      "name": "US Dollar",
+      "symbol": "$",
+      "short": "USD",
+      "created_at": "2022-09-19 12:00:00"
+    }
+  },
+  {
+    "model": "dashboard.currency",
+    "pk": 2,
+    "fields": {
+      "name": "Euro",
+      "symbol": "€",
+      "short": "EUR",
+      "created_at": "2022-09-19 12:00:00"
+    }
+  },
+  {
+    "model": "dashboard.currency",
+    "pk": 3,
+    "fields": {
+      "name": "Brazilian Real",
+      "symbol": "R$",
+      "short": "BRL",
+      "created_at": "2022-09-19 12:00:00"
+    }
+  },
+  {
+    "model": "dashboard.currency",
+    "pk": 4,
+    "fields": {
+      "name": "Japanese Yen",
+      "symbol": "¥",
+      "short": "JPY",
+      "created_at": "2022-09-19 12:00:00"
+    }
+  }
+]
