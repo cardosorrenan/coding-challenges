@@ -30,17 +30,6 @@ class Fire {
     return firebase.database().ref("messages");
   }
 
-  // init = () =>
-  //   firebase.initializeApp({
-  //     apiKey: "<FIREBASE_API_KEY>",
-  //     authDomain: "bitworkout.firebaseapp.com",
-  //     databaseURL: "https://bitworkout.firebaseio.com",
-  //     projectId: "bitworkout",
-  //     storageBucket: "bitworkout.appspot.com",
-  //     messagingSenderId: "320012818624",
-  //     appId: "1:320012818624:web:67522e524b54ac2b8b3525",
-  //     measurementId: "G-4DRF9N60RE"
-  //   });
 
   on = callback =>
     this.ref

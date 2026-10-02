@@ -1,14 +1,16 @@
 import firebase from 'firebase'
 
+// Firebase project configuration is supplied through the environment rather
+// than committed. Copy .env.example to .env and fill it in before running.
 var firebaseConfig = {
-  apiKey: "<FIREBASE_API_KEY>",
-  authDomain: "vanilla-js-a97af.firebaseapp.com",
-  databaseURL: "https://vanilla-js-a97af.firebaseio.com",
-  projectId: "vanilla-js-a97af",
-  storageBucket: "gs://vanilla-js-a97af.appspot.com",
-  messagingSenderId: "701180711785",
-  appId: "1:701180711785:web:a955464f7a1b9f1ef863f8",
-  measurementId: "G-B42WTQRHWH"
+  apiKey: process.env.FIREBASE_API_KEY,
+  authDomain: process.env.FIREBASE_AUTH_DOMAIN,
+  databaseURL: process.env.FIREBASE_DATABASE_URL,
+  projectId: process.env.FIREBASE_PROJECT_ID,
+  storageBucket: process.env.FIREBASE_STORAGE_BUCKET,
+  messagingSenderId: process.env.FIREBASE_MESSAGING_SENDER_ID,
+  appId: process.env.FIREBASE_APP_ID,
+  measurementId: process.env.FIREBASE_MEASUREMENT_ID
 };
 // Initialize Firebase
 const Firebase = firebase.initializeApp(firebaseConfig);

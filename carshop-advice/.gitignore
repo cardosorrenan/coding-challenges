@@ -25,3 +25,6 @@ htmlcov/
 .coverage
 .coverage.*
 *,cover
+# Local secrets — only the .example file belongs in git
+.env
+.env.local

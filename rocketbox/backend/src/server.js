@@ -18,10 +18,11 @@ io.on('connection', (socket) => {
   });
 });
 
-mongoose.connect('mongodb+srv://<user>:<password>@<cluster>.mongodb.net/<database>?retryWrites=true',
-  {
-    useNewUrlParser: true,
-  });
+// Connection string comes from the environment — never commit credentials.
+// See .env.example for the shape; export MONGO_URL before starting the server.
+mongoose.connect(process.env.MONGO_URL, {
+  useNewUrlParser: true,
+});
 
 app.use((req, res, next) => {
   req.io = io;

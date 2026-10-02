@@ -153,7 +153,7 @@ REQUEST
     "client_id": "client_id_test", 
     "grant_type": "password",
     "username": "superuser_test", 
-    "password": "1234"
+    "password": "<password>"
 }
 
 RESPONSE
