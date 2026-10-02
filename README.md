@@ -2,21 +2,36 @@
 
 # 🗂️ coding-challenges
 
-### The timeline of my journey as a developer
+### Six years of learning to build, in one repository
 
-19 projects • 169 original commits • 6 years of history<br>
-brought together into a single repository, **with every commit preserved**
+19 projects • 169 original commits • 2019 → 2024<br>
+merged with `git subtree`, never squashed — **every original commit survives**
 
 <br>
 
 ![Projects](https://img.shields.io/badge/projects-19-6366F1?style=for-the-badge)
 ![Commits](https://img.shields.io/badge/commits-169-8B5CF6?style=for-the-badge)
 ![Span](https://img.shields.io/badge/2019%20→%202024-6%20years-EC4899?style=for-the-badge)
-![Private](https://img.shields.io/badge/private-1F2937?style=for-the-badge&logo=github&logoColor=white)
+![History](https://img.shields.io/badge/history-preserved-10B981?style=for-the-badge)
 
 </div>
 
 ---
+
+Nineteen repositories built between 2019 and 2024 — bootcamp projects, course exercises and
+technical-interview take-homes — gathered into one place instead of scattered across a profile.
+Nothing was squashed or re-authored: each project keeps its own commits, dates and contributors,
+so the timeline below is the real one rather than a retelling.
+
+It is an archive, not a product. Nothing here is maintained, and the older code is left exactly
+as it was written — the point is the distance between the first folder and the last.
+
+**Where to start:** [the journey](#journey) for the shape of it · [the overview
+table](#overview) to jump straight into a project · or keep scrolling for one card each.
+
+---
+
+<a id="journey"></a>
 
 ## 🗓️ The journey
 
@@ -63,6 +78,8 @@ gantt
 </div>
 
 ---
+
+<a id="overview"></a>
 
 ## 🧭 Overview
 
@@ -462,6 +479,9 @@ git log --merges --oneline
 | `agro-verx/` `carshop-advice/` `logbook/` `mb-crypto/`<br>`my-contacts-api/` `nextly/` `stocks-brm/` `voxus_calcdays/` | `main`, via `challenges-backend` |
 
 Each folder holds the full contents of the original repository, on its default branch at consolidation time.
+
+Every project reads its configuration from the environment; the `.env.example` files show the
+shape expected. No credentials are committed, in the current tree or anywhere in the history.
 
 The last eight are the exception: they reached this repository inside `challenges-backend`, a
 collection that had already gathered them. That wrapper folder was dissolved afterwards so every
