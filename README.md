@@ -494,7 +494,9 @@ back next to each other.
 
 <div align="center">
 
-Consolidated on **September 1, 2026**, flattened on **October 2, 2026** · The 12 original repositories remain untouched at [github.com/cardosorrenan](https://github.com/cardosorrenan)
+Consolidated on **September 1, 2026**, flattened and retired on **October 2, 2026**
+
+The twelve source repositories were deleted once their history had been verified to live on here — this repository is now the only copy.
 
 Profile organization managed in [`repo-archivist`](https://github.com/cardosorrenan/repo-archivist)
 
