@@ -4,14 +4,14 @@
 
 ### The timeline of my journey as a developer
 
-12 projects • 169 original commits • 6 years of history<br>
+19 projects • 169 original commits • 6 years of history<br>
 brought together into a single repository, **with every commit preserved**
 
 <br>
 
-![Projects](https://img.shields.io/badge/projects-12-6366F1?style=for-the-badge)
+![Projects](https://img.shields.io/badge/projects-19-6366F1?style=for-the-badge)
 ![Commits](https://img.shields.io/badge/commits-169-8B5CF6?style=for-the-badge)
-![Span](https://img.shields.io/badge/2019%20→%202025-6%20years-EC4899?style=for-the-badge)
+![Span](https://img.shields.io/badge/2019%20→%202024-6%20years-EC4899?style=for-the-badge)
 ![Private](https://img.shields.io/badge/private-1F2937?style=for-the-badge&logo=github&logoColor=white)
 
 </div>
@@ -41,15 +41,24 @@ gantt
     inkmate               :done, 2021-02-26, 2021-03-01
     inkmate_api           :done, 2021-02-28, 2021-03-01
     my_contacts           :done, 2021-06-03, 2021-06-06
+    my-contacts-api       :done, 2021-06-07, 14d
 
-    section 2022+ · Python backends
+    section 2022 · Python backends
+    logbook               :done, 2022-01-10, 21d
     dashboard-api         :done, 2022-08-12, 2022-12-26
-    challenges-backend    :done, 2025-05-02, 2025-05-05
+    carshop-advice        :done, 2022-09-05, 21d
+    stocks-brm            :done, 2022-09-26, 21d
+
+    section 2023 → 2024 · Interview challenges
+    voxus_calcdays        :done, 2023-05-08, 14d
+    nextly                :done, 2023-11-06, 14d
+    mb-crypto             :done, 2024-01-15, 21d
+    agro-verx             :done, 2024-08-05, 21d
 ```
 
 <div align="center">
 
-`Algorithms` → `HTML/CSS` → `React Native` → `Vue` → `Node` → `Nuxt` → `TypeScript` → `Angular` → `Django`
+`Algorithms` → `HTML/CSS` → `React Native` → `Vue` → `Node` → `Nuxt` → `TypeScript` → `Angular` → `Django` → `Flask` → `DRF`
 
 </div>
 
@@ -69,8 +78,19 @@ gantt
 | Feb → Mar 2021 | [`inkmate`](./inkmate) | Nuxt · PWA | 30 | Paint quantity calculator |
 | Feb → Mar 2021 | [`inkmate_api`](./inkmate_api) | TypeScript · Express | 9 | Inkmate's backend |
 | Jun 2021 | [`my_contacts`](./my_contacts) | Angular · TypeScript | 15 | Contact book app |
+| Jun 2021 | [`my-contacts-api`](./my-contacts-api) | Django · DRF | † | Backend for `my_contacts` |
+| Jan 2022 | [`logbook`](./logbook) | Django · OAuth2 · Docker | † | CNAB financial transaction tracker |
 | Aug → Dec 2022 | [`dashboard-api`](./dashboard-api) | Django · DRF | 25 | Dashboard API with OAuth2 and Swagger |
-| May 2025 | [`challenges-backend`](./challenges-backend) | Python · Django · Flask | 6 | 9 technical interview challenges |
+| Sep 2022 | [`carshop-advice`](./carshop-advice) | Flask · SQLAlchemy · JWT | † | Car dealership advisory API |
+| Sep 2022 | [`stocks-brm`](./stocks-brm) | Django · DRF | † | Stock tracker: API plus a Django front |
+| May 2023 | [`voxus_calcdays`](./voxus_calcdays) | Python · Docker | † | Business-day calculator, stdlib only |
+| Nov 2023 | [`nextly`](./nextly) | Python · SQL | † | Algorithm scripts and SQL queries |
+| Jan 2024 | [`mb-crypto`](./mb-crypto) | Django · Redis · JWT | † | Mercado Bitcoin crypto data API |
+| Aug 2024 | [`agro-verx`](./agro-verx) | Django 5 · Poetry · Postgres | † | Rural producer and plantation API |
+
+> † These eight arrived together, as a single 6-commit import of the `challenges-backend`
+> repository that had collected them. Git therefore has no per-project commit count for them —
+> the dates above come from the code and its licences, not from the history.
 
 ---
 
@@ -251,11 +271,40 @@ A contact book with create, list and edit flows — the move into the third majo
 - Unit tests with Karma + Jasmine, e2e with Protractor.
 - After Vue and React, this completes the trio of the industry's main frameworks.
 
+<br>
+
+#### `my-contacts-api/` — Jun 2021
+
+![Django](https://img.shields.io/badge/Django-092E20?style=flat-square&logo=django&logoColor=white)
+![DRF](https://img.shields.io/badge/DRF-A30000?style=flat-square&logo=django&logoColor=white)
+
+The backend behind `my_contacts/` — the two sat in different repositories for four years and are now neighbours.
+
+- Django REST Framework exposing the contact CRUD the Angular client consumes.
+- `django-cors-headers` configured so the separately hosted frontend can reach it.
+- The first time the same feature was built on both sides of the wire.
+
 ---
 
-### 🐍 2022 → 2025 · Python backends
+### 🐍 2022 · Python backends
 
-> The turn towards the backend: Django, real authentication and interview challenges.
+> The turn towards the backend: Django, Flask, real authentication and containers.
+
+#### `logbook/` — Jan 2022
+
+![Django](https://img.shields.io/badge/Django-092E20?style=flat-square&logo=django&logoColor=white)
+![OAuth2](https://img.shields.io/badge/OAuth2-EB5424?style=flat-square&logo=auth0&logoColor=white)
+![PostgreSQL](https://img.shields.io/badge/PostgreSQL-4169E1?style=flat-square&logo=postgresql&logoColor=white)
+![Docker](https://img.shields.io/badge/Docker-2496ED?style=flat-square&logo=docker&logoColor=white)
+
+Uploads CNAB bank files, parses the transactions and tracks them on a web dashboard.
+
+- Django with `django-oauth-toolkit` for OAuth2 and `cryptography` on the credential path.
+- File upload and fixed-width CNAB parsing, with the results aggregated per store.
+- Server-rendered interface using `django-bootstrap-icons`.
+- Ships with its own Docker Compose stack.
+
+<br>
 
 #### `dashboard-api/` — Aug → Dec 2022
 
@@ -276,44 +325,115 @@ An API that aggregates payment and merchant data from an external service and ex
 
 <br>
 
-#### `challenges-backend/` — May 2025
+#### `carshop-advice/` — Sep 2022
+
+![Flask](https://img.shields.io/badge/Flask-000000?style=flat-square&logo=flask&logoColor=white)
+![SQLAlchemy](https://img.shields.io/badge/SQLAlchemy-D71F00?style=flat-square&logo=sqlalchemy&logoColor=white)
+![JWT](https://img.shields.io/badge/JWT-000000?style=flat-square&logo=jsonwebtokens&logoColor=white)
+![Swagger](https://img.shields.io/badge/Swagger-85EA2D?style=flat-square&logo=swagger&logoColor=black)
+![Docker](https://img.shields.io/badge/Docker-2496ED?style=flat-square&logo=docker&logoColor=white)
+
+The one Flask service in the collection — everywhere else the answer was Django.
+
+- `Flask-RESTful` and `Flask-SQLAlchemy`, with `alembic` migrations.
+- `Flask-JWT-Extended` for auth and `flask-marshmallow` for serialisation.
+- Interactive documentation through `flasgger`.
+- Has a `tests/` suite and a pytest config of its own.
+
+<br>
+
+#### `stocks-brm/` — Sep 2022
+
+![Django](https://img.shields.io/badge/Django-092E20?style=flat-square&logo=django&logoColor=white)
+![DRF](https://img.shields.io/badge/DRF-A30000?style=flat-square&logo=django&logoColor=white)
+![Swagger](https://img.shields.io/badge/Swagger-85EA2D?style=flat-square&logo=swagger&logoColor=black)
+![Docker](https://img.shields.io/badge/Docker-2496ED?style=flat-square&logo=docker&logoColor=white)
+
+A stock tracker split into two deployables, the only two-tier project among the challenges.
+
+- `stocks_brm-api/` — Django REST Framework with `drf-yasg` documentation.
+- `stocks_brm-front/` — a separate Django app that consumes that API over `requests`.
+- Both tiers orchestrated from one Docker Compose file, driven by a `Makefile`.
+
+<br>
+
+---
+
+### 🎯 2023 → 2024 · Interview challenges
+
+> Take-home problems, each one a small complete system built against someone else's brief.
+
+#### `voxus_calcdays/` — May 2023
 
 ![Python](https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white)
-![Django](https://img.shields.io/badge/Django-092E20?style=flat-square&logo=django&logoColor=white)
-![Flask](https://img.shields.io/badge/Flask-000000?style=flat-square&logo=flask&logoColor=white)
-![PostgreSQL](https://img.shields.io/badge/PostgreSQL-4169E1?style=flat-square&logo=postgresql&logoColor=white)
-![Redis](https://img.shields.io/badge/Redis-DC382D?style=flat-square&logo=redis&logoColor=white)
 ![Docker](https://img.shields.io/badge/Docker-2496ED?style=flat-square&logo=docker&logoColor=white)
-![Commits](https://img.shields.io/badge/6_commits-64748B?style=flat-square)
 
-A collection of **8 technical interview challenges**, gathered into one repository in 2025 — but with code written between 2021 and 2024.
+Counts business days between two dates — and does it with nothing but the standard library.
 
-| Challenge | When | What it is |
-|:---|:---|:---|
-| `agro-verx` | Aug 2024 | Django REST API for rural producers, farms and plantations, with dashboards and OAuth2 |
-| `mb-crypto` | Jan 2024 | Django API for Mercado Bitcoin cryptocurrency data, with JWT and Redis caching |
-| `nextly` | Nov 2023 | Algorithm scripts and SQL queries: palindrome, phone book search and supply querying |
-| `voxus_calcdays` | May 2023 | Utility to calculate business days between dates, dockerized and tested |
-| `carshop-advice` | Sep 2022 | Flask API with JWT, SQLAlchemy and Marshmallow |
-| `stocks-brm` | Sep 2022 | API + frontend for tracking stocks |
-| `logbook` | Jan 2022 | A logbook application in Python |
-| `my-contacts-api` | Jun 2021 | Backend for the contact book — the counterpart to `my_contacts/` |
+- No dependency file at all: pure Python, organised into a `classes/` package.
+- Dockerfile and `Makefile` so the exercise runs the same way on any machine.
+- Carries its own `test.py` rather than leaving the logic unchecked.
 
-> 📌 The date on the timeline is when the **repository was assembled**; its contents span Mar 2021 → Aug 2024.
+<br>
 
-> ℹ️ This collection also carried a copy of the Inkmate API. It was removed here in favour of
-> [`inkmate_api/`](./inkmate_api), which holds the same code plus the original 9 commits from
-> Feb–Mar 2021 — the copy had only the 2025 commits that assembled this collection.
+#### `nextly/` — Nov 2023
+
+![Python](https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white)
+![SQL](https://img.shields.io/badge/SQL-4479A1?style=flat-square&logo=postgresql&logoColor=white)
+
+Four separate problems in one brief: algorithms, data generation and SQL.
+
+- `q1_palindrome.py`, `q2_phone_book_finder.py` with its own generator, `q4_paint.py`.
+- `q3_querying_supplies.sql` — the only raw SQL deliverable in the repository.
+- Uses `Faker` to synthesise the phone-book dataset instead of shipping fixtures.
+
+<br>
+
+#### `mb-crypto/` — Jan 2024
+
+![Django](https://img.shields.io/badge/Django-092E20?style=flat-square&logo=django&logoColor=white)
+![DRF](https://img.shields.io/badge/DRF-A30000?style=flat-square&logo=django&logoColor=white)
+![Redis](https://img.shields.io/badge/Redis-DC382D?style=flat-square&logo=redis&logoColor=white)
+![JWT](https://img.shields.io/badge/JWT-000000?style=flat-square&logo=jsonwebtokens&logoColor=white)
+![Docker](https://img.shields.io/badge/Docker-2496ED?style=flat-square&logo=docker&logoColor=white)
+
+Cryptocurrency and trading data from Mercado Bitcoin, wrapped in an API of its own.
+
+- `djangorestframework-simplejwt` for authentication, `django-redis` for caching.
+- A `currency_api/` client layer kept separate from the Django app itself.
+- The most thoroughly tested challenge here: `factory-boy`, `Faker` and `coverage`.
+- Falls back to mocked data when the upstream service is unavailable.
+
+<br>
+
+#### `agro-verx/` — Aug 2024
+
+![Python](https://img.shields.io/badge/Python%203.12-3776AB?style=flat-square&logo=python&logoColor=white)
+![Django](https://img.shields.io/badge/Django%205-092E20?style=flat-square&logo=django&logoColor=white)
+![Poetry](https://img.shields.io/badge/Poetry-60A5FA?style=flat-square&logo=poetry&logoColor=white)
+![PostgreSQL](https://img.shields.io/badge/PostgreSQL-4169E1?style=flat-square&logo=postgresql&logoColor=white)
+![Docker](https://img.shields.io/badge/Docker-2496ED?style=flat-square&logo=docker&logoColor=white)
+
+The most recent and most modern codebase in the repository: rural producers, farms and plantations.
+
+- **Django 5.0 on Python 3.12**, dependencies managed with Poetry rather than a `requirements.txt`.
+- PostgreSQL via `psycopg2`, served through `gunicorn`, documented with `drf-yasg`.
+- `pytest-django` suite with `faker`-generated data.
+- Configuration through `python-decouple`, with a committed `.env.example`.
+
 
 ---
 
 ## 🧬 How the history was preserved
 
-Each project was merged in with `git subtree`, without squashing: **all 169 original commits are still here**, with their authors, dates and messages intact.
+Each project was merged in with `git subtree`, without squashing: **all 169 original commits are still here**, with their authors, dates and messages intact. Moving a folder afterwards does not disturb them — `git log --follow` crosses the rename.
 
 ```bash
 # browse a project's full original history
 git log "$(git log --grep='^Merge inkmate ' --format=%H -1)^2"
+
+# the eight ex-challenges share one import
+git log "$(git log --grep='^Merge challenges-backend ' --format=%H -1)^2"
 
 # see only the consolidation merges
 git log --merges --oneline
@@ -339,9 +459,14 @@ git log --merges --oneline
 | `inkmate_api/` | `main` |
 | `my_contacts/` | `master` |
 | `dashboard-api/` | `develop` |
-| `challenges-backend/` | `main` |
+| `agro-verx/` `carshop-advice/` `logbook/` `mb-crypto/`<br>`my-contacts-api/` `nextly/` `stocks-brm/` `voxus_calcdays/` | `main`, via `challenges-backend` |
 
 Each folder holds the full contents of the original repository, on its default branch at consolidation time.
+
+The last eight are the exception: they reached this repository inside `challenges-backend`, a
+collection that had already gathered them. That wrapper folder was dissolved afterwards so every
+project sits at the same level — which is also what put `my_contacts/` and `my-contacts-api/`
+back next to each other.
 
 </details>
 
@@ -349,7 +474,7 @@ Each folder holds the full contents of the original repository, on its default b
 
 <div align="center">
 
-Consolidated on **September 1, 2026** · The 12 original repositories remain untouched at [github.com/cardosorrenan](https://github.com/cardosorrenan)
+Consolidated on **September 1, 2026**, flattened on **October 2, 2026** · The 12 original repositories remain untouched at [github.com/cardosorrenan](https://github.com/cardosorrenan)
 
 Profile organization managed in [`repo-archivist`](https://github.com/cardosorrenan/repo-archivist)
 
