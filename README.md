@@ -286,7 +286,7 @@ An API that aggregates payment and merchant data from an external service and ex
 ![Docker](https://img.shields.io/badge/Docker-2496ED?style=flat-square&logo=docker&logoColor=white)
 ![Commits](https://img.shields.io/badge/6_commits-64748B?style=flat-square)
 
-A collection of **9 technical interview challenges**, gathered into one repository in 2025 — but with code written between 2021 and 2024.
+A collection of **8 technical interview challenges**, gathered into one repository in 2025 — but with code written between 2021 and 2024.
 
 | Challenge | When | What it is |
 |:---|:---|:---|
@@ -298,9 +298,12 @@ A collection of **9 technical interview challenges**, gathered into one reposito
 | `stocks-brm` | Sep 2022 | API + frontend for tracking stocks |
 | `logbook` | Jan 2022 | A logbook application in Python |
 | `my-contacts-api` | Jun 2021 | Backend for the contact book — the counterpart to `my_contacts/` |
-| `inkmate_api` | Mar 2021 | Snapshot of the Inkmate API |
 
 > 📌 The date on the timeline is when the **repository was assembled**; its contents span Mar 2021 → Aug 2024.
+
+> ℹ️ This collection also carried a copy of the Inkmate API. It was removed here in favour of
+> [`inkmate_api/`](./inkmate_api), which holds the same code plus the original 9 commits from
+> Feb–Mar 2021 — the copy had only the 2025 commits that assembled this collection.
 
 ---
 

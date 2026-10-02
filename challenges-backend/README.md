@@ -59,8 +59,3 @@ Offers OAuth2 authentication, Docker support, and a web dashboard.
 **Technical Details:** Implemented with Django, PostgreSQL, and Docker. Features file upload handling, OAuth2 for secure access, and a responsive web interface for transaction tracking.  
 [README](https://github.com/cardosorrenan/challenges-backend/blob/main/logbook/README.md)
 
-### Mar/21 inkmate_api
-🖨️ **Node.js**  
-A Node.js API for calculating ink requirements based on area.  
-**Technical Details:** Built with Node.js, Docker for containerization, and includes a simple API endpoint for calculating gallons of ink needed for a given area.  
-[README](https://github.com/cardosorrenan/challenges-backend/blob/main/inkmate_api/README.md)
