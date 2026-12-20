@@ -4,78 +4,22 @@
 
 ### Six years of learning to build, in one repository
 
-19 projects • 169 original commits • 2019 → 2024<br>
-merged with `git subtree`, never squashed — **every original commit survives**
+21 projects • 2019 → 2024
 
 <br>
 
-![Projects](https://img.shields.io/badge/projects-19-6366F1?style=for-the-badge)
-![Commits](https://img.shields.io/badge/commits-169-8B5CF6?style=for-the-badge)
+![Projects](https://img.shields.io/badge/projects-21-6366F1?style=for-the-badge)
 ![Span](https://img.shields.io/badge/2019%20→%202024-6%20years-EC4899?style=for-the-badge)
-![History](https://img.shields.io/badge/history-preserved-10B981?style=for-the-badge)
 
 </div>
 
 ---
 
-Nineteen repositories built between 2019 and 2024 — bootcamp projects, course exercises and
+Twenty-one repositories built between 2019 and 2024 — bootcamp projects, course exercises and
 technical-interview take-homes — gathered into one place instead of scattered across a profile.
-Nothing was squashed or re-authored: each project keeps its own commits, dates and contributors,
-so the timeline below is the real one rather than a retelling.
 
 It is an archive, not a product. Nothing here is maintained, and the older code is left exactly
 as it was written — the point is the distance between the first folder and the last.
-
-**Where to start:** [the journey](#journey) for the shape of it · [the overview
-table](#overview) to jump straight into a project · or keep scrolling for one card each.
-
----
-
-<a id="journey"></a>
-
-## 🗓️ The journey
-
-```mermaid
-gantt
-    title From the first algorithm to production backends
-    dateFormat YYYY-MM-DD
-    axisFormat %b/%y
-
-    section 2019 · Foundations
-    hackerrank            :done, 2019-03-20, 2019-09-18
-    freeCodeCamp          :done, 2019-09-01, 2020-04-07
-    bittreinos            :done, 2019-09-30, 2019-12-13
-
-    section 2020 · Full-stack JS
-    outgoex               :done, 2020-01-24, 2020-02-29
-    rocketbox             :done, 2020-02-01, 1d
-    beTheHero             :done, 2020-03-25, 2020-04-09
-    git-lux               :done, 2020-08-31, 2020-09-03
-
-    section 2021 · Frameworks & TypeScript
-    inkmate               :done, 2021-02-26, 2021-03-01
-    inkmate_api           :done, 2021-02-28, 2021-03-01
-    my_contacts           :done, 2021-06-03, 2021-06-06
-    my-contacts-api       :done, 2021-06-07, 14d
-
-    section 2022 · Python backends
-    logbook               :done, 2022-01-10, 21d
-    dashboard-api         :done, 2022-08-12, 2022-12-26
-    carshop-advice        :done, 2022-09-05, 21d
-    stocks-brm            :done, 2022-09-26, 21d
-
-    section 2023 → 2024 · Interview challenges
-    voxus_calcdays        :done, 2023-05-08, 14d
-    nextly                :done, 2023-11-06, 14d
-    mb-crypto             :done, 2024-01-15, 21d
-    agro-verx             :done, 2024-08-05, 21d
-```
-
-<div align="center">
-
-`Algorithms` → `HTML/CSS` → `React Native` → `Vue` → `Node` → `Nuxt` → `TypeScript` → `Angular` → `Django` → `Flask` → `DRF`
-
-</div>
 
 ---
 
@@ -83,31 +27,59 @@ gantt
 
 ## 🧭 Overview
 
-| Period | Project | Main stack | Commits | What it is |
-|:---|:---|:---|---:|:---|
-| Mar → Sep 2019 | [`hackerrank`](./hackerrank) | Python | 6 | HackerRank algorithm challenges |
-| Sep 2019 → Apr 2020 | [`freeCodeCamp`](./freeCodeCamp) | HTML · CSS · JS | 10 | freeCodeCamp certification projects |
-| Sep → Dec 2019 | [`bittreinos`](./bittreinos) | React Native · Firebase | 44 | Personal trainer app *(team project)* |
-| Jan → Feb 2020 | [`outgoex`](./outgoex) | Vue · Firebase | 11 | Personal expense tracker |
-| Feb 2020 | [`rocketbox`](./rocketbox) | Node · React · RN | 1 | Dropbox clone *(OmniStack 6)* |
-| Mar → Apr 2020 | [`beTheHero`](./beTheHero) | Node · React · Expo | 7 | Connects NGOs to donors *(OmniStack 11)* |
-| Aug → Sep 2020 | [`git-lux`](./git-lux) | Vue · Vuex | 5 | GitHub API client |
-| Feb → Mar 2021 | [`inkmate`](./inkmate) | Nuxt · PWA | 30 | Paint quantity calculator |
-| Feb → Mar 2021 | [`inkmate_api`](./inkmate_api) | TypeScript · Express | 9 | Inkmate's backend |
-| Jun 2021 | [`my_contacts`](./my_contacts) | Angular · TypeScript | 15 | Contact book app |
-| Jun 2021 | [`my-contacts-api`](./my-contacts-api) | Django · DRF | † | Backend for `my_contacts` |
-| Jan 2022 | [`logbook`](./logbook) | Django · OAuth2 · Docker | † | CNAB financial transaction tracker |
-| Aug → Dec 2022 | [`dashboard-api`](./dashboard-api) | Django · DRF | 25 | Dashboard API with OAuth2 and Swagger |
-| Sep 2022 | [`carshop-advice`](./carshop-advice) | Flask · SQLAlchemy · JWT | † | Car dealership advisory API |
-| Sep 2022 | [`stocks-brm`](./stocks-brm) | Django · DRF | † | Stock tracker: API plus a Django front |
-| May 2023 | [`voxus_calcdays`](./voxus_calcdays) | Python · Docker | † | Business-day calculator, stdlib only |
-| Nov 2023 | [`nextly`](./nextly) | Python · SQL | † | Algorithm scripts and SQL queries |
-| Jan 2024 | [`mb-crypto`](./mb-crypto) | Django · Redis · JWT | † | Mercado Bitcoin crypto data API |
-| Aug 2024 | [`agro-verx`](./agro-verx) | Django 5 · Poetry · Postgres | † | Rural producer and plantation API |
+| Period | Project | Main stack | What it is |
+|:---|:---|:---|:---|
+| Mar → Sep 2019 | [`hackerrank`](./hackerrank) | Python | HackerRank algorithm challenges |
+| Sep 2019 → Apr 2020 | [`freeCodeCamp`](./freeCodeCamp) | HTML · CSS · JS | freeCodeCamp certification projects |
+| Sep → Dec 2019 | [`bittreinos`](./bittreinos) | React Native · Firebase | Personal trainer app *(team project)* |
+| Jan → Feb 2020 | [`outgoex`](./outgoex) | Vue · Firebase | Personal expense tracker |
+| Feb 2020 | [`rocketbox`](./rocketbox) | Node · React · RN | Dropbox clone *(OmniStack 6)* |
+| Mar → May 2020 | [`gamedev`](./gamedev) | Vue · Vuex · Bootstrap | Course activity portal |
+| Mar → Apr 2020 | [`beTheHero`](./beTheHero) | Node · React · Expo | Connects NGOs to donors *(OmniStack 11)* |
+| Jun → Aug 2020 | [`alura-QuarentenaDados`](./alura-QuarentenaDados) | Python · pandas · Jupyter | Data-analysis notebooks *(Alura #QuarentenaDados)* |
+| Aug → Sep 2020 | [`git-lux`](./git-lux) | Vue · Vuex | GitHub API client |
+| Feb → Mar 2021 | [`inkmate`](./inkmate) | Nuxt · PWA | Paint quantity calculator |
+| Feb → Mar 2021 | [`inkmate_api`](./inkmate_api) | TypeScript · Express | Inkmate's backend |
+| Jun 2021 | [`my_contacts`](./my_contacts) | Angular · TypeScript | Contact book app |
+| Jun 2021 | [`my-contacts-api`](./my-contacts-api) | Django · DRF | Backend for `my_contacts` *(bundled, no per-commit history)* |
+| Jan 2022 | [`logbook`](./logbook) | Django · OAuth2 · Docker | CNAB financial transaction tracker *(bundled, no per-commit history)* |
+| Aug → Dec 2022 | [`dashboard-api`](./dashboard-api) | Django · DRF | Dashboard API with OAuth2 and Swagger |
+| Sep 2022 | [`carshop-advice`](./carshop-advice) | Flask · SQLAlchemy · JWT | Car dealership advisory API *(bundled, no per-commit history)* |
+| Sep 2022 | [`stocks-brm`](./stocks-brm) | Django · DRF | Stock tracker: API plus a Django front *(bundled, no per-commit history)* |
+| May 2023 | [`voxus_calcdays`](./voxus_calcdays) | Python · Docker | Business-day calculator, stdlib only *(bundled, no per-commit history)* |
+| Nov 2023 | [`nextly`](./nextly) | Python · SQL | Algorithm scripts and SQL queries *(bundled, no per-commit history)* |
+| Jan 2024 | [`mb-crypto`](./mb-crypto) | Django · Redis · JWT | Mercado Bitcoin crypto data API *(bundled, no per-commit history)* |
+| Aug 2024 | [`agro-verx`](./agro-verx) | Django 5 · Poetry · Postgres | Rural producer and plantation API *(bundled, no per-commit history)* |
 
-> † These eight arrived together, as a single 6-commit import of the `challenges-backend`
-> repository that had collected them. Git therefore has no per-project commit count for them —
-> the dates above come from the code and its licences, not from the history.
+> The eight marked *bundled* arrived together inside `challenges-backend`, a repository that had
+> already combined them before it got here.
+
+---
+
+<a id="stacks"></a>
+
+## 🖥️ Frontend, backend, or both
+
+What each project actually ships, read from its own folders — not from the main stack column
+above, which only names the headline framework.
+
+**Frontend only** — a client with no server code of its own (talking to Firebase, a public API, or nothing at all):
+[`freeCodeCamp`](./freeCodeCamp) · [`bittreinos`](./bittreinos) · [`outgoex`](./outgoex) ·
+[`gamedev`](./gamedev) · [`git-lux`](./git-lux) · [`inkmate`](./inkmate) · [`my_contacts`](./my_contacts)
+
+**Backend only** — an API or service with no UI in the same repo:
+[`inkmate_api`](./inkmate_api) · [`my-contacts-api`](./my-contacts-api) ·
+[`dashboard-api`](./dashboard-api) · [`carshop-advice`](./carshop-advice) ·
+[`mb-crypto`](./mb-crypto) · [`agro-verx`](./agro-verx)
+
+**Both** — frontend and backend (or two cooperating tiers) in the same repository:
+[`rocketbox`](./rocketbox) *(backend/frontend/mobile)* · [`beTheHero`](./beTheHero)
+*(backend/frontend/mobile)* · [`logbook`](./logbook) *(Django serving its own server-rendered UI)* ·
+[`stocks-brm`](./stocks-brm) *(a Django API plus a separate Django front, one Docker Compose)*
+
+**Scripts & notebooks** — no client/server split at all:
+[`hackerrank`](./hackerrank) · [`alura-QuarentenaDados`](./alura-QuarentenaDados) ·
+[`voxus_calcdays`](./voxus_calcdays) · [`nextly`](./nextly)
 
 ---
 
@@ -124,7 +96,6 @@ gantt
 #### `hackerrank/` — Mar → Sep 2019
 
 ![Python](https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white)
-![Commits](https://img.shields.io/badge/6_commits-64748B?style=flat-square)
 
 Solutions to HackerRank's technical interview challenges, written in plain Python.
 
@@ -139,7 +110,6 @@ Solutions to HackerRank's technical interview challenges, written in plain Pytho
 ![HTML5](https://img.shields.io/badge/HTML5-E34F26?style=flat-square&logo=html5&logoColor=white)
 ![CSS3](https://img.shields.io/badge/CSS3-1572B6?style=flat-square&logo=css3&logoColor=white)
 ![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=flat-square&logo=javascript&logoColor=black)
-![Commits](https://img.shields.io/badge/10_commits-64748B?style=flat-square)
 
 The projects required by the freeCodeCamp certifications — the move from *solving an algorithm* to *building an interface*.
 
@@ -154,9 +124,8 @@ The projects required by the freeCodeCamp certifications — the move from *solv
 ![React Native](https://img.shields.io/badge/React_Native-61DAFB?style=flat-square&logo=react&logoColor=black)
 ![Expo](https://img.shields.io/badge/Expo-000020?style=flat-square&logo=expo&logoColor=white)
 ![Firebase](https://img.shields.io/badge/Firebase-FFCA28?style=flat-square&logo=firebase&logoColor=black)
-![Commits](https://img.shields.io/badge/44_commits-16A34A?style=flat-square)
 
-A personal trainer mobile app with separate flows for **students** and **trainers** — the busiest project on the whole timeline.
+A personal trainer mobile app with separate flows for **students** and **trainers** — the broadest scope of any project on the timeline.
 
 - **Student:** workout tables, progress tracking, an exercise video library and a stopwatch.
 - **Trainer:** full CRUD for students, workouts and exercises.
@@ -175,7 +144,6 @@ A personal trainer mobile app with separate flows for **students** and **trainer
 ![Firebase](https://img.shields.io/badge/Firebase-FFCA28?style=flat-square&logo=firebase&logoColor=black)
 ![Sass](https://img.shields.io/badge/Sass-CC6699?style=flat-square&logo=sass&logoColor=white)
 ![Bootstrap](https://img.shields.io/badge/Bootstrap-7952B3?style=flat-square&logo=bootstrap&logoColor=white)
-![Commits](https://img.shields.io/badge/11_commits-64748B?style=flat-square)
 
 An app for logging and tracking personal expenses, with data persisted in Firebase.
 
@@ -192,7 +160,6 @@ An app for logging and tracking personal expenses, with data persisted in Fireba
 ![MongoDB](https://img.shields.io/badge/MongoDB-47A248?style=flat-square&logo=mongodb&logoColor=white)
 ![Socket.io](https://img.shields.io/badge/Socket.io-010101?style=flat-square&logo=socketdotio&logoColor=white)
 ![React](https://img.shields.io/badge/React-61DAFB?style=flat-square&logo=react&logoColor=black)
-![Commits](https://img.shields.io/badge/1_commit-64748B?style=flat-square)
 
 A Dropbox clone built during Rocketseat's **OmniStack Week 6** — the first three-tier project.
 
@@ -203,6 +170,22 @@ A Dropbox clone built during Rocketseat's **OmniStack Week 6** — the first thr
 
 <br>
 
+#### `gamedev/` — Mar → May 2020
+
+![Vue.js](https://img.shields.io/badge/Vue.js-4FC08D?style=flat-square&logo=vuedotjs&logoColor=white)
+![Vuex](https://img.shields.io/badge/Vuex-35495E?style=flat-square&logo=vuedotjs&logoColor=4FC08D)
+![Bootstrap](https://img.shields.io/badge/Bootstrap-7952B3?style=flat-square&logo=bootstrap&logoColor=white)
+![Axios](https://img.shields.io/badge/Axios-5A29E4?style=flat-square&logo=axios&logoColor=white)
+
+A portal for a short course's participants to follow along with the program's activities, deployed to GitHub Pages.
+
+- Built with **Vue 2** + Vue Router. **First use of centralized state management** with Vuex, kept across reloads via `vuex-persistedstate`.
+- UI on Bootstrap-Vue and Font Awesome; data fetched with Axios.
+- The frontend half of a Strapi + MongoDB Atlas backend described in the original README — only the client ever landed in this repository.
+- Deployed with `push-dir` straight to `gh-pages`.
+
+<br>
+
 #### `beTheHero/` — Mar → Apr 2020
 
 ![Node.js](https://img.shields.io/badge/Node.js-339933?style=flat-square&logo=nodedotjs&logoColor=white)
@@ -210,7 +193,6 @@ A Dropbox clone built during Rocketseat's **OmniStack Week 6** — the first thr
 ![SQLite](https://img.shields.io/badge/SQLite-003B57?style=flat-square&logo=sqlite&logoColor=white)
 ![React](https://img.shields.io/badge/React-61DAFB?style=flat-square&logo=react&logoColor=black)
 ![Jest](https://img.shields.io/badge/Jest-C21325?style=flat-square&logo=jest&logoColor=white)
-![Commits](https://img.shields.io/badge/7_commits-64748B?style=flat-square)
 
 A platform connecting NGOs with people willing to contribute financially — Rocketseat's **OmniStack Week 11**.
 
@@ -221,17 +203,32 @@ A platform connecting NGOs with people willing to contribute financially — Roc
 
 <br>
 
+#### `alura-QuarentenaDados/` — Jun → Aug 2020
+
+![Python](https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white)
+![Jupyter](https://img.shields.io/badge/Jupyter-F37626?style=flat-square&logo=jupyter&logoColor=white)
+![pandas](https://img.shields.io/badge/pandas-150458?style=flat-square&logo=pandas&logoColor=white)
+![scikit--learn](https://img.shields.io/badge/scikit--learn-F7931E?style=flat-square&logo=scikitlearn&logoColor=white)
+
+Three data-analysis notebooks solved for Alura's **#QuarentenaDados** event — the one detour into data science in an otherwise all-web collection.
+
+- `MovieLensTasks.ipynb` — ratings, genres and vote-count analysis on the MovieLens dataset.
+- `ImdbTasks.ipynb` — budget-vs-gross correlation and outlier-hunting on IMDB data.
+- `EnemTasks.ipynb` — the only notebook to reach modeling, fitting a `LinearSVR` on 2018 Enem scores.
+- Plotted throughout with `matplotlib` and `seaborn` — the first and only Jupyter notebooks in the repository.
+
+<br>
+
 #### `git-lux/` — Aug → Sep 2020
 
 ![Vue.js](https://img.shields.io/badge/Vue.js-4FC08D?style=flat-square&logo=vuedotjs&logoColor=white)
 ![Vuex](https://img.shields.io/badge/Vuex-35495E?style=flat-square&logo=vuedotjs&logoColor=4FC08D)
 ![Axios](https://img.shields.io/badge/Axios-5A29E4?style=flat-square&logo=axios&logoColor=white)
-![Commits](https://img.shields.io/badge/5_commits-64748B?style=flat-square)
 
 A web client that consumes GitHub's public API to search for and display user profiles.
 
 - Autocomplete search (`vue-autosuggest`) and visual feedback with `vue-sweetalert2`.
-- **First use of centralized state management** with Vuex.
+- Also leans on Vuex for state, same as `gamedev` a few months earlier.
 - Airbnb code style enforced through ESLint.
 
 ---
@@ -247,14 +244,13 @@ A web client that consumes GitHub's public API to search for and display user pr
 ![PWA](https://img.shields.io/badge/PWA-5A0FC8?style=flat-square&logo=pwa&logoColor=white)
 ![Jest](https://img.shields.io/badge/Jest-C21325?style=flat-square&logo=jest&logoColor=white)
 ![Docker](https://img.shields.io/badge/Docker-2496ED?style=flat-square&logo=docker&logoColor=white)
-![Commits](https://img.shields.io/badge/30_commits-16A34A?style=flat-square)
 
 A tool that calculates how much paint a room needs, accounting for doors, windows and wall area.
 
 - Built with **Nuxt.js**, Bootstrap-Vue and **PWA** support.
 - Reactive logic for toggling walls, doors and windows — developed in feature branches.
 - Tested with Jest + `@vue/test-utils`, containerized build with Docker.
-- The best-structured project of the period: 30 commits organized in a `feature/*` → `develop` flow.
+- The best-structured project of the period: real `feature/*` → `develop` branches instead of commits straight to `main`.
 
 <br>
 
@@ -263,7 +259,6 @@ A tool that calculates how much paint a room needs, accounting for doors, window
 ![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=flat-square&logo=typescript&logoColor=white)
 ![Express](https://img.shields.io/badge/Express-000000?style=flat-square&logo=express&logoColor=white)
 ![Docker](https://img.shields.io/badge/Docker-2496ED?style=flat-square&logo=docker&logoColor=white)
-![Commits](https://img.shields.io/badge/9_commits-64748B?style=flat-square)
 
 Inkmate's backend, split into its own service to receive the calculation and return the result.
 
@@ -279,7 +274,6 @@ Inkmate's backend, split into its own service to receive the calculation and ret
 ![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=flat-square&logo=typescript&logoColor=white)
 ![RxJS](https://img.shields.io/badge/RxJS-B7178C?style=flat-square&logo=reactivex&logoColor=white)
 ![Karma](https://img.shields.io/badge/Karma-429F87?style=flat-square)
-![Commits](https://img.shields.io/badge/15_commits-64748B?style=flat-square)
 
 A contact book with create, list and edit flows — the move into the third major frontend framework.
 
@@ -330,7 +324,6 @@ Uploads CNAB bank files, parses the transactions and tracks them on a web dashbo
 ![Swagger](https://img.shields.io/badge/Swagger-85EA2D?style=flat-square&logo=swagger&logoColor=black)
 ![Docker](https://img.shields.io/badge/Docker-2496ED?style=flat-square&logo=docker&logoColor=white)
 ![Pytest](https://img.shields.io/badge/pytest-0A9EDC?style=flat-square&logo=pytest&logoColor=white)
-![Commits](https://img.shields.io/badge/25_commits-16A34A?style=flat-square)
 
 An API that aggregates payment and merchant data from an external service and exposes it ready for a dashboard.
 
@@ -437,67 +430,3 @@ The most recent and most modern codebase in the repository: rural producers, far
 - PostgreSQL via `psycopg2`, served through `gunicorn`, documented with `drf-yasg`.
 - `pytest-django` suite with `faker`-generated data.
 - Configuration through `python-decouple`, with a committed `.env.example`.
-
-
----
-
-## 🧬 How the history was preserved
-
-Each project was merged in with `git subtree`, without squashing: **all 169 original commits are still here**, with their authors, dates and messages intact. Moving a folder afterwards does not disturb them — `git log --follow` crosses the rename.
-
-```bash
-# browse a project's full original history
-git log "$(git log --grep='^Merge inkmate ' --format=%H -1)^2"
-
-# the eight ex-challenges share one import
-git log "$(git log --grep='^Merge challenges-backend ' --format=%H -1)^2"
-
-# see only the consolidation merges
-git log --merges --oneline
-```
-
-> ℹ️ Plain `git log -- inkmate/` shows only the merge commit — path filtering does not cross the subtree merge. Use the command above to reach the original history.
-
-<details>
-<summary><b>Repository structure</b></summary>
-
-<br>
-
-| Folder | Source branch |
-|:---|:---|
-| `hackerrank/` | `master` |
-| `freeCodeCamp/` | `master` |
-| `bittreinos/` | `master` |
-| `outgoex/` | `master` |
-| `rocketbox/` | `master` |
-| `beTheHero/` | `master` |
-| `git-lux/` | `master` |
-| `inkmate/` | `master` |
-| `inkmate_api/` | `main` |
-| `my_contacts/` | `master` |
-| `dashboard-api/` | `develop` |
-| `agro-verx/` `carshop-advice/` `logbook/` `mb-crypto/`<br>`my-contacts-api/` `nextly/` `stocks-brm/` `voxus_calcdays/` | `main`, via `challenges-backend` |
-
-Each folder holds the full contents of the original repository, on its default branch at consolidation time.
-
-Every project reads its configuration from the environment; the `.env.example` files show the
-shape expected. No credentials are committed, in the current tree or anywhere in the history.
-
-The last eight are the exception: they reached this repository inside `challenges-backend`, a
-collection that had already gathered them. That wrapper folder was dissolved afterwards so every
-project sits at the same level — which is also what put `my_contacts/` and `my-contacts-api/`
-back next to each other.
-
-</details>
-
----
-
-<div align="center">
-
-Consolidated on **September 1, 2026**, flattened and retired on **October 2, 2026**
-
-The twelve source repositories were deleted once their history had been verified to live on here — this repository is now the only copy.
-
-Profile organization managed in [`repo-archivist`](https://github.com/cardosorrenan/repo-archivist)
-
-</div>
